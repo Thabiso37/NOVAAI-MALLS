@@ -48,3 +48,38 @@ body.tv-home{margin:0;overflow:hidden;background:#06152b}
 body.tv-home .malls-bottom-nav{background:rgba(7,26,53,.94);border-top-color:#ffffff20;box-shadow:0 -5px 22px #0004}
 body.tv-home .malls-nav-item{color:#9db2cc}
 body.tv-home .malls-nav-item.active{color:#45d5e8}
+
+
+/* Premium, text-free Mall TV broadcast visuals */
+.visual-scene{background:radial-gradient(ellipse at 50% 8%,#315b83 0%,#102d4d 43%,#061326 100%);transition:background 1.4s ease}
+.visual-scene:before{background:radial-gradient(ellipse at 50% 0%,#d8f5ff25,transparent 58%);animation:atriumAtmosphere 10s ease-in-out infinite alternate}
+.atrium-glow{position:absolute;inset:0;background:linear-gradient(115deg,transparent 15%,#8edcff12 48%,transparent 72%);animation:atriumSweep 12s ease-in-out infinite}
+.atrium-skylight{position:absolute;left:50%;top:-35%;width:min(90vw,1100px);height:min(70vh,650px);transform:translateX(-50%) perspective(700px) rotateX(58deg);border:2px solid #d9f5ff38;border-radius:50%;background:repeating-linear-gradient(90deg,transparent 0 12%,#d8f3ff13 12.2% 12.5%),linear-gradient(180deg,#b9eaff35,#4e9fc31a 70%,transparent);box-shadow:0 0 100px #71d4ff24,inset 0 0 60px #b5eaff20}
+.atrium-architecture{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);width:min(100vw,1300px);height:min(70vh,650px);perspective:900px}
+.atrium-upper{position:absolute;left:7%;right:7%;top:8%;height:34%;display:grid;grid-template-columns:repeat(5,1fr);gap:1.1%;padding:2.5% 2.2% 0;background:linear-gradient(180deg,#d9f0fae8,#6d9db5d9 72%,#244762);border:1px solid #e5f8ff8c;border-bottom:7px solid #c5e6f3;box-shadow:0 20px 55px #0005;transform:rotateX(-2deg)}
+.atrium-upper i,.atrium-lower i{display:block;border:2px solid #d7f3ffb8;background:linear-gradient(145deg,#8fd9f0,#214c70 72%);box-shadow:inset 0 0 24px #d9f6ff45;position:relative}
+.atrium-upper i:after,.atrium-lower i:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#ffffff45,transparent 35%,transparent 70%,#b6efff20)}
+.atrium-balcony{position:absolute;left:3%;right:3%;top:42%;height:5%;background:linear-gradient(180deg,#f3fbff,#779eb4 45%,#173a59);border:1px solid #e5f7ff;box-shadow:0 15px 35px #0007}
+.atrium-lower{position:absolute;left:11%;right:11%;top:49%;height:29%;display:grid;grid-template-columns:repeat(6,1fr);gap:1%;padding:1.8% 1.8% 0;background:linear-gradient(180deg,#a9d1e3,#244c69 85%);border:1px solid #e4f8ff8c;border-bottom:0;box-shadow:0 20px 50px #0006}
+.atrium-lower i{background:linear-gradient(145deg,#d7f4fa,#357a9a 65%,#102c48)}
+.atrium-column{position:absolute;top:7%;bottom:0;width:2.2%;background:linear-gradient(90deg,#31546b,#e1f6ff,#648da5,#18354e);box-shadow:0 0 24px #9ee5ff22}
+.column-left{left:4%}.column-right{right:4%}
+.atrium-escalator{position:absolute;top:55%;width:27%;height:21%;border-top:8px solid #d5edf7;border-bottom:5px solid #315c75;background:repeating-linear-gradient(135deg,#8bc4dc 0 7px,#345c75 8px 13px);box-shadow:0 20px 35px #0006;opacity:.92}
+.escalator-left{left:12%;transform:skewY(-19deg) rotate(-4deg)}.escalator-right{right:12%;transform:skewY(19deg) rotate(4deg)}
+.atrium-floor{position:absolute;left:-20%;right:-20%;bottom:-36%;height:62%;transform:perspective(600px) rotateX(61deg);transform-origin:top;background:repeating-linear-gradient(90deg,transparent 0 11%,#b9e8ff0c 11.2% 11.4%),repeating-linear-gradient(0deg,#8bbbd51a 0 2px,transparent 2px 75px),linear-gradient(180deg,#315a76,#07172a 78%);box-shadow:0 -25px 80px #7bdcff20}
+.atrium-planter{position:absolute;bottom:9%;width:12%;height:17%;border-radius:50% 50% 12% 12%;background:radial-gradient(ellipse at 50% 10%,#64c89a 0 18%,#277b65 19% 38%,transparent 39%),linear-gradient(180deg,#a9cbd2,#385c70 75%);filter:drop-shadow(0 16px 18px #0007)}
+.planter-left{left:8%}.planter-right{right:8%}
+.atrium-light{position:absolute;width:12px;height:12px;border-radius:50%;background:#e9fbff;box-shadow:0 0 35px 16px #8be4ff55;animation:atriumTwinkle 4s ease-in-out infinite}
+.light-one{left:27%;top:29%}.light-two{right:27%;top:34%;animation-delay:-2s}
+.scene-two{background:radial-gradient(ellipse at 18% 12%,#805b9f,#233e69 45%,#071326 100%)}
+.scene-three{background:radial-gradient(ellipse at 80% 8%,#247c82,#123b59 48%,#061326 100%)}
+.scene-four{background:radial-gradient(ellipse at 50% 0%,#98664f,#553b5d 43%,#10172d 100%)}
+.scene-five{background:radial-gradient(ellipse at 50% 8%,#286a9b,#17375e 48%,#061326 100%)}
+.scene-two .atrium-upper,.scene-two .atrium-lower{filter:hue-rotate(24deg)}
+.scene-three .atrium-upper,.scene-three .atrium-lower{filter:hue-rotate(85deg)}
+.scene-four .atrium-upper,.scene-four .atrium-lower{filter:hue-rotate(-25deg)}
+@keyframes atriumAtmosphere{from{opacity:.55;transform:scale(.98)}to{opacity:1;transform:scale(1.04)}}
+@keyframes atriumSweep{0%,100%{transform:translateX(-18%);opacity:.25}50%{transform:translateX(18%);opacity:.8}}
+@keyframes atriumTwinkle{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+@media(max-width:650px){.atrium-architecture{width:124vw;height:56vh;bottom:14%;transform:translateX(-50%) scale(.94);transform-origin:bottom center}.atrium-upper{left:8%;right:8%;height:29%;top:12%}.atrium-balcony{top:42%}.atrium-lower{left:11%;right:11%;top:49%;height:25%}.atrium-escalator{top:57%;height:18%;width:25%}.atrium-floor{bottom:-27%;height:48%}.atrium-planter{bottom:10%;width:17%;height:14%}.atrium-skylight{width:125vw;height:48vh;top:-21%}}
+@media(prefers-reduced-motion:reduce){.atrium-glow,.atrium-light,.visual-scene:before{animation:none}}
