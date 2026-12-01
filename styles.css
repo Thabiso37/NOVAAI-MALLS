@@ -117,3 +117,62 @@ body.tv-home .malls-nav-item.active{color:#45d5e8}
 .mall-visual:before,.mall-visual:after{z-index:1;pointer-events:none}
 .mini-building{display:none}
 @media(max-width:560px){.mall-visual{height:205px}}
+
+
+/* NOVAAI MALLS — refined, smooth directory experience */
+:root{--ease-out:cubic-bezier(.22,.75,.25,1)}
+html{scroll-behavior:smooth}
+#malls{background:linear-gradient(180deg,#f7faff 0%,#fff 72%);padding-top:clamp(58px,8vw,100px);padding-bottom:clamp(76px,9vw,110px)}
+.malls-page-section .section-heading{max-width:1120px;margin:0 auto 30px;align-items:end}
+.malls-page-section .section-heading>div{max-width:680px}
+.malls-page-section .eyebrow{margin-bottom:13px}
+.malls-page-section .section-heading h2{font-size:clamp(36px,5vw,56px);letter-spacing:-.055em;line-height:1.04;margin-bottom:12px}
+.malls-page-section .section-subtitle{font-size:15px;line-height:1.7}
+.malls-page-section .result-count{padding:9px 13px;border:1px solid #e3ebf5;border-radius:30px;background:#fff;color:#49627e}
+.malls-page-section .searchbox{max-width:1120px;width:100%;margin:0 auto 30px;height:58px;border-radius:14px;background:#fff;box-shadow:0 8px 26px rgba(17,51,86,.045);transition:border-color .25s,box-shadow .25s}
+.malls-page-section .searchbox:focus-within{border-color:#80b5ef;box-shadow:0 0 0 4px #1769e012,0 10px 28px #12385b0c}
+.malls-page-section .mall-grid{max-width:1120px;margin:0 auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.malls-page-section .mall-card{border:1px solid #e2eaf3;border-radius:20px;box-shadow:0 10px 34px rgba(14,43,75,.065);transition:transform .45s var(--ease-out),box-shadow .45s var(--ease-out),border-color .3s;animation:mallCardEnter .65s var(--ease-out) both}
+.malls-page-section .mall-card:nth-child(2){animation-delay:.09s}
+.malls-page-section .mall-card:hover{transform:translateY(-8px);box-shadow:0 24px 54px rgba(14,43,75,.14);border-color:#bdd5ef}
+.malls-page-section .mall-card:focus-visible{outline:3px solid #56a6f0;outline-offset:4px}
+.malls-page-section .mall-visual{height:clamp(210px,27vw,310px);background:#0c2b4c}
+.malls-page-section .mall-visual .mall-photo{transition:transform .9s var(--ease-out),filter .5s}
+.malls-page-section .mall-card:hover .mall-photo{transform:scale(1.055);filter:saturate(1.08)}
+.malls-page-section .mall-photo-placeholder{background:radial-gradient(ellipse at 70% 15%,#347ba4 0%,transparent 40%),linear-gradient(135deg,#071a35,#164e78 62%,#277b96);font-size:clamp(20px,3vw,30px);letter-spacing:-.04em}
+.malls-page-section .mall-photo-placeholder:before{content:"";position:absolute;width:58%;height:54%;left:21%;top:19%;border:1px solid #c6efff77;border-bottom:0;border-radius:48% 48% 0 0;box-shadow:0 0 0 14px #ffffff09,0 0 60px #7ddfff24}
+.malls-page-section .mall-visual-title{left:24px;bottom:23px;gap:10px}
+.malls-page-section .mall-visual-title strong{font-size:clamp(28px,4vw,40px)}
+.malls-page-section .mall-visual-title span{font-size:10px}
+.malls-page-section .mall-visual-kicker{left:24px;top:22px;font-size:9px}
+.malls-page-section .mall-number{right:24px;top:23px;font-size:10px}
+.malls-page-section .mall-card-body{padding:23px 25px 21px}
+.malls-page-section .mall-card h3{font-size:21px;letter-spacing:-.025em;margin:13px 0 11px}
+.malls-page-section .mall-meta{font-size:12px;color:#7b8da2}
+.malls-page-section .card-link{margin-top:19px;padding-top:17px;color:#1769c2;letter-spacing:.12em}
+.malls-page-section .card-link span:last-child{font-size:18px;transition:transform .25s}
+.malls-page-section .mall-card:hover .card-link span:last-child{transform:translateX(5px)}
+.malls-page-section .empty-state{max-width:1120px;margin:auto;border:1px dashed #cbd9e9;background:#fff;padding:48px 20px}
+.feature-band{box-shadow:0 20px 48px #09284b20;transition:transform .35s var(--ease-out)}
+.feature-band:hover{transform:translateY(-3px)}
+.detail-dialog{border:1px solid #e4edf6;border-radius:22px;padding:34px;transform:translateY(12px);opacity:0;transition:opacity .25s,transform .25s}
+.detail-dialog[open]{opacity:1;transform:translateY(0)}
+.detail-dialog .button-light{border:1px solid #e1eaf4;border-radius:11px;transition:transform .25s,box-shadow .25s}
+.detail-dialog .button-light:hover{transform:translateY(-2px);box-shadow:0 10px 22px #0c31501a}
+@keyframes mallCardEnter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){
+ #malls{padding:58px 19px 82px}
+ .malls-page-section .section-heading{gap:15px}
+ .malls-page-section .section-heading h2{font-size:39px}
+ .malls-page-section .mall-grid{grid-template-columns:1fr;gap:19px}
+ .malls-page-section .mall-visual{height:220px}
+ .malls-page-section .mall-card-body{padding:21px}
+ .malls-page-section .mall-card h3{font-size:20px}
+ .malls-page-section .result-count{align-self:flex-start}
+ .detail-dialog{padding:28px 23px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .malls-page-section .mall-card,.malls-page-section .mall-photo,.feature-band,.detail-dialog{animation:none;transition:none}
+ .malls-page-section .mall-card:hover,.feature-band:hover{transform:none}
+}
