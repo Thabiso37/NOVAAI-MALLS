@@ -1,34 +1,28 @@
 const malls = [
-  {id:"nova-central",name:"Nova Central Mall",city:"Johannesburg",province:"Gauteng",stores:[{name:"Urban Style",type:"Fashion",products:["Everyday Sneakers","Classic Denim","Streetwear Hoodie"]},{name:"Tech Corner",type:"Electronics",products:["Wireless Headphones","Smart Watch","Portable Speaker"]},{name:"Daily Market",type:"Lifestyle",products:["Reusable Bottle","Travel Mug","Gift Set"]}]},
-  {id:"golden-square",name:"Golden Square",city:"Pretoria",province:"Gauteng",stores:[{name:"The Style Edit",type:"Fashion",products:["Summer Shirt","Canvas Bag","Classic Cap"]},{name:"Gadget Hub",type:"Electronics",products:["Bluetooth Speaker","Power Bank","Wireless Mouse"]},{name:"Home & Living",type:"Home",products:["Desk Lamp","Decor Vase","Soft Throw"]}]},
-  {id:"riverwalk",name:"Riverwalk Mall",city:"Sebokeng",province:"Gauteng",stores:[{name:"Street Culture",type:"Fashion",products:["Graphic Tee","Casual Trainers","Denim Jacket"]},{name:"Mobile Spot",type:"Electronics",products:["Phone Charger","Earbuds","Phone Stand"]},{name:"Fresh Finds",type:"Lifestyle",products:["Scented Candle","Water Bottle","Notebook Set"]}]}
-];
-const ads=[
- {title:"Your mall. Your moment.",kicker:"WELCOME",description:"Discover what's waiting for you.",duration:8},
- {title:"Find your next favourite.",kicker:"EXPLORE",description:"Browse stores and see what inspires you.",duration:5},
- {title:"Good things are happening.",kicker:"MALL HIGHLIGHTS",description:"Stay tuned for updates and announcements.",duration:10},
- {title:"Support local. Shop inspired.",kicker:"COMMUNITY",description:"Discover independent stores and fresh finds.",duration:7},
- {title:"See you at the mall.",kicker:"STAY CONNECTED",description:"Your next experience starts with NOVAAI MALLS.",duration:10}
+  {id:"vaal-mall",name:"Vaal Mall",city:"Vanderbijlpark",province:"Gauteng",area:"Vaal Triangle",website:"https://vaalmallshopping.co.za/",description:"A major shopping destination in the Vaal Triangle."},
+  {id:"mimosa-mall",name:"Mimosa Mall",city:"Bloemfontein",province:"Free State",area:"Brandwag",website:"https://www.mimosamall.co.za/",description:"Shopping, dining and entertainment in Bloemfontein."},
+  {id:"loch-logan",name:"Loch Logan Waterfront",city:"Bloemfontein",province:"Free State",area:"Central Bloemfontein",website:"https://lochlogan.co.za/",description:"A waterfront shopping and entertainment destination."},
+  {id:"northridge-mall",name:"Northridge Mall",city:"Bloemfontein",province:"Free State",area:"Northern Bloemfontein",website:"https://northridgemall.co.za/",description:"A shopping destination serving Bloemfontein's northern suburbs."},
+  {id:"twin-city-mall",name:"Twin City Mall",city:"Bloemfontein",province:"Free State",area:"Heidedal",website:"https://twincitymall.co.za/",description:"A community shopping centre in Heidedal."},
+  {id:"middestad-mall",name:"Middestad Mall",city:"Bloemfontein",province:"Free State",area:"CBD",website:"https://middestadmall.co.za/",description:"A shopping centre in the heart of Bloemfontein CBD."},
+  {id:"fleurdal-mall",name:"Fleurdal Mall",city:"Bloemfontein",province:"Free State",area:"Southern Bloemfontein",website:"https://fleurdalmall.co.za/",description:"A regional shopping centre in Bloemfontein's southern suburbs."},
+  {id:"botshabelo-mall",name:"Botshabelo Mall",city:"Botshabelo",province:"Free State",area:"Botshabelo",website:"",description:"A community shopping mall serving Botshabelo and surrounding areas."}
 ];
 const $=s=>document.querySelector(s);
 const mallGrid=$("#mallGrid"), search=$("#mallSearch"), dialog=$("#detailDialog");
 function renderMalls(query=""){
- const filtered=malls.filter(m=>(m.name+" "+m.city+" "+m.province).toLowerCase().includes(query.toLowerCase()));
- $("#mallCount").textContent=filtered.length+" destination"+(filtered.length===1?"":"s");
- mallGrid.innerHTML=filtered.length?filtered.map((m,i)=>`<article class="mall-card" data-mall="${m.id}" tabindex="0" role="button" aria-label="Explore ${m.name}"><div class="mall-visual"><div class="mini-building"></div><span class="mall-number">N° 0${i+1}</span></div><div class="mall-card-body"><span class="mall-location">${m.city} · ${m.province}</span><h3>${m.name}</h3><div class="mall-meta"><span>${m.stores.length} demo stores</span><span class="mall-open">Explore ↗</span></div><div class="card-link"><span>DISCOVER THIS MALL</span><span>→</span></div></div></article>`).join(""):'<div class="empty-state">No malls match that search. Try another name or city.</div>';
+ const filtered=malls.filter(m=>(m.name+" "+m.city+" "+m.province+" "+m.area).toLowerCase().includes(query.toLowerCase()));
+ $("#mallCount").textContent=filtered.length+" mall"+(filtered.length===1?"":"s");
+ mallGrid.innerHTML=filtered.length?filtered.map((m,i)=>`<article class="mall-card" data-mall="${m.id}" tabindex="0" role="button" aria-label="View ${m.name}"><div class="mall-visual"><div class="mini-building"></div><span class="mall-number">N° ${String(i+1).padStart(2,"0")}</span></div><div class="mall-card-body"><span class="mall-location">${m.city} · ${m.province}</span><h3>${m.name}</h3><div class="mall-meta"><span>${m.area}</span><span class="mall-open">View details ↗</span></div><div class="card-link"><span>EXPLORE MALL</span><span>→</span></div></div></article>`).join(""):'<div class="empty-state">No malls match that search. Try another mall or town.</div>';
 }
 function openMall(id){
  const mall=malls.find(m=>m.id===id);if(!mall)return;
- $("#dialogContent").innerHTML=`<p class="eyebrow">${mall.city.toUpperCase()} · ${mall.province.toUpperCase()}</p><h2 class="dialog-title">${mall.name}</h2><p class="dialog-muted">Explore the stores listed in this demonstration. Store and product information below is sample content, not live inventory.</p><div class="store-list">${mall.stores.map((s,i)=>`<div class="store-row"><div><b>${s.name}</b><small>${s.type} · Demo store</small></div><button data-store="${mall.id}|${i}">View store →</button></div>`).join("")}</div>`;
+ const website=mall.website?`<a class="button button-light" href="${mall.website}" target="_blank" rel="noopener noreferrer">Visit official mall website <span>↗</span></a>`:'<p class="dialog-muted">Official website link is not currently available.</p>';
+ $("#dialogContent").innerHTML=`<p class="eyebrow">${mall.city.toUpperCase()} · ${mall.province.toUpperCase()}</p><h2 class="dialog-title">${mall.name}</h2><p class="dialog-muted">${mall.description}</p><p class="dialog-muted">Area: ${mall.area}</p><div class="mall-detail-actions">${website}</div>`;
  dialog.showModal();
-}
-function openStore(mallId,index){
- const mall=malls.find(m=>m.id===mallId),store=mall?.stores[index];if(!store)return;
- $("#dialogContent").innerHTML=`<p class="eyebrow">${mall.name.toUpperCase()}</p><h2 class="dialog-title">${store.name}</h2><p class="dialog-muted">${store.type} · Demonstration store</p><h3 style="font:700 14px Manrope;margin:24px 0 0">Sample products</h3><div class="product-list">${store.products.map((p,i)=>`<div class="product"><b>${p}</b><small>Demo product ${String(i+1).padStart(2,"0")}</small></div>`).join("")}</div>`;
 }
 mallGrid.addEventListener("click",e=>{const card=e.target.closest("[data-mall]");if(card)openMall(card.dataset.mall)});
 mallGrid.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-mall]")){e.preventDefault();openMall(e.target.dataset.mall)}});
-$("#dialogContent").addEventListener("click",e=>{const btn=e.target.closest("[data-store]");if(btn){const [id,index]=btn.dataset.store.split("|");openStore(id,Number(index))}});
 search.addEventListener("input",()=>renderMalls(search.value));
 $("#closeDialog").addEventListener("click",()=>dialog.close());
 dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
