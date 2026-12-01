@@ -4,3 +4,18 @@ let current=0,started=Date.now();
 const scene=document.getElementById("visualScene");
 function playNext(){current=(current+1)%scenes.length;scene.className="visual-scene "+scenes[current];started=Date.now();}
 setInterval(()=>{if(Date.now()-started>=durations[current]*1000)playNext()},100);
+
+// Keep the TV screen completely clean; swipe up to open the Malls section.
+let touchStartY = null;
+document.addEventListener("touchstart", event => {
+  touchStartY = event.changedTouches[0].clientY;
+}, {passive:true});
+document.addEventListener("touchend", event => {
+  if (touchStartY === null) return;
+  const distance = touchStartY - event.changedTouches[0].clientY;
+  if (distance > 70) window.location.href = "malls.html";
+  touchStartY = null;
+}, {passive:true});
+document.addEventListener("keydown", event => {
+  if (event.key === "ArrowUp") window.location.href = "malls.html";
+});
