@@ -10,15 +10,16 @@ const malls = [
 ];
 const $=s=>document.querySelector(s);
 const mallGrid=$("#mallGrid"), search=$("#mallSearch"), dialog=$("#detailDialog");
+function mallZone(m){return m.city==="Vanderbijlpark"?"Vaal":m.city;}
 function renderMalls(query=""){
  const filtered=malls.filter(m=>(m.name+" "+m.city+" "+m.province+" "+m.area).toLowerCase().includes(query.toLowerCase()));
  $("#mallCount").textContent=filtered.length+" mall"+(filtered.length===1?"":"s");
- mallGrid.innerHTML=filtered.length?filtered.map((m,i)=>`<article class="mall-card" data-mall="${m.id}" tabindex="0" role="button" aria-label="View ${m.name}"><div class="mall-visual"><div class="mini-building"></div><span class="mall-number">N° ${String(i+1).padStart(2,"0")}</span></div><div class="mall-card-body"><span class="mall-location">${m.city} · ${m.province}</span><h3>${m.name}</h3><div class="mall-meta"><span>${m.area}</span><span class="mall-open">View details ↗</span></div><div class="card-link"><span>EXPLORE MALL</span><span>→</span></div></div></article>`).join(""):'<div class="empty-state">No malls match that search. Try another mall or town.</div>';
+ mallGrid.innerHTML=filtered.length?filtered.map((m,i)=>`<article class="mall-card" data-mall="${m.id}" tabindex="0" role="button" aria-label="View ${m.name}"><div class="mall-visual"><div class="mini-building"></div><span class="mall-number">N° ${String(i+1).padStart(2,"0")}</span></div><div class="mall-card-body"><span class="mall-location">${mallZone(m)} on Mall · ${m.province}</span><h3>${m.name}</h3><div class="mall-meta"><span>${m.area}</span><span class="mall-open">View details ↗</span></div><div class="card-link"><span>EXPLORE MALL</span><span>→</span></div></div></article>`).join(""):'<div class="empty-state">No malls match that search. Try another mall or location.</div>';
 }
 function openMall(id){
  const mall=malls.find(m=>m.id===id);if(!mall)return;
  const website=mall.website?`<a class="button button-light" href="${mall.website}" target="_blank" rel="noopener noreferrer">Visit official mall website <span>↗</span></a>`:'<p class="dialog-muted">Official website link is not currently available.</p>';
- $("#dialogContent").innerHTML=`<p class="eyebrow">${mall.city.toUpperCase()} · ${mall.province.toUpperCase()}</p><h2 class="dialog-title">${mall.name}</h2><p class="dialog-muted">${mall.description}</p><p class="dialog-muted">Area: ${mall.area}</p><div class="mall-detail-actions">${website}</div>`;
+ $("#dialogContent").innerHTML=`<p class="eyebrow">${mallZone(mall).toUpperCase()} ON MALL · ${mall.province.toUpperCase()}</p><h2 class="dialog-title">${mall.name}</h2><p class="dialog-muted">${mall.description}</p><p class="dialog-muted">Area: ${mall.area}</p><div class="mall-detail-actions">${website}</div>`;
  dialog.showModal();
 }
 mallGrid.addEventListener("click",e=>{const card=e.target.closest("[data-mall]");if(card)openMall(card.dataset.mall)});
