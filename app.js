@@ -32,16 +32,7 @@ $("#dialogContent").addEventListener("click",e=>{const btn=e.target.closest("[da
 search.addEventListener("input",()=>renderMalls(search.value));
 $("#closeDialog").addEventListener("click",()=>dialog.close());
 dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
-const playlist=$("#playlist");let adIndex=0,elapsed=0,paused=false,lastTick=Date.now();
-function renderPlaylist(){playlist.innerHTML=ads.map((ad,i)=>`<div class="playlist-item ${i===adIndex?"active":""}"><span class="playlist-index">${String(i+1).padStart(2,"0")}</span><div><b>${ad.title}</b><small>${ad.kicker}</small></div><span class="playlist-time">${ad.duration}s</span></div>`).join("")}
-function showAd(){const ad=ads[adIndex];elapsed=0;$("#adKicker").textContent=ad.kicker;$("#adTitle").textContent=ad.title;$("#adDescription").textContent=ad.description;$("#adNumber").textContent=`AD ${String(adIndex+1).padStart(2,"0")} / ${ads.length}`;renderPlaylist();updateAdUI()}
-function updateAdUI(){const ad=ads[adIndex],remaining=Math.max(0,ad.duration-elapsed);$("#adTimer").textContent="00:"+String(Math.ceil(remaining)).padStart(2,"0");$("#adProgress").style.width=(elapsed/ad.duration*100)+"%"}
-function nextAd(){adIndex=(adIndex+1)%ads.length;showAd()}
-$("#pauseAd").addEventListener("click",()=>{paused=!paused;$("#pauseAd").textContent=paused?"▶ Resume":"Ⅱ Pause";lastTick=Date.now()});
-$("#nextAd").addEventListener("click",nextAd);
-setInterval(()=>{const now=Date.now(),delta=Math.min((now-lastTick)/1000,1);lastTick=now;if(!paused){elapsed+=delta;if(elapsed>=ads[adIndex].duration)nextAd();else updateAdUI()}},100);
 $("#year").textContent=new Date().getFullYear();
 $("#menuToggle").addEventListener("click",()=>{const nav=$("#mainNav"),open=nav.classList.toggle("open");$("#menuToggle").setAttribute("aria-expanded",String(open))});
 $("#mainNav").addEventListener("click",e=>{if(e.target.closest("a")){$("#mainNav").classList.remove("open");$("#menuToggle").setAttribute("aria-expanded","false")}});
-document.querySelectorAll("[data-home]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();window.scrollTo({top:0,behavior:"smooth"})}));
-renderMalls();showAd();
+renderMalls();
