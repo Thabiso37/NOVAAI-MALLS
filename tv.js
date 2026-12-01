@@ -13,9 +13,9 @@ document.addEventListener("touchstart", event => {
 document.addEventListener("touchend", event => {
   if (touchStartY === null) return;
   const distance = touchStartY - event.changedTouches[0].clientY;
-  if (distance > 70) window.location.href = "malls.html";
+  if (distance > 70) document.dispatchEvent(new Event("showMalls"));
   touchStartY = null;
 }, {passive:true});
 document.addEventListener("keydown", event => {
-  if (event.key === "ArrowUp") window.location.href = "malls.html";
+  if (event.key === "ArrowUp") document.dispatchEvent(new Event("showMalls"));
 });
