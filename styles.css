@@ -83,3 +83,25 @@ body.tv-home .malls-nav-item.active{color:#45d5e8}
 @keyframes atriumTwinkle{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
 @media(max-width:650px){.atrium-architecture{width:124vw;height:56vh;bottom:14%;transform:translateX(-50%) scale(.94);transform-origin:bottom center}.atrium-upper{left:8%;right:8%;height:29%;top:12%}.atrium-balcony{top:42%}.atrium-lower{left:11%;right:11%;top:49%;height:25%}.atrium-escalator{top:57%;height:18%;width:25%}.atrium-floor{bottom:-27%;height:48%}.atrium-planter{bottom:10%;width:17%;height:14%}.atrium-skylight{width:125vw;height:48vh;top:-21%}}
 @media(prefers-reduced-motion:reduce){.atrium-glow,.atrium-light,.visual-scene:before{animation:none}}
+
+
+/* Refined location-led mall cards */
+.mall-card{border:1px solid #dce6f1;border-radius:18px;box-shadow:0 8px 26px rgba(12,42,75,.055);overflow:hidden}
+.mall-card:hover{transform:translateY(-6px);box-shadow:0 22px 46px rgba(12,42,75,.14);border-color:#a9c9ed}
+.mall-visual{height:205px;display:flex;align-items:center;justify-content:center;isolation:isolate;background:radial-gradient(ellipse at 75% 15%,#3e83b8 0,transparent 42%),linear-gradient(135deg,#071a35 0%,#123e68 58%,#1769a0 100%)}
+.mall-visual:before{width:240px;height:240px;right:-65px;top:-110px;background:#7adcf333}
+.mall-visual:after{width:160px;height:160px;left:-55px;bottom:-95px;background:#45d5e822}
+.mall-visual-kicker{position:absolute;z-index:3;top:17px;left:19px;color:#b9d8f0;font-size:9px;font-weight:800;letter-spacing:.2em}
+.mini-building{width:190px;height:82px;margin-top:-25px;background:linear-gradient(180deg,#f8fdff,#b8d5e7);border:4px solid #fff;border-radius:8px 8px 2px 2px;box-shadow:0 18px 30px #0005}
+.mini-building:before{height:10px;top:-11px;background:linear-gradient(90deg,#45d5e8,#d9f6ff,#1769e0)}
+.mini-building:after{left:12px;right:12px;top:18px;height:54px;background:repeating-linear-gradient(90deg,#2c719c 0 25px,#dff4ff 25px 30px);border:3px solid #fff}
+.mall-visual-title{position:absolute;z-index:3;left:19px;bottom:17px;display:flex;align-items:baseline;gap:8px;color:#fff;text-shadow:0 2px 12px #00152d}
+.mall-visual-title strong{font:800 25px/1 Manrope,sans-serif;letter-spacing:-.04em}
+.mall-visual-title span{font-size:9px;font-weight:800;letter-spacing:.18em;color:#65e2ee}
+.mall-number{right:18px;top:17px;bottom:auto;color:#c6e2f5;font-size:9px}
+.mall-card-body{padding:20px 21px 18px}
+.mall-location{display:inline-flex;align-items:center;padding:6px 9px;border-radius:6px;background:#edf5ff;color:#1769c2;font-size:9px;letter-spacing:.09em}
+.mall-card h3{font-size:18px;margin:12px 0 9px}
+.mall-meta{min-height:20px}
+.card-link{margin-top:16px;padding-top:15px;font-size:10px;letter-spacing:.08em}
+@media(max-width:560px){.mall-visual{height:190px}.mall-visual-title strong{font-size:24px}}
