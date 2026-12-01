@@ -176,3 +176,22 @@ html{scroll-behavior:smooth}
  .malls-page-section .mall-card,.malls-page-section .mall-photo,.feature-band,.detail-dialog{animation:none;transition:none}
  .malls-page-section .mall-card:hover,.feature-band:hover{transform:none}
 }
+
+/* Mall store directory — brand wordmark tiles and responsive search */
+.store-toolbar{display:flex;align-items:center;gap:12px;margin:18px 0 15px}
+.store-search{display:flex;align-items:center;gap:8px;flex:1;min-width:0;height:44px;padding:0 12px;border:1px solid #e2eaf3;border-radius:10px;background:#f8fbff}
+.store-search span{font-size:22px;color:#1769e0}
+.store-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;font:13px 'DM Sans',sans-serif;color:#10233e}
+.store-count{font-size:10px;font-weight:800;color:#718096;white-space:nowrap}
+.store-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:min(48vh,470px);overflow:auto;padding:2px 4px 4px 2px}
+.store-logo-card{display:flex;align-items:center;gap:11px;min-width:0;padding:11px;border:1px solid #e5ecf4;border-radius:12px;background:#fff;transition:transform .2s,border-color .2s,box-shadow .2s}
+.store-logo-card:hover{transform:translateY(-2px);border-color:#b8d2ef;box-shadow:0 8px 20px #12385b0d}
+.store-wordmark{width:58px;height:48px;flex:0 0 58px;display:grid;place-items:center;padding:4px;border-radius:9px;text-align:center;font:800 10px/1.05 Manrope,sans-serif;letter-spacing:-.035em;color:#fff;background:#123b65;overflow-wrap:anywhere}
+.logo-tone-1{background:#e5243b}.logo-tone-2{background:#0d6848}.logo-tone-3{background:#f1b51c;color:#17233b}.logo-tone-4{background:#202c53}.logo-tone-5{background:#7a2d8b}.logo-tone-6{background:#1678a8}.logo-tone-7{background:#d85b22}
+.store-info{min-width:0;display:flex;flex-direction:column;gap:3px}
+.store-info strong{font:800 12px/1.2 Manrope,sans-serif;color:#10233e;overflow-wrap:anywhere}
+.store-info span{font-size:10px;color:#667991}
+.store-info small{font-size:9px;color:#94a1b1}
+.store-logo-card[hidden]{display:none}
+.mall-detail-actions{margin-top:18px}
+@media(max-width:430px){.store-directory{grid-template-columns:1fr}.store-wordmark{width:62px;flex-basis:62px}.store-toolbar{gap:8px}}
