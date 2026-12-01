@@ -105,3 +105,15 @@ body.tv-home .malls-nav-item.active{color:#45d5e8}
 .mall-meta{min-height:20px}
 .card-link{margin-top:16px;padding-top:15px;font-size:10px;letter-spacing:.08em}
 @media(max-width:560px){.mall-visual{height:190px}.mall-visual-title strong{font-size:24px}}
+
+/* Real mall photography on front-page cards */
+.mall-visual{height:220px;display:block;position:relative;background:#102b49;overflow:hidden}
+.mall-visual .mall-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.mall-photo-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,18,35,.08) 20%,rgba(4,18,35,.78) 100%)}
+.mall-photo-placeholder{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,#12395d,#286d91);color:#fff;font:700 18px Manrope}
+.mall-visual-kicker{z-index:2;text-shadow:0 1px 8px #00152d}
+.mall-visual-title{z-index:2}
+.mall-number{z-index:2}
+.mall-visual:before,.mall-visual:after{z-index:1;pointer-events:none}
+.mini-building{display:none}
+@media(max-width:560px){.mall-visual{height:205px}}
