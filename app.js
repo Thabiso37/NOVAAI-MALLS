@@ -1,11 +1,5 @@
 const malls = [
   {id:"vaal-mall",name:"Vaal Mall",city:"Vanderbijlpark",province:"Gauteng",area:"Vaal Triangle",website:"https://vaalmallshopping.co.za/",image:"https://www.nws.co.za/wp-content/uploads/2018/10/Vaal-Mall95.png",description:"A major shopping destination in the Vaal Triangle."},
-  {id:"mimosa-mall",name:"Mimosa Mall",city:"Bloemfontein",province:"Free State",area:"Brandwag",website:"https://www.mimosamall.co.za/",image:"https://getoccupi.com/cdn-cgi/image/width%3D900%2Cquality%3D85%2Cformat%3Dauto/https%3A/static.getoccupi.com/uploads/mall_photo/photo/14625/1K1A5201-Large.jpeg",description:"Shopping, dining and entertainment in Bloemfontein."},
-  {id:"loch-logan",name:"Loch Logan Waterfront",city:"Bloemfontein",province:"Free State",area:"Central Bloemfontein",website:"https://lochlogan.co.za/",image:"https://iol-prod.appspot.com/image/a1682eb2a443b4724e03e4af9ae550de40fe5ec4/1000/jpeg",description:"A waterfront shopping and entertainment destination."},
-  {id:"northridge-mall",name:"Northridge Mall",city:"Bloemfontein",province:"Free State",area:"Northern Bloemfontein",website:"https://northridgemall.co.za/",description:"A shopping destination serving Bloemfontein's northern suburbs."},
-  {id:"twin-city-mall",name:"Twin City Mall",city:"Bloemfontein",province:"Free State",area:"Heidedal",website:"https://twincitymall.co.za/",description:"A community shopping centre in Heidedal."},
-  {id:"middestad-mall",name:"Middestad Mall",city:"Bloemfontein",province:"Free State",area:"CBD",website:"https://middestadmall.co.za/",image:"https://ucarecdn.com/23f4bad2-9699-4755-a57f-cd6a7cb8ab0b/-/format/auto/-/preview/3000x3000/-/quality/lighter/",description:"A shopping centre in the heart of Bloemfontein CBD."},
-  {id:"fleurdal-mall",name:"Fleurdal Mall",city:"Bloemfontein",province:"Free State",area:"Southern Bloemfontein",website:"https://fleurdalmall.co.za/",image:"https://pub-5bcc3edf34304d04b59dc91e1ad9d2fd.r2.dev/southafrica.tortoisepath.com/uploads/2026/01/13162653/tp-image-6170.jpg",description:"A regional shopping centre in Bloemfontein's southern suburbs."},
   {id:"botshabelo-mall",name:"Botshabelo Mall",city:"Botshabelo",province:"Free State",area:"Botshabelo",website:"",description:"A community shopping mall serving Botshabelo and surrounding areas."}
 ];
 const $=s=>document.querySelector(s);
