@@ -106,19 +106,6 @@ body.tv-home .malls-nav-item.active{color:#45d5e8}
 .card-link{margin-top:16px;padding-top:15px;font-size:10px;letter-spacing:.08em}
 @media(max-width:560px){.mall-visual{height:190px}.mall-visual-title strong{font-size:24px}}
 
-/* Real mall photography on front-page cards */
-.mall-visual{height:220px;display:block;position:relative;background:#102b49;overflow:hidden}
-.mall-visual .mall-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-.mall-photo-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,18,35,.08) 20%,rgba(4,18,35,.78) 100%)}
-.mall-photo-placeholder{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,#12395d,#286d91);color:#fff;font:700 18px Manrope}
-.mall-visual-kicker{z-index:2;text-shadow:0 1px 8px #00152d}
-.mall-visual-title{z-index:2}
-.mall-number{z-index:2}
-.mall-visual:before,.mall-visual:after{z-index:1;pointer-events:none}
-.mini-building{display:none}
-@media(max-width:560px){.mall-visual{height:205px}}
-
-
 /* NOVAAI MALLS — refined, smooth directory experience */
 :root{--ease-out:cubic-bezier(.22,.75,.25,1)}
 html{scroll-behavior:smooth}
@@ -137,10 +124,6 @@ html{scroll-behavior:smooth}
 .malls-page-section .mall-card:hover{transform:translateY(-8px);box-shadow:0 24px 54px rgba(14,43,75,.14);border-color:#bdd5ef}
 .malls-page-section .mall-card:focus-visible{outline:3px solid #56a6f0;outline-offset:4px}
 .malls-page-section .mall-visual{height:clamp(210px,27vw,310px);background:#0c2b4c}
-.malls-page-section .mall-visual .mall-photo{transition:transform .9s var(--ease-out),filter .5s}
-.malls-page-section .mall-card:hover .mall-photo{transform:scale(1.055);filter:saturate(1.08)}
-.malls-page-section .mall-photo-placeholder{background:radial-gradient(ellipse at 70% 15%,#347ba4 0%,transparent 40%),linear-gradient(135deg,#071a35,#164e78 62%,#277b96);font-size:clamp(20px,3vw,30px);letter-spacing:-.04em}
-.malls-page-section .mall-photo-placeholder:before{content:"";position:absolute;width:58%;height:54%;left:21%;top:19%;border:1px solid #c6efff77;border-bottom:0;border-radius:48% 48% 0 0;box-shadow:0 0 0 14px #ffffff09,0 0 60px #7ddfff24}
 .malls-page-section .mall-visual-title{left:24px;bottom:23px;gap:10px}
 .malls-page-section .mall-visual-title strong{font-size:clamp(28px,4vw,40px)}
 .malls-page-section .mall-visual-title span{font-size:10px}
