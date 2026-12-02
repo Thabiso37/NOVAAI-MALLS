@@ -582,3 +582,13 @@ body.tv-home .malls-nav-item.active{
  .malls-page-section .mall-meta{font-size:10px}
  .malls-page-section .card-link{font-size:8px;margin-top:10px;padding-top:10px}
 }
+
+
+/* Store directory cards: picture with the store name directly underneath */
+.mall-store-card{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0;width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;color:#102b49;font:inherit}
+.mall-store-card .mall-store-picture-tile{width:100%;aspect-ratio:1/1;display:block;overflow:hidden;border:1px solid #dce5f0;border-radius:16px;background:#e8eef6;box-shadow:0 8px 22px rgba(8,30,60,.10);transition:transform .2s,box-shadow .2s}
+.mall-store-card .mall-store-picture-tile img{display:block;width:100%;height:100%;object-fit:cover}
+.mall-store-card:hover .mall-store-picture-tile{transform:translateY(-3px);box-shadow:0 14px 30px rgba(8,30,60,.16)}
+.mall-store-name{display:block;min-width:0;padding:0 3px 5px;font:700 14px/1.35 Manrope,'DM Sans',sans-serif;color:#102b49;overflow-wrap:anywhere}
+.mall-store-card:focus-visible{outline:3px solid #2478e8;outline-offset:4px;border-radius:10px}
+@media(max-width:650px){.mall-store-card{gap:8px}.mall-store-card .mall-store-picture-tile{border-radius:13px}.mall-store-name{font-size:12px}}
