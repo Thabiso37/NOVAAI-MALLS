@@ -41,7 +41,7 @@ async function openMall(id){
  if(error){grid.innerHTML='<p class="directory-loading">Store directory is temporarily unavailable. Please try again.</p>';$("#storeCount").textContent="";return}
  $("#storeCount").textContent=(stores?.length||0)+" stores";
  if(!stores?.length){grid.innerHTML='<div class="no-live-stores"><span>✦</span><b>Be one of the first stores here.</b><p>This destination is ready for independent sellers. Approved stores will appear here automatically.</p></div>';return}
- grid.innerHTML=stores.map(s=>'<button class="mall-store-row" type="button" data-store="'+s.id+'"><span class="mall-store-row-logo">'+(s.logo_url?'<img src="'+escapeHtml(s.logo_url)+'" alt="">':'<b>'+escapeHtml(s.name.slice(0,1).toUpperCase())+'</b>')+'</span><span class="mall-store-row-copy"><strong>'+escapeHtml(s.name)+'</strong><small>Independent storefront</small>'+(s.description?'<span>'+escapeHtml(s.description)+'</span>':'')+'</span><span class="mall-store-row-arrow">View store&nbsp; →</span></button>').join("");
+ grid.innerHTML=stores.map(s=>'<button class="mall-store-card" type="button" data-store="'+s.id+'"><span class="mall-store-card-logo">'+(s.logo_url?'<img src="'+escapeHtml(s.logo_url)+'" alt="'+escapeHtml(s.name)+' logo">' : '<b>'+escapeHtml(s.name.slice(0,1).toUpperCase())+'</b>')+'</span><strong>'+escapeHtml(s.name)+'</strong><small>INDEPENDENT STORE</small><span class="mall-store-card-enter">Explore store&nbsp; ↗</span></button>').join("");
  grid.querySelectorAll("[data-store]").forEach(btn=>btn.addEventListener("click",()=>openStore(btn.dataset.store)));
 }
 async function openStore(storeId){
