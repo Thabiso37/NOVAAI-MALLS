@@ -19,25 +19,44 @@ function renderMalls(query=""){
   <div class="mall-visual mall-architecture mall-architecture-${i+1}" aria-hidden="true"><div class="mall-skyline"></div><div class="mall-building-shell"><div class="mall-roofline"></div><div class="mall-glass-level level-upper"><i></i><i></i><i></i><i></i><i></i></div><div class="mall-canopy"></div><div class="mall-glass-level level-lower"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="mall-entry"><span></span></div><div class="mall-steps"></div></div><div class="mall-landscape landscape-left"></div><div class="mall-landscape landscape-right"></div><span class="mall-visual-kicker">NOVAAI DIGITAL DESTINATION</span><span class="mall-number">N° 0${i+1}</span></div>
   <div class="mall-card-body"><img class="destination-logo" src="${m.logo}" alt=""><div class="mall-card-copy"><h3>${m.name}</h3><span class="mall-location">${m.city} · ${m.province}</span><p>Independent shops. Local finds. One destination.</p></div><span class="mall-enter" aria-hidden="true">↗</span></div></article>`).join(""):'<div class="empty-state">No destinations match your search.</div>';
 }
+let currentMallId=null;
+function showMallListing(){
+ $("#mallDetailPage").hidden=true;
+ $("#malls").hidden=false;
+ $("#sellerArea").hidden=true;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
 async function openMall(id){
  const mall=malls.find(m=>m.id===id);if(!mall)return;
- $("#dialogContent").innerHTML='<div class="mall-interior-hero"><div class="interior-ceiling"></div><div class="interior-balcony"></div><div class="interior-shopfronts"><i></i><i></i><i></i><i></i><i></i></div><div class="interior-floor"></div><span class="interior-label">NOVAAI MALLS · '+escapeHtml(mall.city.toUpperCase())+'</span></div><div class="dialog-mall-heading"><img class="dialog-destination-logo" src="'+mall.logo+'" alt=""><div><p class="eyebrow">'+escapeHtml(mall.city.toUpperCase())+' · '+escapeHtml(mall.province.toUpperCase())+'</p><h2 class="dialog-title">'+escapeHtml(mall.name)+'</h2><p class="dialog-muted">'+escapeHtml(mall.description)+'</p></div></div><div class="store-section-heading"><div><p class="eyebrow">THE SHOPPING DIRECTORY</p><h3>Independent stores</h3><p>Discover businesses that have joined this destination.</p></div></div><div class="live-store-grid" id="liveStoreGrid"><p class="directory-loading">Loading stores…</p></div><div class="seller-invite"><div class="seller-invite-mark">N</div><div><b>Bring your business into this mall.</b><p>Create a seller account and open your own digital storefront.</p><button type="button" class="seller-inline-link" id="openSellerFromMall">Open seller portal →</button></div></div>';
- dialog.showModal();
- if(!db){$("#liveStoreGrid").innerHTML='<p class="directory-loading">The store directory is reconnecting. Please try again shortly.</p>';return}
+ currentMallId=id;
+ $("#malls").hidden=true;
+ $("#sellerArea").hidden=true;
+ $("#mallDetailPage").hidden=false;
+ const page=$("#mallDetailContent");
+ page.innerHTML='<button type="button" class="mall-page-back" id="backToMallList">← All malls</button><div class="mall-page-hero"><div class="mall-interior-hero"><div class="interior-ceiling"></div><div class="interior-balcony"></div><div class="interior-shopfronts"><i></i><i></i><i></i><i></i><i></i></div><div class="interior-floor"></div><span class="interior-label">NOVAAI MALLS · '+escapeHtml(mall.city.toUpperCase())+'</span></div><div class="mall-page-title"><img src="'+mall.logo+'" alt=""><div><p class="eyebrow">'+escapeHtml(mall.city.toUpperCase())+' · '+escapeHtml(mall.province.toUpperCase())+'</p><h1>'+escapeHtml(mall.name)+'</h1><p>'+escapeHtml(mall.description)+'</p></div></div></div><div class="mall-page-directory"><div class="store-section-heading"><div><p class="eyebrow">THE SHOPPING DIRECTORY</p><h2>Stores in this mall</h2><p>Choose a storefront to explore its products.</p></div><span class="directory-count" id="storeCount">Loading…</span></div><div class="mall-store-list" id="liveStoreGrid"><p class="directory-loading">Loading stores…</p></div><div class="seller-invite"><div class="seller-invite-mark">N</div><div><b>Bring your business into this mall.</b><p>Create a seller account and open your own digital storefront.</p><button type="button" class="seller-inline-link" id="openSellerFromMall">Open seller portal →</button></div></div></div>';
+ $("#backToMallList").addEventListener("click",showMallListing);
+ $("#openSellerFromMall").addEventListener("click",showSeller);
+ if(!db){$("#liveStoreGrid").innerHTML='<p class="directory-loading">The store directory is reconnecting. Please try again shortly.</p>';$("#storeCount").textContent="";return}
  const {data:stores,error}=await db.from("stores").select("id,name,slug,description,logo_url").eq("mall_slug",id).eq("status","approved").order("created_at",{ascending:false});
- if(!dialog.open)return;
+ if(currentMallId!==id||$("#mallDetailPage").hidden)return;
  const grid=$("#liveStoreGrid");
- if(error){grid.innerHTML='<p class="directory-loading">Store directory is temporarily unavailable. Please try again.</p>';return}
- if(!stores?.length){grid.innerHTML='<div class="no-live-stores"><span>✦</span><b>Be one of the first stores here.</b><p>This destination is ready for independent sellers. Approved stores will appear here automatically.</p></div>'}
- else grid.innerHTML=stores.map(s=>`<button class="live-store-card" type="button" data-store="${s.id}"><span class="live-store-logo">${s.logo_url?'<img src="'+escapeHtml(s.logo_url)+'" alt="">':'<b>'+escapeHtml(s.name.slice(0,1).toUpperCase())+'</b>'}</span><strong>${escapeHtml(s.name)}</strong><small>Independent seller</small></button>`).join("");
- $("#openSellerFromMall")?.addEventListener("click",()=>{dialog.close();showSeller()});
+ if(error){grid.innerHTML='<p class="directory-loading">Store directory is temporarily unavailable. Please try again.</p>';$("#storeCount").textContent="";return}
+ $("#storeCount").textContent=(stores?.length||0)+" stores";
+ if(!stores?.length){grid.innerHTML='<div class="no-live-stores"><span>✦</span><b>Be one of the first stores here.</b><p>This destination is ready for independent sellers. Approved stores will appear here automatically.</p></div>';return}
+ grid.innerHTML=stores.map(s=>'<button class="mall-store-row" type="button" data-store="'+s.id+'"><span class="mall-store-row-logo">'+(s.logo_url?'<img src="'+escapeHtml(s.logo_url)+'" alt="">':'<b>'+escapeHtml(s.name.slice(0,1).toUpperCase())+'</b>')+'</span><span class="mall-store-row-copy"><strong>'+escapeHtml(s.name)+'</strong><small>Independent storefront</small>'+(s.description?'<span>'+escapeHtml(s.description)+'</span>':'')+'</span><span class="mall-store-row-arrow">View store&nbsp; →</span></button>').join("");
  grid.querySelectorAll("[data-store]").forEach(btn=>btn.addEventListener("click",()=>openStore(btn.dataset.store)));
 }
 async function openStore(storeId){
+ if(!db)return;
+ const page=$("#mallDetailContent");
+ page.innerHTML='<button type="button" class="mall-page-back" id="backToMall">← Back to stores</button><p class="directory-loading">Opening storefront…</p>';
+ $("#backToMall").addEventListener("click",()=>openMall(currentMallId));
  const {data:store,error}=await db.from("stores").select("id,name,description,logo_url").eq("id",storeId).eq("status","approved").single();
- if(error||!store)return;
+ if(error||!store){page.innerHTML='<button type="button" class="mall-page-back" id="backToMall">← Back to stores</button><p class="directory-loading">This storefront is unavailable.</p>';$("#backToMall").addEventListener("click",()=>openMall(currentMallId));return}
  const {data:products}=await db.from("products").select("id,name,description,price,image_url,category").eq("store_id",storeId).eq("status","approved").order("created_at",{ascending:false});
- $("#dialogContent").innerHTML='<div class="store-detail-head">'+(store.logo_url?'<img src="'+escapeHtml(store.logo_url)+'" alt="">':'<span>'+escapeHtml(store.name.slice(0,1))+'</span>')+'<div><p class="eyebrow">INDEPENDENT STOREFRONT</p><h2>'+escapeHtml(store.name)+'</h2><p>'+escapeHtml(store.description)+'</p></div></div><div class="store-section-heading"><div><p class="eyebrow">SHOP THE COLLECTION</p><h3>Available products</h3></div></div><div class="live-product-grid">'+((products||[]).length?products.map(p=>'<article class="live-product-card">'+(p.image_url?'<img src="'+escapeHtml(p.image_url)+'" alt="">':'<div class="product-no-image">N</div>')+'<div><small>'+escapeHtml(p.category)+'</small><b>'+escapeHtml(p.name)+'</b><p>'+escapeHtml(p.description)+'</p><strong>R '+Number(p.price).toFixed(2)+'</strong></div></article>').join(""):'<p class="directory-loading">This store has not published products yet.</p>')+'</div>';
+ page.innerHTML='<button type="button" class="mall-page-back" id="backToMall">← Back to stores</button><div class="storefront-page-head">'+(store.logo_url?'<img src="'+escapeHtml(store.logo_url)+'" alt="">':'<span class="storefront-page-initial">'+escapeHtml(store.name.slice(0,1).toUpperCase())+'</span>')+'<div><p class="eyebrow">INDEPENDENT STOREFRONT</p><h1>'+escapeHtml(store.name)+'</h1><p>'+escapeHtml(store.description)+'</p></div></div><div class="mall-page-directory"><div class="store-section-heading"><div><p class="eyebrow">SHOP THE COLLECTION</p><h2>Products</h2></div></div><div class="live-product-grid">'+((products||[]).length?products.map(p=>'<article class="live-product-card">'+(p.image_url?'<img src="'+escapeHtml(p.image_url)+'" alt="">':'<div class="product-no-image">N</div>')+'<div><small>'+escapeHtml(p.category)+'</small><b>'+escapeHtml(p.name)+'</b><p>'+escapeHtml(p.description)+'</p><strong>R '+Number(p.price).toFixed(2)+'</strong></div></article>').join(""):'<p class="directory-loading">This store has not published products yet.</p>')+'</div></div>';
+ $("#backToMall").addEventListener("click",()=>openMall(currentMallId));
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 function showSeller(){ $("#malls").hidden=true;$("#sellerArea").hidden=false;window.scrollTo(0,0);refreshAuth();}
 function showMalls(){ $("#sellerArea").hidden=true;$("#malls").hidden=false;window.scrollTo(0,0);}
