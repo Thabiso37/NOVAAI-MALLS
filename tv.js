@@ -12,6 +12,13 @@ const adImage=document.getElementById("tvAdImage");
 const adCounter=document.getElementById("tvAdCounter");
 let tvAds=[],adIndex=0,adTimer=null;
 let lastAdIds="",loadingAds=false;
+const adStatus=document.createElement("div");
+adStatus.id="tvAdStatus";
+adStatus.setAttribute("role","status");
+adStatus.style.cssText="position:fixed;z-index:1000001;left:16px;bottom:16px;max-width:min(90vw,560px);padding:12px 16px;border-radius:12px;background:#071a35ef;color:#fff;font:600 14px/1.45 Arial,sans-serif;box-shadow:0 8px 28px #0006;display:block";
+adStatus.textContent="Connecting to advertising…";
+document.body.appendChild(adStatus);
+function setAdStatus(message,visible=true){adStatus.textContent=message;adStatus.style.display=visible?"block":"none";}
 async function loadTvAds(){
  if(loadingAds)return;
  loadingAds=true;
@@ -29,6 +36,7 @@ async function loadTvAds(){
   if(!valid.length){
    tvAds=[];adOverlay.hidden=true;
    if(adTimer){clearInterval(adTimer);adTimer=null;}
+   setAdStatus("No active image advertisements were returned by the advertising database.");
    console.info("NOVAAI MALLS TV: no active advertisements returned.");
    return;
   }
@@ -38,21 +46,23 @@ async function loadTvAds(){
   showTvAd();
   if(adTimer)clearInterval(adTimer);
   adTimer=setInterval(()=>{if(tvAds.length>1){adIndex=(adIndex+1)%tvAds.length;showTvAd();}},12000);
+  setAdStatus("Advertisement connection successful. "+tvAds.length+" active advert(s) found.",false);
   console.info("NOVAAI MALLS TV: loaded "+tvAds.length+" active advertisement(s).");
  }catch(error){
   console.error("NOVAAI MALLS TV advertisement load failed:",error);
-  // Keep an already loaded advertisement visible during a temporary refresh failure.
-  if(!tvAds.length)adOverlay.hidden=true;
+  if(!tvAds.length){adOverlay.hidden=true;setAdStatus("Advertisement connection failed: "+(error&&error.message?error.message:String(error)));}
+  else setAdStatus("Advertisement refresh failed; keeping the last loaded advert visible.");
  }finally{loadingAds=false;}
 }
 function showTvAd(){
  const ad=tvAds[adIndex];if(!ad)return;
  adOverlay.dataset.clickUrl=ad.click_url||"";
  adImage.alt=ad.title||"Advertisement";
- adImage.onload=()=>{adOverlay.hidden=false;};
+ adImage.onload=()=>{adOverlay.hidden=false;setAdStatus("Advertisement playing.",false);};
  adImage.onerror=()=>{
   console.error("NOVAAI MALLS TV could not load advertisement image:",ad.image_url);
   adOverlay.hidden=true;
+  setAdStatus("The advert was found, but its image failed to load. Check the image URL/network access.");
  };
  adImage.src=ad.image_url;
  adCounter.textContent=(adIndex+1)+" / "+tvAds.length;
