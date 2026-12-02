@@ -817,3 +817,14 @@ body.seller-standalone{min-height:100%;overflow-x:hidden;overflow-y:auto;-webkit
 @media(prefers-reduced-motion:reduce){
  html:has(body.seller-standalone),body.seller-standalone{scroll-behavior:auto}
 }
+
+
+/* Seller Portal mobile scroll fix: one document scroll surface, no fixed dock */
+html:has(body.seller-standalone){height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;scroll-behavior:auto;scroll-padding-top:0}
+body.seller-standalone{height:auto;min-height:100vh;overflow:visible!important;overscroll-behavior:auto;touch-action:pan-y;scroll-behavior:auto}
+.seller-standalone #mallApp{height:auto;min-height:100vh;overflow:visible!important;padding-bottom:28px!important;touch-action:pan-y}
+.seller-standalone #sellerArea{position:relative;display:block;min-height:100vh;overflow:visible;scroll-margin:0}
+.seller-standalone .seller-area-head,.seller-standalone .seller-dashboard-top,
+.seller-standalone .seller-auth-card,.seller-standalone .seller-panel,
+.seller-standalone .seller-records{position:static;transform:none;scroll-margin:0}
+.seller-standalone .malls-bottom-nav{display:none!important}
