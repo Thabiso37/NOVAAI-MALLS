@@ -14,16 +14,16 @@ const slugify=value=>value.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").repla
 function setFeedback(id,msg,isError=false){const el=$("#"+id);el.textContent=msg;el.classList.toggle("error",isError)}
 async function loadMallDestinations(){
  if(!db){renderMalls();return}
- const {data,error}=await db.from("mall_destinations").select("slug,name,city,province").eq("is_active",true).order("name");
+ const {data,error}=await db.from("mall_destinations").select("slug,name,city,province,image_url").eq("is_active",true).order("name");
  if(error){console.warn("Could not load mall destinations:",error);renderMalls();return}
  const logos={"vaal-on-mall":"assets/vaal-on-mall.svg","botshabelo-on-mall":"assets/botshabelo-on-mall.svg"};
- malls=(data||[]).map(m=>({id:m.slug,name:m.name,city:m.city,province:m.province,logo:logos[m.slug]||"assets/favicon.svg",description:"A NOVAAI digital shopping destination for independent sellers."}));
+ malls=(data||[]).map(m=>({id:m.slug,name:m.name,city:m.city,province:m.province,image_url:m.image_url||null,logo:logos[m.slug]||"assets/favicon.svg",description:"A NOVAAI digital shopping destination for independent sellers."}));
  renderMalls();
 }
 function renderMalls(query=""){
  const filtered=malls.filter(m=>(m.name+" "+m.city+" "+m.province).toLowerCase().includes(query.toLowerCase()));
  $("#mallCount").textContent=filtered.length+" destination"+(filtered.length===1?"":"s");
- mallGrid.innerHTML=filtered.length?filtered.map((m,i)=>`<article class="mall-card" data-mall="${m.id}" tabindex="0" role="button" aria-label="Enter ${m.name}"><div class="mall-card-art mall-art-${i+1}" aria-hidden="true"><div class="mall-card-sky"></div><div class="mall-card-building"><div class="mall-card-roof"></div><div class="mall-card-glass"></div><div class="mall-card-entrance"></div><div class="mall-card-light"></div></div><div class="mall-card-palms"><i></i><i></i></div><span class="mall-card-art-label">NOVAAI DIGITAL DESTINATION</span></div><div class="mall-card-footer"><span class="mall-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.4 13H5.4L4 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></span><div class="mall-card-info"><h3>${escapeHtml(m.name)}</h3><span>${escapeHtml(m.city)} · ${escapeHtml(m.province)}</span><p>${i===0?"Shop local. Shop smart.":"More choice. Better shopping."}</p></div><span class="mall-enter-button">Enter Mall <b>›</b></span></div></article>`).join(""):'<div class="empty-state">No destinations match your search.</div>';
+ mallGrid.innerHTML=filtered.length?filtered.map((m,i)=>`<article class="mall-card" data-mall="${m.id}" tabindex="0" role="button" aria-label="Enter ${m.name}">${m.image_url?`<div class="mall-card-art mall-art-${i+1}"><img class="mall-front-photo" src="${escapeHtml(m.image_url)}" alt="${escapeHtml(m.name)} mall front photo" loading="lazy"></div>`:`<div class="mall-card-art mall-art-${i+1}" aria-hidden="true"><div class="mall-card-sky"></div><div class="mall-card-building"><div class="mall-card-roof"></div><div class="mall-card-glass"></div><div class="mall-card-entrance"></div><div class="mall-card-light"></div></div><div class="mall-card-palms"><i></i><i></i></div><span class="mall-card-art-label">NOVAAI DIGITAL DESTINATION</span></div>`}<div class="mall-card-footer"><span class="mall-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.4 13H5.4L4 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></span><div class="mall-card-info"><h3>${escapeHtml(m.name)}</h3><span>${escapeHtml(m.city)} · ${escapeHtml(m.province)}</span><p>${i===0?"Shop local. Shop smart.":"More choice. Better shopping."}</p></div><span class="mall-enter-button">Enter Mall <b>›</b></span></div></article>`).join(""):'<div class="empty-state">No destinations match your search.</div>';
 }
 let currentMallId=null;
 function showMallListing(){
