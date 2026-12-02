@@ -1,23 +1,19 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071a35"><meta name="description" content="NOVAAI MALLS — Mall TV and mall discovery in one app."><title>NOVAAI MALLS</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=4">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071a35"><meta name="description" content="NOVAAI MALLS — Mall TV and mall discovery in one app."><title>NOVAAI MALLS</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=5">
 </head><body class="tv-home">
 <style>[hidden]{display:none!important}#mallApp{min-height:100vh;background:#fff}</style>
 <section id="tvHome" class="tv-home"><main class="fullscreen-tv" id="fullscreenTv" aria-label="NOVAAI MALLS full-screen television broadcast"><div class="visual-scene scene-one" id="visualScene" aria-hidden="true"><div class="atrium-glow"></div><div class="atrium-skylight"></div><div class="atrium-architecture"><div class="atrium-upper"><i></i><i></i><i></i><i></i><i></i></div><div class="atrium-balcony"></div><div class="atrium-lower"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="atrium-escalator escalator-left"></div><div class="atrium-escalator escalator-right"></div><div class="atrium-column column-left"></div><div class="atrium-column column-right"></div></div><div class="atrium-planter planter-left"></div><div class="atrium-planter planter-right"></div><div class="atrium-floor"></div><div class="atrium-light light-one"></div><div class="atrium-light light-two"></div></div></main></section>
 <div id="mallApp" hidden>
 <header class="topbar">
-<a class="brand" href="#tv" aria-label="NOVAAI MALLS TV home"><span class="brand-mark">N</span><span>NOVAAI <b>MALLS</b></span></a>
+<a class="brand" href="#tv" aria-label="NOVAAI MALLS TV home"><span class="brand-mark">N</span><span class="brand-wordmark">NOVAAI <b>MALLS</b><small>SHOP · EXPLORE · DISCOVER</small></span></a>
 <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 <nav id="mainNav"><a href="#tv">Mall TV</a><a href="#malls">Explore malls</a><button class="nav-seller-button" id="sellerOpenButton" type="button">Seller portal</button></nav>
 <a class="nav-cta" href="#tv">Watch TV <span>↗</span></a>
 </header>
 <main>
-<section class="section malls-page-section" id="malls">
-<div class="section-heading"><div><p class="eyebrow">FIND YOUR PLACE</p><h2>Explore malls</h2><p class="section-subtitle">Your next destination is closer than you think.</p></div><span class="result-count" id="mallCount">0 destinations</span></div>
-<label class="searchbox"><span>⌕</span><input id="mallSearch" type="search" placeholder="Search malls or cities..." autocomplete="off"><kbd>SEARCH</kbd></label>
-<div class="mall-grid" id="mallGrid" aria-live="polite"></div>
-</section>
+<section class="malls-page-section" id="malls"><div class="malls-welcome-hero"><div class="malls-welcome-copy"><p class="eyebrow">YOUR DIGITAL SHOPPING WORLD</p><h1>Welcome to<br><span>NOVAAI MALLS</span></h1><p>Discover independent stores, explore local finds and shop from destinations built for South African sellers.</p><a class="malls-hero-button" href="#mallDirectory">Explore destinations <span>→</span></a></div><div class="malls-welcome-art" aria-hidden="true"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-mall-building"><div class="hero-building-sign">N <b>NOVAAI MALLS</b></div><div class="hero-building-glass"></div><div class="hero-building-entry"></div></div><span class="hero-art-chip chip-top">SHOP LOCAL</span><span class="hero-art-chip chip-bottom">ONE DIGITAL WORLD</span></div></div><div class="malls-directory-wrap" id="mallDirectory"><div class="malls-directory-heading"><div><p class="eyebrow">CHOOSE YOUR DESTINATION</p><h2>Our Malls</h2><p>Choose a mall to start shopping.</p></div><span class="result-count" id="mallCount">0 destinations</span></div><label class="searchbox"><span>⌕</span><input id="mallSearch" type="search" placeholder="Search malls or cities..." autocomplete="off"><kbd>SEARCH</kbd></label><div class="mall-grid" id="mallGrid" aria-live="polite"></div></div></section>
 <section class="mall-detail-page" id="mallDetailPage" hidden><div id="mallDetailContent"></div></section>
 <section class="seller-area" id="sellerArea" hidden>
  <div class="seller-area-head"><div><p class="eyebrow">NOVAAI MALLS BUSINESS</p><h2>Seller portal</h2><p>Open your own digital storefront and publish products in a destination.</p></div><button id="backToMalls" class="seller-back-button" type="button">Back to malls</button></div>
@@ -66,7 +62,7 @@
 <a class="malls-nav-item" id="mallsNavButton" href="#malls" aria-label="Malls" title="Malls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13"/><path d="M2 21h20M7 10h2v2H7zM15 10h2v2h-2zM7 15h2v2H7zM15 15h2v2h-2zM10 21v-5h4v5"/></svg></a>
 <button class="malls-nav-item" id="sellerNavButton" type="button" aria-label="Seller portal" title="Seller portal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-1.5a7 7 0 0 1 14 0V21z"/><path d="M18 5h4M20 3v4"/></svg></button>
 </nav>
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script><script defer src="app.js?v=11"></script><script defer src="tv.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script><script defer src="app.js?v=12"></script><script defer src="tv.js"></script>
 <script>
 (function(){
  const tv=document.getElementById('tvHome'), mall=document.getElementById('mallApp');
