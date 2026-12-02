@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071a35"><meta name="description" content="NOVAAI MALLS — Mall TV and mall discovery in one app."><title>Seller Portal | NOVAAI MALLS</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=16"><style>body.seller-standalone{background:#f5f8fc!important}.seller-standalone #tvHome,.seller-standalone .topbar,.seller-standalone #malls,.seller-standalone #mallDetailPage,.seller-standalone footer{display:none!important}.seller-standalone #mallApp{display:block!important;min-height:100vh;padding-bottom:100px}.seller-standalone .seller-area{display:block!important;max-width:1120px;margin:0 auto;padding:clamp(22px,5vw,56px) 18px 110px}.seller-standalone .seller-area-head{margin-bottom:24px}.seller-standalone .seller-area-head h2{font-size:clamp(30px,5vw,46px);color:#10284b}.seller-standalone .seller-auth-card{max-width:520px;margin:30px auto;padding:clamp(20px,4vw,34px);border-radius:22px;background:#fff;box-shadow:0 18px 50px #10284b12;border:1px solid #e5ebf3}.seller-standalone .seller-dashboard{max-width:1050px;margin:0 auto}.seller-standalone .malls-bottom-nav{display:grid!important}</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071a35"><meta name="description" content="NOVAAI MALLS — Mall TV and mall discovery in one app."><title>Seller Portal | NOVAAI MALLS</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=17"><style>body.seller-standalone{background:#f5f8fc!important}.seller-standalone #tvHome,.seller-standalone .topbar,.seller-standalone #malls,.seller-standalone #mallDetailPage,.seller-standalone footer{display:none!important}.seller-standalone #mallApp{display:block!important;min-height:100vh;padding-bottom:100px}.seller-standalone .seller-area{display:block!important;max-width:1120px;margin:0 auto;padding:clamp(22px,5vw,56px) 18px 110px}.seller-standalone .seller-area-head{margin-bottom:24px}.seller-standalone .seller-area-head h2{font-size:clamp(30px,5vw,46px);color:#10284b}.seller-standalone .seller-auth-card{max-width:520px;margin:30px auto;padding:clamp(20px,4vw,34px);border-radius:22px;background:#fff;box-shadow:0 18px 50px #10284b12;border:1px solid #e5ebf3}.seller-standalone .seller-dashboard{max-width:1050px;margin:0 auto}.seller-standalone .malls-bottom-nav{display:grid!important}</style>
 </head><body class="seller-standalone">
 <style>[hidden]{display:none!important}#mallApp{min-height:100vh;background:#fff}</style>
 <section id="tvHome" class="tv-home" hidden><main class="fullscreen-tv" id="fullscreenTv" aria-label="NOVAAI MALLS full-screen television broadcast"><div class="tv-ad-overlay" id="tvAdOverlay" hidden><img id="tvAdImage" alt="Advertisement"><video id="tvAdVideo" hidden muted playsinline controls preload="auto"></video><span class="tv-ad-label">ADVERTISEMENT</span><span class="tv-ad-counter" id="tvAdCounter"></span></div><div id="tvAdStatus" role="status" style="position:fixed;z-index:1000002;left:16px;bottom:76px;max-width:min(90vw,560px);padding:12px 16px;border-radius:12px;background:#071a35ef;color:#fff;font:600 14px/1.45 Arial,sans-serif">Starting Mall TV advertising…</div><div class="visual-scene scene-one" id="visualScene" aria-hidden="true"><div class="atrium-glow"></div><div class="atrium-skylight"></div><div class="atrium-architecture"><div class="atrium-upper"><i></i><i></i><i></i><i></i><i></i></div><div class="atrium-balcony"></div><div class="atrium-lower"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="atrium-escalator escalator-left"></div><div class="atrium-escalator escalator-right"></div><div class="atrium-column column-left"></div><div class="atrium-column column-right"></div></div><div class="atrium-planter planter-left"></div><div class="atrium-planter planter-right"></div><div class="atrium-floor"></div><div class="atrium-light light-one"></div><div class="atrium-light light-two"></div></div></main></section>
@@ -36,6 +36,9 @@
     <label>Store web address<input id="storeSlug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="thandis-fashion"></label>
     <label>Short store description (up to 25 words)<textarea id="storeDescription" maxlength="300" rows="2" placeholder="e.g. Fashion, shoes and accessories"></textarea></label>
     <label>Store logo (PNG, JPG or WebP)<input id="storeLogo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+    <label>Store phone number (optional)<input id="newStorePhone" type="tel" maxlength="30" placeholder="+27 00 000 0000"></label>
+    <label>WhatsApp number (optional)<input id="newStoreWhatsapp" type="tel" maxlength="30" placeholder="+27 00 000 0000"></label>
+    <small class="seller-contact-hint">These contact numbers will be shown publicly on your product pages.</small>
     <button class="seller-primary-button" type="submit">Submit storefront</button><p class="seller-feedback" id="storeFeedback" role="status"></p>
    </form>
    <form id="createProductForm" class="seller-form seller-panel">
@@ -49,7 +52,16 @@
     <button class="seller-primary-button" type="submit">Submit product</button><p class="seller-feedback" id="productFeedback" role="status"></p>
    </form>
   </div>
-  <div class="seller-panel seller-records"><p class="eyebrow">03 · YOUR BUSINESS</p><h3>Your storefronts & products</h3><div id="sellerRecords"></div><p class="seller-review-note">New storefronts and products enter review before appearing publicly in the malls.</p></div>
+  <form id="storeContactForm" class="seller-form seller-panel seller-contact-panel">
+    <p class="eyebrow">03 · SELLER CONTACT DETAILS</p><h3>Manage store contact details</h3>
+    <label>Your storefront<select id="contactStore" required><option value="">Create a store first</option></select></label>
+    <label>Call phone number<input id="contactPhone" type="tel" maxlength="30" placeholder="+27 00 000 0000"></label>
+    <label>WhatsApp number<input id="contactWhatsapp" type="tel" maxlength="30" placeholder="+27 00 000 0000"></label>
+    <button class="seller-primary-button" type="submit">Save contact details</button>
+    <p class="seller-feedback" id="contactStoreFeedback" role="status"></p>
+    <small class="seller-contact-hint">These numbers are public on your approved product pages. Leave a field empty to hide that contact button.</small>
+   </form>
+   <div class="seller-panel seller-records"><p class="eyebrow">04 · YOUR BUSINESS</p><h3>Your storefronts & products</h3><div id="sellerRecords"></div><p class="seller-review-note">New storefronts and products enter review before appearing publicly in the malls.</p></div>
  </div>
 </section>
 
@@ -62,7 +74,7 @@
 <a class="malls-nav-item" id="mallsNavButton" href="#malls" aria-label="Malls" title="Malls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-5 9 5v12"/><path d="M2 21h20M7 10h3v3H7zM14 10h3v3h-3zM7 16h3v3H7zM14 16h3v3h-3zM10 21v-4h4v4"/></svg></a>
 <button class="malls-nav-item" id="sellerNavButton" type="button" aria-label="Seller portal" title="Seller portal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21v-1.7a7 7 0 0 1 14 0V21z"/><path d="M18 4.5h4v4"/></svg></button>
 </nav>
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script><script defer src="app.js?v=22"></script><script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script><script defer src="app.js?v=23"></script><script>
 (function(){
 "use strict";
 const SUPABASE_URL="https://naeaddqpkhedqwmgqqme.supabase.co";
