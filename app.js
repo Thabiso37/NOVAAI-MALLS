@@ -69,11 +69,16 @@ async function openStore(storeId){
  const rows=products||[];
  page.innerHTML='<button type="button" class="mall-page-back" id="backToMall">← Back to stores</button>'+
  '<section class="market-style-store">'+
- '<div class="market-style-banner">'+(store.logo_url?'<img src="'+escapeHtml(store.logo_url)+'" alt="'+escapeHtml(store.name)+' store image">':'<span class="market-style-monogram">'+escapeHtml(store.name.slice(0,1).toUpperCase())+'</span>')+'</div>'+
+ '<div class="market-style-banner">'+(store.logo_url?'<img src="'+escapeHtml(store.logo_url)+'" alt="'+escapeHtml(store.name)+' store image">':'<span class="market-style-monogram">'+escapeHtml(store.name.slice(0,1).toUpperCase())+'</span>')+'<button type="button" class="store-photo-share" id="shareStoreButton" aria-label="Share this store" title="Share this store"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"></path></svg></button></div>'+
  '<div class="market-style-identity"><div class="market-style-store-logo">'+(store.logo_url?'<img src="'+escapeHtml(store.logo_url)+'" alt="">':'<span>'+escapeHtml(store.name.slice(0,1).toUpperCase())+'</span>')+'</div><div class="market-style-store-info"><p class="eyebrow">INDEPENDENT STOREFRONT</p><h1>'+escapeHtml(store.name)+'</h1><p>'+escapeHtml(store.description||"Browse products from this independent seller.")+'</p><div class="market-style-store-meta"><span>✦ Approved store</span><span>'+rows.length+' product'+(rows.length===1?"":"s")+'</span></div></div></div>'+
  '<div class="market-style-products-head"><div><p class="eyebrow">SHOP THE COLLECTION</p><h2>Products from this Store</h2></div><span>'+rows.length+' available</span></div>'+
  '<div class="market-style-product-grid">'+(rows.length?rows.map(p=>'<article class="market-style-product-card">'+(p.image_url?'<img loading="lazy" src="'+escapeHtml(p.image_url)+'" alt="'+escapeHtml(p.name)+'">':'<div class="market-style-product-placeholder">N</div>')+'<div class="market-style-product-info"><small>'+escapeHtml(p.category||"General")+'</small><b>'+escapeHtml(p.name||"Product")+'</b><p>'+escapeHtml(p.description||"")+'</p><strong>R '+Number(p.price||0).toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2})+'</strong></div></article>').join(""):'<div class="market-style-empty"><b>No products available yet</b><p>This store has not published approved products. Check back soon.</p></div>')+'</div></section>';
  $("#backToMall").addEventListener("click",()=>openMall(currentMallId));
+ $("#shareStoreButton").addEventListener("click",async()=>{
+  const shareUrl=new URL(window.location.href);shareUrl.searchParams.set("store",store.id);
+  const shareData={title:store.name+" | NOVAAI MALLS",text:"Visit "+store.name+" on NOVAAI MALLS.",url:shareUrl.toString()};
+  try{if(navigator.share){await navigator.share(shareData)}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareData.url);const b=$("#shareStoreButton");b.setAttribute("aria-label","Store link copied");b.title="Store link copied";setTimeout(()=>{if(b.isConnected){b.setAttribute("aria-label","Share this store");b.title="Share this store"}},2200)}else{window.prompt("Copy this store link:",shareData.url)}}catch(err){if(err.name!=="AbortError")window.prompt("Copy this store link:",shareData.url)}
+ });
  window.scrollTo({top:0,behavior:"smooth"});
 }
 function showSeller(){ $("#malls").hidden=true;$("#mallDetailPage").hidden=true;$("#sellerArea").hidden=false;window.scrollTo(0,0);refreshAuth();}
@@ -159,4 +164,4 @@ if(db)db.auth.onAuthStateChange(()=>{setTimeout(refreshAuth,0)});
 $("#year").textContent=new Date().getFullYear();
 $("#menuToggle").addEventListener("click",()=>{const nav=$("#mainNav"),open=nav.classList.toggle("open");$("#menuToggle").setAttribute("aria-expanded",String(open))});
 $("#mainNav").addEventListener("click",e=>{if(e.target.closest("a")){$("#mainNav").classList.remove("open");$("#menuToggle").setAttribute("aria-expanded","false")}});
-loadMallDestinations();setAuthMode("login");
+loadMallDestinations().then(async()=>{const sharedStoreId=new URLSearchParams(window.location.search).get("store");if(!sharedStoreId||!db)return;const {data:sharedStore}=await db.from("stores").select("id,mall_slug").eq("id",sharedStoreId).eq("status","approved").maybeSingle();if(sharedStore&&malls.some(m=>m.id===sharedStore.mall_slug)){await openMall(sharedStore.mall_slug);await openStore(sharedStore.id)}});setAuthMode("login");
