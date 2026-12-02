@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071a35"><meta name="description" content="NOVAAI MALLS — Mall TV and mall discovery in one app."><title>NOVAAI MALLS</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=11">
 </head><body class="tv-home">
 <style>[hidden]{display:none!important}#mallApp{min-height:100vh;background:#fff}</style>
-<section id="tvHome" class="tv-home"><main class="fullscreen-tv" id="fullscreenTv" aria-label="NOVAAI MALLS full-screen television broadcast"><div class="tv-ad-overlay" id="tvAdOverlay" hidden><img id="tvAdImage" alt="Advertisement"><span class="tv-ad-label">ADVERTISEMENT</span><span class="tv-ad-counter" id="tvAdCounter"></span></div><div id="tvAdStatus" role="status" style="position:fixed;z-index:1000002;left:16px;bottom:76px;max-width:min(90vw,560px);padding:12px 16px;border-radius:12px;background:#071a35ef;color:#fff;font:600 14px/1.45 Arial,sans-serif">Starting Mall TV advertising…</div><div class="visual-scene scene-one" id="visualScene" aria-hidden="true"><div class="atrium-glow"></div><div class="atrium-skylight"></div><div class="atrium-architecture"><div class="atrium-upper"><i></i><i></i><i></i><i></i><i></i></div><div class="atrium-balcony"></div><div class="atrium-lower"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="atrium-escalator escalator-left"></div><div class="atrium-escalator escalator-right"></div><div class="atrium-column column-left"></div><div class="atrium-column column-right"></div></div><div class="atrium-planter planter-left"></div><div class="atrium-planter planter-right"></div><div class="atrium-floor"></div><div class="atrium-light light-one"></div><div class="atrium-light light-two"></div></div></main></section>
+<section id="tvHome" class="tv-home"><main class="fullscreen-tv" id="fullscreenTv" aria-label="NOVAAI MALLS full-screen television broadcast"><div class="tv-ad-overlay" id="tvAdOverlay" hidden><img id="tvAdImage" alt="Advertisement"><video id="tvAdVideo" hidden muted playsinline controls preload="auto"></video><span class="tv-ad-label">ADVERTISEMENT</span><span class="tv-ad-counter" id="tvAdCounter"></span></div><div id="tvAdStatus" role="status" style="position:fixed;z-index:1000002;left:16px;bottom:76px;max-width:min(90vw,560px);padding:12px 16px;border-radius:12px;background:#071a35ef;color:#fff;font:600 14px/1.45 Arial,sans-serif">Starting Mall TV advertising…</div><div class="visual-scene scene-one" id="visualScene" aria-hidden="true"><div class="atrium-glow"></div><div class="atrium-skylight"></div><div class="atrium-architecture"><div class="atrium-upper"><i></i><i></i><i></i><i></i><i></i></div><div class="atrium-balcony"></div><div class="atrium-lower"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="atrium-escalator escalator-left"></div><div class="atrium-escalator escalator-right"></div><div class="atrium-column column-left"></div><div class="atrium-column column-right"></div></div><div class="atrium-planter planter-left"></div><div class="atrium-planter planter-right"></div><div class="atrium-floor"></div><div class="atrium-light light-one"></div><div class="atrium-light light-two"></div></div></main></section>
 <div id="mallApp" hidden>
 <header class="topbar">
 <a class="brand" href="#tv" aria-label="NOVAAI MALLS TV home"><span class="brand-mark">N</span><span class="brand-wordmark">NOVAAI <b>MALLS</b><small>SHOP · EXPLORE · DISCOVER</small></span></a>
@@ -65,50 +65,60 @@
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script><script defer src="app.js?v=15"></script><script>
 (function(){
 "use strict";
-const URL="https://naeaddqpkhedqwmgqqme.supabase.co";
-const KEY="sb_publishable__p7FH1vEdQH8SYKczGO4Xg_sqQ2eO0A";
-const overlay=document.getElementById("tvAdOverlay");
-const image=document.getElementById("tvAdImage");
-const counter=document.getElementById("tvAdCounter");
-const status=document.getElementById("tvAdStatus");
-if(!overlay||!image||!status){console.error("Mall TV player markup is missing.");return;}
-let ads=[],index=0,timer=null,loading=false;
-function message(value,show){status.textContent=value;status.style.display=show?"block":"none";}
-function displayAd(){
- const ad=ads[index];if(!ad)return;
- image.onload=function(){overlay.hidden=false;message("",false);};
- image.onerror=function(){overlay.hidden=true;message("Advert found, but its image could not load. Please check the stored image URL.",true);};
- image.alt=ad.title||"Advertisement";
- image.src=ad.image_url;
- counter.textContent=(index+1)+" / "+ads.length;
- if(image.complete&&image.naturalWidth>0){overlay.hidden=false;message("",false);}
+const SUPABASE_URL="https://naeaddqpkhedqwmgqqme.supabase.co";
+const SUPABASE_KEY="sb_publishable__p7FH1vEdQH8SYKczGO4Xg_sqQ2eO0A";
+const overlay=document.getElementById("tvAdOverlay"),image=document.getElementById("tvAdImage"),video=document.getElementById("tvAdVideo"),counter=document.getElementById("tvAdCounter"),status=document.getElementById("tvAdStatus");
+if(!overlay||!image||!video||!status){console.error("Mall TV player elements are missing.");return;}
+let ads=[],index=0,signature="",refreshing=false,advanceTimer=null;
+function statusMessage(text,show=true){status.textContent=text;status.style.display=show?"block":"none";}
+function clearAdvance(){if(advanceTimer){clearTimeout(advanceTimer);advanceTimer=null;}}
+function advance(){clearAdvance();if(!ads.length)return;index=(index+1)%ads.length;playCurrent();}
+function playCurrent(){
+ if(!ads.length)return;
+ clearAdvance();
+ const ad=ads[index];counter.textContent=(index+1)+" / "+ads.length;
+ if(ad.media_type==="video"&&ad.video_url){
+  image.hidden=true;image.removeAttribute("src");video.hidden=false;video.pause();
+  video.onended=advance;
+  video.onerror=function(){statusMessage("Video advert could not load. Skipping to the next advert.");advanceTimer=setTimeout(advance,3500);};
+  video.src=ad.video_url;video.load();video.muted=true;overlay.hidden=false;
+  statusMessage("Starting video advertisement…",true);
+  const attempt=video.play();
+  if(attempt&&typeof attempt.catch==="function")attempt.catch(function(){statusMessage("Video is ready. Press Play on the video controls to start it.");});
+  video.onplaying=function(){overlay.hidden=false;statusMessage("",false);};
+ }else if(ad.image_url){
+  video.pause();video.removeAttribute("src");video.load();video.hidden=true;image.hidden=false;
+  image.onload=function(){overlay.hidden=false;statusMessage("",false);};
+  image.onerror=function(){overlay.hidden=true;statusMessage("Image advert could not load. Moving to the next advert.");advanceTimer=setTimeout(advance,3500);};
+  image.src=ad.image_url;
+  if(image.complete&&image.naturalWidth>0){overlay.hidden=false;statusMessage("",false);}
+  advanceTimer=setTimeout(advance,12000);
+ }else{
+  statusMessage("This advert has no playable media. Skipping it.");advanceTimer=setTimeout(advance,2500);
+ }
 }
-async function refresh(){
- if(loading)return;loading=true;
+async function refreshAds(){
+ if(refreshing)return;refreshing=true;
  try{
-  message("Connecting to advertising…",true);
-  const endpoint=URL+"/rest/v1/mall_advertisements?select=id,title,image_url,click_url,sort_order,created_at&is_active=eq.true&order=sort_order.asc,created_at.asc";
-  const response=await fetch(endpoint,{method:"GET",cache:"no-store",headers:{apikey:KEY,Accept:"application/json"}});
-  if(!response.ok)throw new Error("Server returned HTTP "+response.status);
+  const endpoint=SUPABASE_URL+"/rest/v1/mall_advertisements?select=id,title,media_type,image_url,video_url,click_url,sort_order,created_at&is_active=eq.true&order=sort_order.asc,created_at.asc";
+  const response=await fetch(endpoint,{method:"GET",cache:"no-store",headers:{apikey:SUPABASE_KEY,Accept:"application/json"}});
+  if(!response.ok)throw new Error("Advertising server returned HTTP "+response.status);
   const rows=await response.json();
-  ads=Array.isArray(rows)?rows.filter(a=>a&&a.image_url&&/^https:\/\//i.test(a.image_url)):[];
-  if(!ads.length){overlay.hidden=true;message("No active image adverts are available for Mall TV.",true);if(timer){clearInterval(timer);timer=null;}return;}
-  index=index%ads.length;displayAd();
-  if(timer)clearInterval(timer);
-  timer=setInterval(function(){if(ads.length>1){index=(index+1)%ads.length;displayAd();}},12000);
- }catch(error){console.error("Mall TV advert player:",error);if(!ads.length)overlay.hidden=true;message("Mall TV could not load adverts: "+error.message,true);}
- finally{loading=false;}
+  const next=(Array.isArray(rows)?rows:[]).filter(ad=>(ad.media_type==="video"&&ad.video_url)||(ad.media_type!=="video"&&ad.image_url));
+  const nextSignature=next.map(ad=>ad.id+":"+ad.media_type+":"+(ad.image_url||ad.video_url)).join("|");
+  if(nextSignature!==signature){
+   ads=next;signature=nextSignature;index=0;
+   if(!ads.length){clearAdvance();video.pause();video.hidden=true;image.hidden=true;overlay.hidden=true;statusMessage("No active image or video advertisements are available.",true);}
+   else playCurrent();
+  }
+ }catch(error){console.error("Mall TV advertisement refresh failed:",error);if(!ads.length)statusMessage("Mall TV could not load advertisements: "+error.message,true);}
+ finally{refreshing=false;}
 }
-overlay.addEventListener("click",function(){const ad=ads[index];if(ad&&ad.click_url)window.open(ad.click_url,"_blank","noopener,noreferrer");});
-refresh();
-setInterval(refresh,15000);
-const scenes=["scene-one","scene-two","scene-three","scene-four","scene-five"],durations=[8,5,10,7,10];
-let current=0,started=Date.now();const scene=document.getElementById("visualScene");
+overlay.addEventListener("click",function(event){if(event.target===video||event.target.closest("video"))return;const ad=ads[index];if(ad&&ad.click_url)window.open(ad.click_url,"_blank","noopener,noreferrer");});
+refreshAds();setInterval(refreshAds,15000);
+const scenes=["scene-one","scene-two","scene-three","scene-four","scene-five"],durations=[8,5,10,7,10];let current=0,started=Date.now();const scene=document.getElementById("visualScene");
 setInterval(function(){if(scene&&Date.now()-started>=durations[current]*1000){current=(current+1)%scenes.length;scene.className="visual-scene "+scenes[current];started=Date.now();}},250);
-let touchY=null;
-document.addEventListener("touchstart",function(e){touchY=e.changedTouches[0].clientY;},{passive:true});
-document.addEventListener("touchend",function(e){if(touchY===null)return;const delta=touchY-e.changedTouches[0].clientY;if(delta>70)document.dispatchEvent(new Event("showMalls"));touchY=null;},{passive:true});
-document.addEventListener("keydown",function(e){if(e.key==="ArrowUp")document.dispatchEvent(new Event("showMalls"));});
+let touchY=null;document.addEventListener("touchstart",function(e){touchY=e.changedTouches[0].clientY;},{passive:true});document.addEventListener("touchend",function(e){if(touchY===null)return;if(touchY-e.changedTouches[0].clientY>70)document.dispatchEvent(new Event("showMalls"));touchY=null;},{passive:true});document.addEventListener("keydown",function(e){if(e.key==="ArrowUp")document.dispatchEvent(new Event("showMalls"));});
 })();
 </script>
 <script>
