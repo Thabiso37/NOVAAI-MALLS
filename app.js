@@ -140,6 +140,7 @@ async function refreshAuth(){
  $("#sellerAuthCard").hidden=!!currentUser;$("#sellerDashboard").hidden=!currentUser;
  if(currentUser)await loadSellerDashboard();
 }
+function syncStoreContactFields(){const s=ownedStores.find(x=>x.id===$("#contactStore").value);$("#contactPhone").value=s?.phone_number||"";$("#contactWhatsapp").value=s?.whatsapp_number||"";$("#contactStoreFeedback").textContent="";}
 async function loadSellerDashboard(){
  $("#sellerWelcome").textContent="Welcome"+(currentUser.user_metadata?.display_name?" "+currentUser.user_metadata.display_name:"");
  $("#sellerAccountEmail").textContent=currentUser.email||"";
@@ -147,6 +148,8 @@ async function loadSellerDashboard(){
  if(error){setFeedback("storeFeedback",error.message,true);return}
  ownedStores=stores||[];
  $("#productStore").innerHTML=ownedStores.length?ownedStores.map(s=>'<option value="'+s.id+'">'+escapeHtml(s.name)+' · '+escapeHtml(s.status)+'</option>').join(""):'<option value="">Create a store first</option>';
+  $("#contactStore").innerHTML=ownedStores.length?ownedStores.map(s=>'<option value="'+s.id+'">'+escapeHtml(s.name)+'</option>').join(""):'<option value="">Create a store first</option>';
+  syncStoreContactFields();
  $("#sellerRecords").innerHTML=ownedStores.length?ownedStores.map(s=>'<div class="seller-record-row"><div><b>'+escapeHtml(s.name)+'</b><small>'+escapeHtml(malls.find(m=>m.id===s.mall_slug)?.name||s.mall_slug)+'</small></div><span class="status-pill status-'+s.status+'">'+escapeHtml(s.status)+'</span></div>').join(""):'<p class="directory-loading">You have not opened a storefront yet.</p>';
  const {data:products}=await db.from("products").select("id,name,status,price,store_id").eq("owner_id",currentUser.id).order("created_at",{ascending:false});
  if(products?.length)$("#sellerRecords").innerHTML+='<div class="seller-product-list"><b>Your product submissions</b>'+products.map(p=>'<div class="seller-record-row"><div><b>'+escapeHtml(p.name)+'</b><small>R '+Number(p.price).toFixed(2)+'</small></div><span class="status-pill status-'+p.status+'">'+escapeHtml(p.status)+'</span></div>').join("")+'</div>';
@@ -191,11 +194,22 @@ $("#createStoreForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!currentUser)return;setFeedback("storeFeedback","Submitting storefront…");
  try{
   const logo_url=await uploadAsset($("#storeLogo").files[0]);
-  const payload={mall_slug:$("#storeMall").value,owner_id:currentUser.id,name:$("#storeName").value.trim(),slug:slugify($("#storeSlug").value),description:$("#storeDescription").value.trim().split(/\s+/).slice(0,25).join(" "),logo_url,status:"pending"};
+  const payload={mall_slug:$("#storeMall").value,owner_id:currentUser.id,name:$("#storeName").value.trim(),slug:slugify($("#storeSlug").value),description:$("#storeDescription").value.trim().split(/\s+/).slice(0,25).join(" "),logo_url,phone_number:$("#newStorePhone").value.trim()||null,whatsapp_number:$("#newStoreWhatsapp").value.trim()||null,status:"pending"};
   const {error}=await db.from("stores").insert(payload);if(error)throw error;
   e.target.reset();$("#storeSlug").dataset.edited="";setFeedback("storeFeedback","Storefront submitted for review. It will appear in the mall after approval.");await loadSellerDashboard();
  }catch(err){setFeedback("storeFeedback",err.message||"Could not submit storefront.",true)}
 });
+ $("#contactStore").addEventListener("change",syncStoreContactFields);
+ $("#storeContactForm").addEventListener("submit",async e=>{
+  e.preventDefault();const store=ownedStores.find(s=>s.id===$("#contactStore").value);if(!store||!currentUser)return;
+  setFeedback("contactStoreFeedback","Saving contact details…");
+  const phone_number=$("#contactPhone").value.trim()||null,whatsapp_number=$("#contactWhatsapp").value.trim()||null;
+  const {error}=await db.from("stores").update({phone_number,whatsapp_number}).eq("id",store.id).eq("owner_id",currentUser.id);
+  if(error){setFeedback("contactStoreFeedback",error.message,true);return}
+  store.phone_number=phone_number;store.whatsapp_number=whatsapp_number;
+  setFeedback("contactStoreFeedback","Contact details saved. They will appear on your approved product pages.");
+ });
+
 $("#createProductForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!currentUser)return;setFeedback("productFeedback","Submitting product…");
  try{
