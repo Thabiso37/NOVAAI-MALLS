@@ -778,3 +778,31 @@ body:not(.tv-home){padding-bottom:96px}
 .global-ad-empty b{font:800 12px Manrope,sans-serif;color:#38275c}
 .global-ad-empty small{font-size:10px;color:#7b718e}
 @media(max-width:560px){.global-ad-board-section{padding-left:12px;padding-right:12px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}.global-ad-board{min-height:92px;border-radius:12px}.global-ad-frame{height:clamp(92px,30vw,140px);border-radius:11px}.global-ad-empty{min-height:92px;padding:13px}}
+
+/* Clothing size selector and live garment measurements */
+.clothing-size-fields{margin:4px 0 16px;padding:14px;border:1px solid #dce5f1;border-radius:12px;background:#f7f9fc}
+.clothing-size-fields[hidden],.mall-clothing-sizes[hidden]{display:none!important}
+.clothing-size-help{font-size:12px;color:#64748b;line-height:1.5;margin:6px 0 12px}
+.clothing-size-editor{overflow-x:auto}
+.clothing-size-editor-head,.clothing-size-editor-row{display:grid;grid-template-columns:42px repeat(5,minmax(66px,1fr));gap:6px;align-items:center;min-width:390px}
+.clothing-size-editor-head{font-size:10px;font-weight:800;color:#607087;padding:0 0 7px}
+.clothing-size-editor-row{margin:0 0 7px}
+.clothing-size-editor-row>b{font-size:12px;color:#183354}
+.clothing-size-editor-row input{width:100%;min-width:0;height:36px;border:1px solid #d8e1ec;border-radius:7px;padding:5px;font-size:12px;background:#fff}
+.mall-clothing-sizes{margin:16px 0;padding:16px;border:1px solid #e1e8f1;border-radius:15px;background:#fff}
+.mall-clothing-size-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.mall-clothing-size-heading .eyebrow{margin:0 0 4px;color:#718096;font-size:9px;font-weight:800;letter-spacing:.12em}
+.mall-clothing-size-heading h2{margin:0;color:#10284b;font-size:18px}
+.mall-clothing-selected-label{font-size:11px;font-weight:750;color:#526174}
+.mall-clothing-size-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 9px}
+.mall-clothing-size-chip{position:relative;flex:0 0 48px;min-height:44px;border:1px solid #d9e1ec;border-radius:10px;background:#f8fafc;color:#26384e;font-size:13px;font-weight:850;cursor:pointer}
+.mall-clothing-size-chip.active{border-color:#10284b;background:#10284b;color:#fff}
+.mall-clothing-size-chip:disabled{opacity:.38;text-decoration:line-through;cursor:not-allowed}
+.mall-clothing-size-chip small{position:absolute;left:50%;top:-9px;transform:translateX(-50%);white-space:nowrap;padding:3px 5px;border-radius:5px;background:#d92d3a;color:#fff;font-size:8px;font-weight:850;text-decoration:none}
+.mall-clothing-measurements{padding:13px;border-radius:11px;background:#f1f3f6;color:#25354b}
+.mall-clothing-measurements>b{display:block;margin-bottom:10px;font-size:12px}
+.mall-clothing-measurements>p{margin:0;color:#68778a;font-size:12px}
+.mall-clothing-measurement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mall-clothing-measurement-grid>span{display:flex;justify-content:space-between;gap:8px;color:#68778a;font-size:11px}
+.mall-clothing-measurement-grid strong{color:#172d4a;font-size:11px;white-space:nowrap}
+@media(max-width:420px){.mall-clothing-sizes{padding:12px}.mall-clothing-size-chip{flex-basis:44px}.mall-clothing-measurement-grid>span{flex-direction:column;gap:2px}}
