@@ -40,8 +40,8 @@ body.tv-home{margin:0;overflow:hidden;background:#06152b}
 @media(max-width:650px){.scene-orb{width:60vw;top:9%;right:-8%}.scene-rings{width:110vw;right:-28%;top:-2%}.scene-building{width:88vw;height:32vh;bottom:17%;padding:28px 12px 0;gap:8px}.scene-two .scene-building,.scene-three .scene-building,.scene-four .scene-building,.scene-five .scene-building{width:88vw;height:34vh}.scene-floor{height:34%;bottom:-17%}}
 
 /* Compact fixed bottom navigation, matching NOVAAI MARKET's mobile icon bar */
-.malls-bottom-nav{position:fixed;z-index:10000;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:rgba(255,255,255,.97);border-top:1px solid #e3e8f0;padding:7px 12px calc(7px + env(safe-area-inset-bottom,0px));box-shadow:0 -5px 22px rgba(16,40,75,.12);backdrop-filter:blur(12px)}
-.malls-nav-item{display:flex;min-width:0;align-items:center;justify-content:center;color:#778195;text-decoration:none;padding:5px;min-height:36px}
+.malls-bottom-nav{position:fixed;z-index:10000;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:rgba(255,255,255,.97);border-top:1px solid #e3e8f0;padding:7px 12px calc(7px + env(safe-area-inset-bottom,0px));box-shadow:0 -5px 22px rgba(16,40,75,.12);backdrop-filter:blur(12px)}
+.malls-nav-item{border:0;background:transparent;cursor:pointer;display:flex;min-width:0;align-items:center;justify-content:center;color:#778195;text-decoration:none;padding:5px;min-height:36px}
 .malls-nav-item svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .malls-nav-item.active{color:#1769e0}
 #mallApp{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
