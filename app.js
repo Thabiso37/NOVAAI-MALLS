@@ -101,6 +101,31 @@ async function openStore(storeId){
  });
  window.scrollTo({top:0,behavior:"smooth"});
 }
+async function openMallProduct(product,store){
+ const page=$("#mallDetailContent");if(!product||!store)return;
+ const phone=String(store.phone_number||"").trim(),whatsapp=String(store.whatsapp_number||"").trim();
+ const digits=value=>{let d=String(value||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);if(d.startsWith("0"))d="27"+d.slice(1);else if(d.length===9&&/^[678]/.test(d))d="27"+d;return d};
+ const callHref=phone?"tel:"+phone.replace(/[^+\d]/g,""):"";
+ const waDigits=digits(whatsapp),waHref=waDigits?"https://wa.me/"+waDigits+"?text="+encodeURIComponent("Hi, I am interested in "+(product.name||"your product")+" on NOVAAI MALLS."):"";
+ const money="R "+Number(product.price||0).toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2});
+ page.innerHTML='<button type="button" class="mall-page-back" id="backToProductStore">← Back to store</button>'+
+ '<section class="mall-product-detail">'+
+ '<div class="mall-product-detail-photo">'+(product.image_url?'<img src="'+escapeHtml(product.image_url)+'" alt="'+escapeHtml(product.name||"Product photo")+'">':'<div class="market-style-product-placeholder">N</div>')+'<button type="button" class="mall-product-share" id="shareMallProduct" aria-label="Share product" title="Share product"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"></path></svg></button></div>'+
+ '<div class="mall-product-detail-content"><p class="eyebrow">'+escapeHtml(product.category||"GENERAL")+'</p><h1>'+escapeHtml(product.name||"Product")+'</h1><div class="mall-product-detail-price">'+money+'</div>'+
+ '<section class="mall-product-description"><h2>Product information</h2><p>'+escapeHtml(product.description||"The seller has not supplied a product description.")+'</p></section>'+
+ '<section class="mall-product-seller"><p class="eyebrow">APPROVED SELLER</p><h2>'+escapeHtml(store.name)+'</h2><p class="mall-product-seller-note">Contact the seller directly about this product.</p><div class="mall-product-contact">'+
+ (phone?'<a class="mall-product-contact-button mall-call-button" href="'+escapeHtml(callHref)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2Z"/></svg>Call Seller</a>':'')+
+ (waHref?'<a class="mall-product-contact-button mall-whatsapp-button" href="'+escapeHtml(waHref)+'" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5Z"/><path d="M8.2 7.8c.3-.5.6-.5.9-.5h.5l1.1 2.4-.8.9c.7 1.3 1.7 2.2 3 2.8l.8-.9 2.4 1.1v.5c0 .4-.2.8-.6 1-1 .5-2.5.1-4.2-.8-1.7-.9-3.3-2.5-4-4.1-.5-1.2-.2-2 .9-2.4Z"/></svg>WhatsApp Seller</a>':'')+
+ ((!phone&&!waHref)?'<p class="mall-no-contact">Seller contact details have not been added yet.</p>':'')+
+ '</div></section></div></section>';
+ $("#backToProductStore").addEventListener("click",()=>openStore(store.id));
+ $("#shareMallProduct").addEventListener("click",async()=>{
+  const shareUrl=new URL(window.location.href);shareUrl.searchParams.set("store",store.id);
+  const data={title:(product.name||"Product")+" | NOVAAI MALLS",text:"View "+(product.name||"this product")+" from "+store.name+" on NOVAAI MALLS.",url:shareUrl.toString()};
+  try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(data.url);const b=$("#shareMallProduct");b.title="Link copied";b.setAttribute("aria-label","Link copied")}else window.prompt("Copy product link:",data.url)}catch(err){if(err.name!=="AbortError")window.prompt("Copy product link:",data.url)}
+ });
+ window.scrollTo({top:0,behavior:"smooth"});
+}
 function showSeller(){ $("#malls").hidden=true;$("#mallDetailPage").hidden=true;$("#sellerArea").hidden=false;window.scrollTo(0,0);refreshAuth();}
 function showMalls(){ $("#sellerArea").hidden=true;$("#mallDetailPage").hidden=true;$("#malls").hidden=false;window.scrollTo(0,0);}
 function setAuthMode(mode){authMode=mode;const signup=mode==="signup";$("#showLogin").classList.toggle("active",!signup);$("#showSignup").classList.toggle("active",signup);$("#displayNameField").hidden=!signup;$("#sellerAuthSubmit").textContent=signup?"Create seller account":"Sign in";$("#sellerPassword").autocomplete=signup?"new-password":"current-password";setFeedback("sellerAuthFeedback","");}
