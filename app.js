@@ -54,7 +54,7 @@ async function openMall(id){
  if(mallProductsError)console.warn("Mall product previews could not be loaded:",mallProductsError.message);
  const productsByStore={};
  (mallProducts||[]).forEach(p=>{(productsByStore[p.store_id] ||= []).push(p)});
- grid.innerHTML=stores.map(s=>'<button class="mall-store-card" type="button" data-store="'+s.id+'" aria-label="Open '+escapeHtml(s.name)+' storefront"><span class="mall-store-picture-tile">'+(s.logo_url?'<img loading="lazy" src="'+escapeHtml(s.logo_url)+'" alt="">':'<span class="mall-store-picture-fallback" aria-hidden="true"></span>')+'</span><span class="mall-store-name">'+escapeHtml(s.name)+' store'+'</span><span class="mall-store-description">'+escapeHtml((s.description||"").trim().slice(0,100))+'</span></button>').join("");
+ grid.innerHTML=stores.map(s=>'<button class="mall-store-card" type="button" data-store="'+s.id+'" aria-label="Open '+escapeHtml(s.name)+' storefront"><span class="mall-store-picture-tile">'+(s.logo_url?'<img loading="lazy" src="'+escapeHtml(s.logo_url)+'" alt="">':'<span class="mall-store-picture-fallback" aria-hidden="true"></span>')+'</span><span class="mall-store-name">'+escapeHtml(s.name)+' store'+'</span><span class="mall-store-description">'+escapeHtml((s.description||"").trim().split(/\s+/).slice(0,25).join(" "))+'</span></button>').join("");
  grid.querySelectorAll("[data-store]").forEach(btn=>btn.addEventListener("click",()=>openStore(btn.dataset.store)));
 }
 async function openStore(storeId){
@@ -135,11 +135,12 @@ $("#sellerAuthForm").addEventListener("submit",async e=>{
 $("#sellerSignOut").addEventListener("click",async()=>{await db.auth.signOut();currentUser=null;await refreshAuth();setAuthMode("login")});
 $("#storeName").addEventListener("input",()=>{if(!$("#storeSlug").dataset.edited)$("#storeSlug").value=slugify($("#storeName").value)});
 $("#storeSlug").addEventListener("input",()=>{$("#storeSlug").dataset.edited="1";$("#storeSlug").value=slugify($("#storeSlug").value)});
+$("#storeDescription").addEventListener("input",e=>{const words=e.target.value.trim().split(/\s+/).filter(Boolean);if(words.length>25)e.target.value=words.slice(0,25).join(" ")});
 $("#createStoreForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!currentUser)return;setFeedback("storeFeedback","Submitting storefront…");
  try{
   const logo_url=await uploadAsset($("#storeLogo").files[0]);
-  const payload={mall_slug:$("#storeMall").value,owner_id:currentUser.id,name:$("#storeName").value.trim(),slug:slugify($("#storeSlug").value),description:$("#storeDescription").value.trim().slice(0,100),logo_url,status:"pending"};
+  const payload={mall_slug:$("#storeMall").value,owner_id:currentUser.id,name:$("#storeName").value.trim(),slug:slugify($("#storeSlug").value),description:$("#storeDescription").value.trim().split(/\s+/).slice(0,25).join(" "),logo_url,status:"pending"};
   const {error}=await db.from("stores").insert(payload);if(error)throw error;
   e.target.reset();$("#storeSlug").dataset.edited="";setFeedback("storeFeedback","Storefront submitted for review. It will appear in the mall after approval.");await loadSellerDashboard();
  }catch(err){setFeedback("storeFeedback",err.message||"Could not submit storefront.",true)}
