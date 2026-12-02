@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071a35"><meta name="robots" content="noindex,nofollow"><title>NOVAAI MALLS · Admin</title>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="admin.css?v=1">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="admin.css?v=2">
 </head>
 <body>
 <div class="admin-shell">
@@ -11,7 +11,7 @@
 <main class="admin-main">
 <section id="loginView" class="login-wrap">
 <div class="login-mark">N</div><p class="eyebrow">CONTROL CENTRE</p><h1>Admin sign in</h1><p class="muted">Manage mall destinations, seller storefronts and product listings.</p>
-<form id="adminLogin" class="admin-form"><label>Email address<input id="adminEmail" type="email" autocomplete="username" required placeholder="Admin email"></label><label>Password<input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Your password"></label><button class="primary-btn" type="submit">Sign in securely</button><p id="loginMessage" class="message" role="status"></p></form>
+<form id="adminLogin" class="admin-form"><label>Email address<input id="adminEmail" type="email" autocomplete="username" required value="thabisoputlane@gmail.com" readonly></label><label>Password<input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Your password"></label><button class="primary-btn" type="submit">Sign in securely</button><p id="loginMessage" class="message" role="status"></p></form>
 <a class="back-link" href="./">← Back to NOVAAI MALLS</a>
 </section>
 <section id="deniedView" class="notice-card" hidden><div class="notice-icon">!</div><h1>Admin access not enabled</h1><p id="deniedMessage">This account is not assigned as a NOVAAI MALLS administrator.</p><p class="muted">Sign out and use the authorised administrator account.</p><button id="deniedSignOut" class="primary-btn">Sign out</button></section>
@@ -24,5 +24,5 @@
 </main>
 <footer>© <span id="year"></span> NOVAAI MALLS · Private administration</footer>
 </div>
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script><script defer src="admin.js?v=1"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script><script defer src="admin.js?v=2"></script>
 </body></html>
