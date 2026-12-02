@@ -751,3 +751,13 @@ body:not(.tv-home){padding-bottom:96px}
  #mallDetailContent .mall-product-detail-photo{border-radius:13px}
  #mallDetailContent .mall-product-detail-content{padding:11px 1px 6px}
 }
+
+/* End the storefront immediately after its final product card. Keep the
+   fixed bottom navigation spacing on the app shell, not as blank page height. */
+#mallDetailPage:has(.market-style-store){min-height:0;padding-bottom:12px}
+#mallDetailPage:has(.market-style-store) .market-style-store{margin-bottom:0;padding-bottom:8px}
+#mallDetailPage:has(.market-style-store) .market-style-product-grid{padding-bottom:0}
+@media(max-width:650px){
+ #mallDetailPage:has(.market-style-store){padding-bottom:8px}
+ #mallDetailPage:has(.market-style-store) .market-style-store{padding-bottom:4px}
+}
