@@ -250,8 +250,8 @@ $("#createStoreForm").addEventListener("submit",async e=>{
   setFeedback("contactStoreFeedback","Contact details saved. They will appear on your approved product pages.");
  });
 
+$("#productCategory").addEventListener("input",()=>{$("#clothingSizeFields").hidden=!isClothingCategory($("#productCategory").value)});
 $("#createProductForm").addEventListener("submit",async e=>{
- $("#productCategory").addEventListener("input",()=>{$("#clothingSizeFields").hidden=!isClothingCategory($("#productCategory").value)});
 
  e.preventDefault();if(!currentUser)return;setFeedback("productFeedback","Submitting product…");
  try{
