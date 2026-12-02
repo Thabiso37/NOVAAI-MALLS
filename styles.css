@@ -592,3 +592,8 @@ body.tv-home .malls-nav-item.active{
 .mall-store-name{display:block;min-width:0;padding:0 3px 5px;font:700 14px/1.35 Manrope,'DM Sans',sans-serif;color:#102b49;overflow-wrap:anywhere}
 .mall-store-card:focus-visible{outline:3px solid #2478e8;outline-offset:4px;border-radius:10px}
 @media(max-width:650px){.mall-store-card{gap:8px}.mall-store-card .mall-store-picture-tile{border-radius:13px}.mall-store-name{font-size:12px}}
+
+/* Short seller-written description beneath each store name */
+.mall-store-description{display:block;min-width:0;padding:0 3px 8px;color:#64748b;font:400 11px/1.45 Manrope,'DM Sans',sans-serif;overflow-wrap:anywhere}
+.mall-store-description:empty{display:none}
+@media(min-width:651px){.mall-store-description{font-size:12px}}
