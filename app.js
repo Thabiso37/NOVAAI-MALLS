@@ -167,7 +167,7 @@ async function openMallProduct(product,store){
  });
  window.scrollTo({top:0,behavior:"smooth"});
 }
-function showSeller(){ $("#malls").hidden=true;$("#mallDetailPage").hidden=true;$("#sellerArea").hidden=false;window.scrollTo(0,0);refreshAuth();}
+function showSeller(){ $("#malls").hidden=true;$("#mallDetailPage").hidden=true;$("#sellerArea").hidden=false;refreshAuth();}
 function showMalls(){ $("#sellerArea").hidden=true;$("#mallDetailPage").hidden=true;$("#malls").hidden=false;window.scrollTo(0,0);}
 function setAuthMode(mode){authMode=mode;const signup=mode==="signup";$("#showLogin").classList.toggle("active",!signup);$("#showSignup").classList.toggle("active",signup);$("#displayNameField").hidden=!signup;$("#sellerAuthSubmit").textContent=signup?"Create seller account":"Sign in";$("#sellerPassword").autocomplete=signup?"new-password":"current-password";setFeedback("sellerAuthFeedback","");}
 async function refreshAuth(){
@@ -264,7 +264,7 @@ $("#createProductForm").addEventListener("submit",async e=>{
   e.target.reset();$("#clothingSizeFields").hidden=true;setFeedback("productFeedback","Product submitted for review.");await loadSellerDashboard();
  }catch(err){setFeedback("productFeedback",err.message||"Could not submit product.",true)}
 });
-if(db)db.auth.onAuthStateChange(()=>{setTimeout(refreshAuth,0)});
+// Seller auth refreshes explicitly on page load, sign-in and sign-out to prevent duplicate layout updates during scrolling.
 $("#year").textContent=new Date().getFullYear();
 $("#menuToggle").addEventListener("click",()=>{const nav=$("#mainNav"),open=nav.classList.toggle("open");$("#menuToggle").setAttribute("aria-expanded",String(open))});
 $("#mainNav").addEventListener("click",e=>{if(e.target.closest("a")){$("#mainNav").classList.remove("open");$("#menuToggle").setAttribute("aria-expanded","false")}});
