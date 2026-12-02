@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071a35"><meta name="description" content="NOVAAI MALLS — Mall TV and mall discovery in one app."><title>Seller Portal | NOVAAI MALLS</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=16"><style>body.seller-standalone{background:#f5f8fc!important}.seller-standalone #tvHome,.seller-standalone .topbar,.seller-standalone #malls,.seller-standalone #mallDetailPage,.seller-standalone footer{display:none!important}.seller-standalone #mallApp{display:block!important;min-height:100vh;padding-bottom:100px}.seller-standalone .seller-area{display:block!important;max-width:1120px;margin:0 auto;padding:clamp(22px,5vw,56px) 18px 110px}.seller-standalone .seller-area-head{margin-bottom:24px}.seller-standalone .seller-area-head h2{font-size:clamp(30px,5vw,46px);color:#10284b}.seller-standalone .seller-auth-card{max-width:520px;margin:30px auto;padding:clamp(20px,4vw,34px);border-radius:22px;background:#fff;box-shadow:0 18px 50px #10284b12;border:1px solid #e5ebf3}.seller-standalone .seller-dashboard{max-width:1050px;margin:0 auto}.seller-standalone .malls-bottom-nav{display:grid!important}</style>
+</head><body class="seller-standalone">
+<style>[hidden]{display:none!important}#mallApp{min-height:100vh;background:#fff}</style>
+<section id="tvHome" class="tv-home" hidden><main class="fullscreen-tv" id="fullscreenTv" aria-label="NOVAAI MALLS full-screen television broadcast"><div class="tv-ad-overlay" id="tvAdOverlay" hidden><img id="tvAdImage" alt="Advertisement"><video id="tvAdVideo" hidden muted playsinline controls preload="auto"></video><span class="tv-ad-label">ADVERTISEMENT</span><span class="tv-ad-counter" id="tvAdCounter"></span></div><div id="tvAdStatus" role="status" style="position:fixed;z-index:1000002;left:16px;bottom:76px;max-width:min(90vw,560px);padding:12px 16px;border-radius:12px;background:#071a35ef;color:#fff;font:600 14px/1.45 Arial,sans-serif">Starting Mall TV advertising…</div><div class="visual-scene scene-one" id="visualScene" aria-hidden="true"><div class="atrium-glow"></div><div class="atrium-skylight"></div><div class="atrium-architecture"><div class="atrium-upper"><i></i><i></i><i></i><i></i><i></i></div><div class="atrium-balcony"></div><div class="atrium-lower"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="atrium-escalator escalator-left"></div><div class="atrium-escalator escalator-right"></div><div class="atrium-column column-left"></div><div class="atrium-column column-right"></div></div><div class="atrium-planter planter-left"></div><div class="atrium-planter planter-right"></div><div class="atrium-floor"></div><div class="atrium-light light-one"></div><div class="atrium-light light-two"></div></div></main></section>
+<div id="mallApp">
+<header class="topbar">
+<a class="brand" href="#tv" aria-label="NOVAAI MALLS TV home"><span class="brand-mark">N</span><span class="brand-wordmark">NOVAAI <b>MALLS</b><small>SHOP · EXPLORE · DISCOVER</small></span></a>
+<button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<nav id="mainNav"><a href="#tv">Mall TV</a><a href="#malls">Explore malls</a><button class="nav-seller-button" id="sellerOpenButton" type="button">Seller portal</button></nav>
+<a class="nav-cta" href="#tv">Watch TV <span>↗</span></a>
+</header>
+<main>
+<section class="malls-page-section" id="malls" hidden><div class="malls-directory-wrap" id="mallDirectory"><span class="result-count" id="mallCount" hidden>0 destinations</span><label class="searchbox"><span>⌕</span><input id="mallSearch" type="search" placeholder="Search malls or cities..." autocomplete="off"><kbd>SEARCH</kbd></label><div class="mall-grid" id="mallGrid" aria-live="polite"></div></div></section>
+<section class="mall-detail-page" id="mallDetailPage" hidden><div id="mallDetailContent"></div></section>
+<section class="seller-area" id="sellerArea">
+ <div class="seller-area-head"><div><p class="eyebrow">NOVAAI MALLS BUSINESS</p><h2>Seller portal</h2><p>Open your own digital storefront and publish products in a destination.</p></div><button id="backToMalls" class="seller-back-button" type="button">Back to malls</button></div>
+ <div class="seller-auth-card" id="sellerAuthCard">
+  <div class="seller-auth-tabs"><button type="button" class="active" id="showLogin">Sign in</button><button type="button" id="showSignup">Create seller account</button></div>
+  <form id="sellerAuthForm" class="seller-form">
+   <label id="displayNameField" hidden>Business contact name<input id="sellerDisplayName" type="text" autocomplete="name" maxlength="80" placeholder="Your name"></label>
+   <label>Email address<input id="sellerEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+   <label>Password<input id="sellerPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters"></label>
+   <button class="seller-primary-button" id="sellerAuthSubmit" type="submit">Sign in</button><p class="seller-feedback" id="sellerAuthFeedback" role="status"></p><p class="seller-register-prompt" id="sellerRegisterPrompt">Don’t have an account? <button type="button" id="sellerRegisterLink">Create seller account</button></p>
+  </form>
+ </div>
+ <div class="seller-dashboard" id="sellerDashboard" hidden>
+  <div class="seller-dashboard-top"><div><p class="eyebrow">YOUR SELLER ACCOUNT</p><h3 id="sellerWelcome">Welcome</h3><p id="sellerAccountEmail"></p></div><button id="sellerSignOut" type="button" class="seller-back-button">Sign out</button></div>
+  <div class="seller-dashboard-grid">
+   <form id="createStoreForm" class="seller-form seller-panel">
+    <p class="eyebrow">01 · OPEN A STOREFRONT</p><h3>Create your store</h3>
+    <label>Choose destination<select id="storeMall" required><option value="vaal-on-mall">Vaal on Mall</option><option value="botshabelo-on-mall">Botshabelo on Mall</option></select></label>
+    <label>Store name<input id="storeName" required maxlength="70" placeholder="e.g. Thandi's Fashion"></label>
+    <label>Store web address<input id="storeSlug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="thandis-fashion"></label>
+    <label>Short store description (up to 25 words)<textarea id="storeDescription" maxlength="300" rows="2" placeholder="e.g. Fashion, shoes and accessories"></textarea></label>
+    <label>Store logo (PNG, JPG or WebP)<input id="storeLogo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+    <button class="seller-primary-button" type="submit">Submit storefront</button><p class="seller-feedback" id="storeFeedback" role="status"></p>
+   </form>
+   <form id="createProductForm" class="seller-form seller-panel">
+    <p class="eyebrow">02 · ADD YOUR PRODUCTS</p><h3>List a product</h3>
+    <label>Your storefront<select id="productStore" required><option value="">Create a store first</option></select></label>
+    <label>Product name<input id="productName" required maxlength="100" placeholder="Product name"></label>
+    <label>Category<input id="productCategory" maxlength="60" placeholder="Fashion, electronics, home..."></label>
+    <label>Price (ZAR)<input id="productPrice" type="number" min="0" step="0.01" required placeholder="0.00"></label>
+    <label>Description<textarea id="productDescription" maxlength="1000" rows="3" placeholder="Describe your product"></textarea></label>
+    <label>Product photo<input id="productImage" type="file" accept="image/png,image/jpeg,image/webp"></label>
+    <button class="seller-primary-button" type="submit">Submit product</button><p class="seller-feedback" id="productFeedback" role="status"></p>
+   </form>
+  </div>
+  <div class="seller-panel seller-records"><p class="eyebrow">03 · YOUR BUSINESS</p><h3>Your storefronts & products</h3><div id="sellerRecords"></div><p class="seller-review-note">New storefronts and products enter review before appearing publicly in the malls.</p></div>
+ </div>
+</section>
+
+</main>
+<footer><a class="brand" href="#tv"><span class="brand-mark">N</span><span>NOVAAI <b>MALLS</b></span></a><p>Discover. Explore. Experience.</p><small>© <span id="year"></span> NOVAAI MALLS. A separate project from NOVAAI MARKET.</small></footer>
+<dialog id="detailDialog" class="detail-dialog"><button class="dialog-close" id="closeDialog" aria-label="Close">×</button><div id="dialogContent"></div></dialog>
+</div>
+<nav class="malls-bottom-nav" aria-label="Main navigation">
+<a class="malls-nav-item active" id="tvNavButton" href="#tv" aria-label="Mall TV" title="Mall TV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 3 4-3" /><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 23h6M12 20v3"/><path d="m10 11 5 2-5 2z" class="nav-icon-fill"/></svg></a>
+<a class="malls-nav-item" id="mallsNavButton" href="#malls" aria-label="Malls" title="Malls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-5 9 5v12"/><path d="M2 21h20M7 10h3v3H7zM14 10h3v3h-3zM7 16h3v3H7zM14 16h3v3h-3zM10 21v-4h4v4"/></svg></a>
+<button class="malls-nav-item" id="sellerNavButton" type="button" aria-label="Seller portal" title="Seller portal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21v-1.7a7 7 0 0 1 14 0V21z"/><path d="M18 4.5h4v4"/></svg></button>
+</nav>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script><script defer src="app.js?v=22"></script><script>
+(function(){
+"use strict";
+const SUPABASE_URL="https://naeaddqpkhedqwmgqqme.supabase.co";
+const SUPABASE_KEY="sb_publishable__p7FH1vEdQH8SYKczGO4Xg_sqQ2eO0A";
+const overlay=document.getElementById("tvAdOverlay"),image=document.getElementById("tvAdImage"),video=document.getElementById("tvAdVideo"),counter=document.getElementById("tvAdCounter"),status=document.getElementById("tvAdStatus");
+if(!overlay||!image||!video||!status){console.error("Mall TV player elements are missing.");return;}
+let ads=[],index=0,signature="",refreshing=false,advanceTimer=null;
+function statusMessage(text,show=true){status.textContent=text;status.style.display=show?"block":"none";}
+function clearAdvance(){if(advanceTimer){clearTimeout(advanceTimer);advanceTimer=null;}}
+function advance(){clearAdvance();if(!ads.length)return;index=(index+1)%ads.length;playCurrent();}
+function playCurrent(){
+ if(!ads.length)return;
+ clearAdvance();
+ const ad=ads[index];counter.textContent=(index+1)+" / "+ads.length;
+ if(ad.media_type==="video"&&ad.video_url){
+  image.hidden=true;image.removeAttribute("src");video.hidden=false;video.pause();
+  video.onended=advance;
+  video.onerror=function(){statusMessage("Video advert could not load. Skipping to the next advert.");advanceTimer=setTimeout(advance,3500);};
+  video.src=ad.video_url;video.load();video.muted=true;overlay.hidden=false;
+  statusMessage("Starting video advertisement…",true);
+  const attempt=video.play();
+  if(attempt&&typeof attempt.catch==="function")attempt.catch(function(){statusMessage("Video is ready. Press Play on the video controls to start it.");});
+  video.onplaying=function(){overlay.hidden=false;statusMessage("",false);};
+ }else if(ad.image_url){
+  video.pause();video.removeAttribute("src");video.load();video.hidden=true;image.hidden=false;
+  image.onload=function(){overlay.hidden=false;statusMessage("",false);};
+  image.onerror=function(){overlay.hidden=true;statusMessage("Image advert could not load. Moving to the next advert.");advanceTimer=setTimeout(advance,3500);};
+  image.src=ad.image_url;
+  if(image.complete&&image.naturalWidth>0){overlay.hidden=false;statusMessage("",false);}
+  advanceTimer=setTimeout(advance,12000);
+ }else{
+  statusMessage("This advert has no playable media. Skipping it.");advanceTimer=setTimeout(advance,2500);
+ }
+}
+async function refreshAds(){
+ if(refreshing)return;refreshing=true;
+ try{
+  const endpoint=SUPABASE_URL+"/rest/v1/mall_advertisements?select=id,title,media_type,image_url,video_url,click_url,sort_order,created_at&is_active=eq.true&order=sort_order.asc,created_at.asc";
+  const response=await fetch(endpoint,{method:"GET",cache:"no-store",headers:{apikey:SUPABASE_KEY,Accept:"application/json"}});
+  if(!response.ok)throw new Error("Advertising server returned HTTP "+response.status);
+  const rows=await response.json();
+  const next=(Array.isArray(rows)?rows:[]).filter(ad=>(ad.media_type==="video"&&ad.video_url)||(ad.media_type!=="video"&&ad.image_url));
+  const nextSignature=next.map(ad=>ad.id+":"+ad.media_type+":"+(ad.image_url||ad.video_url)).join("|");
+  if(nextSignature!==signature){
+   ads=next;signature=nextSignature;index=0;
+   if(!ads.length){clearAdvance();video.pause();video.hidden=true;image.hidden=true;overlay.hidden=true;statusMessage("No active image or video advertisements are available.",true);}
+   else playCurrent();
+  }
+ }catch(error){console.error("Mall TV advertisement refresh failed:",error);if(!ads.length)statusMessage("Mall TV could not load advertisements: "+error.message,true);}
+ finally{refreshing=false;}
+}
+overlay.addEventListener("click",function(event){if(event.target===video||event.target.closest("video"))return;const ad=ads[index];if(ad&&ad.click_url)window.open(ad.click_url,"_blank","noopener,noreferrer");});
+refreshAds();setInterval(refreshAds,15000);
+const scenes=["scene-one","scene-two","scene-three","scene-four","scene-five"],durations=[8,5,10,7,10];let current=0,started=Date.now();const scene=document.getElementById("visualScene");
+setInterval(function(){if(scene&&Date.now()-started>=durations[current]*1000){current=(current+1)%scenes.length;scene.className="visual-scene "+scenes[current];started=Date.now();}},250);
+let touchY=null;document.addEventListener("touchstart",function(e){touchY=e.changedTouches[0].clientY;},{passive:true});document.addEventListener("touchend",function(e){if(touchY===null)return;if(touchY-e.changedTouches[0].clientY>70)document.dispatchEvent(new Event("showMalls"));touchY=null;},{passive:true});document.addEventListener("keydown",function(e){if(e.key==="ArrowUp")document.dispatchEvent(new Event("showMalls"));});
+})();
+</script>
+<script>
+(function(){
+ const tv=document.getElementById('tvHome'), mall=document.getElementById('mallApp');
+ function setActive(which){document.getElementById('tvNavButton').classList.toggle('active',which==='tv');document.getElementById('mallsNavButton').classList.toggle('active',which==='malls');document.getElementById('sellerNavButton').classList.toggle('active',which==='seller');}
+ function showMalls(){tv.hidden=true;mall.hidden=false;document.body.classList.remove('tv-home');setActive('malls');window.scrollTo(0,0);}
+ function showTV(){mall.hidden=true;tv.hidden=false;document.body.classList.add('tv-home');setActive('tv');window.scrollTo(0,0);}
+ document.addEventListener('showMalls',showMalls);
+ document.getElementById('sellerNavButton').addEventListener('click',function(){if(document.body.classList.contains('seller-standalone')){showMalls();setActive('seller');document.getElementById('sellerOpenButton').click();}else{window.location.href='seller.html';}});
+ document.addEventListener('click',function(e){const a=e.target.closest('a[href="#tv"],a[href="#malls"]');if(!a)return;e.preventDefault();if(a.getAttribute('href')==='#malls')showMalls();else showTV();});
+ window.addEventListener('hashchange',function(){if(location.hash==='#tv')showTV();});
+})();
+</script>
+</body></html>
