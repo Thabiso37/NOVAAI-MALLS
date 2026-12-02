@@ -96,6 +96,7 @@ $("#sellerOpenButton").addEventListener("click",showSeller);
 $("#backToMalls").addEventListener("click",showMalls);
 $("#showLogin").addEventListener("click",()=>setAuthMode("login"));
 $("#showSignup").addEventListener("click",()=>setAuthMode("signup"));
+$("#sellerRegisterLink").addEventListener("click",()=>setAuthMode("signup"));
 $("#sellerAuthForm").addEventListener("submit",async e=>{
  e.preventDefault();setFeedback("sellerAuthFeedback","Working…");
  const email=$("#sellerEmail").value.trim(),password=$("#sellerPassword").value;
