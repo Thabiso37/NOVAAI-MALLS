@@ -16,10 +16,10 @@ function renderMalls(query=""){
 }
 function openMall(id){
  const mall=malls.find(m=>m.id===id);if(!mall)return;
- const storeRows=mall.stores.map((s,i)=>`<article class="store-logo-card"><div class="store-wordmark logo-tone-${i%8}" aria-hidden="true">${s[0]}</div><div class="store-info"><strong>${s[0]}</strong><span>${s[1]}</span><small>${s[2]}</small></div></article>`).join("");
+ const storeRows=mall.stores.map((s,i)=>`<article class="store-logo-card" data-store-name="${s[0].toLowerCase()}" aria-label="${s[0]}"><div class="store-square store-art-${i%10}" role="img" aria-label="${s[0]} store tile"><i></i><b></b><span></span></div></article>`).join("");
  $("#dialogContent").innerHTML=`<p class="eyebrow">${mallZone(mall).toUpperCase()} ON MALL · ${mall.province.toUpperCase()}</p><img class="dialog-destination-logo" src="${mall.logo}" alt="${mall.name} logo"><h2 class="dialog-title">${mall.name}</h2><p class="dialog-muted">Browse stores listed at this mall. Store details can change; check with the mall before visiting a specific shop.</p><div class="store-toolbar"><label class="store-search"><span>⌕</span><input id="storeSearch" type="search" placeholder="Search stores..." autocomplete="off"></label><span class="store-count">${mall.stores.length} stores</span></div><div class="store-directory" id="storeDirectory">${storeRows}</div>${mall.website?`<div class="mall-detail-actions"><a class="button button-light" href="${mall.website}" target="_blank" rel="noopener noreferrer">Visit official mall website <span>↗</span></a></div>`:""}`;
  const input=$("#storeSearch"), directory=$("#storeDirectory");
- input.addEventListener("input",()=>{const q=input.value.trim().toLowerCase();directory.querySelectorAll(".store-logo-card").forEach(card=>{card.hidden=!card.textContent.toLowerCase().includes(q);});});
+ input.addEventListener("input",()=>{const q=input.value.trim().toLowerCase();directory.querySelectorAll(".store-logo-card").forEach(card=>{card.hidden=!card.dataset.storeName.includes(q);});});
  dialog.showModal();
 }
 mallGrid.addEventListener("click",e=>{const card=e.target.closest("[data-mall]");if(card)openMall(card.dataset.mall)});
