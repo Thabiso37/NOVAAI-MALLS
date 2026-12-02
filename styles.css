@@ -761,3 +761,20 @@ body:not(.tv-home){padding-bottom:96px}
  #mallDetailPage:has(.market-style-store){padding-bottom:8px}
  #mallDetailPage:has(.market-style-store) .market-style-store{padding-bottom:4px}
 }
+
+/* Global sponsor board below the footer and safely above the fixed navigation. */
+.global-ad-board-section{width:100%;padding:0 clamp(14px,4vw,42px) calc(22px + env(safe-area-inset-bottom,0px));margin:0 auto;background:#fff}
+.global-ad-board-heading{max-width:1180px;margin:0 auto 9px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#53627a;font:800 9px Manrope,sans-serif;letter-spacing:.14em}
+.global-ad-board-heading small{color:#8a63d2;font-size:8px}
+.global-ad-board{position:relative;max-width:1180px;min-height:104px;margin:0 auto;overflow:hidden;border:1px solid #d8c8f5;border-radius:14px;background:linear-gradient(110deg,#f8f4ff,#f1f6ff);box-shadow:0 5px 18px rgba(66,43,112,.08)}
+.global-ad-link{display:block;color:inherit;text-decoration:none}
+.global-ad-frame{position:relative;width:100%;height:clamp(104px,19vw,176px);overflow:hidden;border-radius:13px}
+.global-ad-media{display:block;width:100%;height:100%;object-fit:cover}
+.global-ad-tag{position:absolute;top:9px;left:10px;padding:5px 8px;border-radius:5px;background:#20133bcc;color:#fff;font:800 8px Manrope,sans-serif;letter-spacing:.1em}
+.global-ad-title{position:absolute;left:0;right:0;bottom:0;padding:25px 14px 10px;background:linear-gradient(transparent,#071a38c9);color:#fff;font:800 13px Manrope,sans-serif}
+.global-ad-pagination{position:absolute;right:10px;top:9px;padding:5px 8px;border-radius:20px;background:#071a38b8;color:#fff;font:700 9px Manrope,sans-serif}
+.global-ad-empty{min-height:104px;padding:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;color:#5d4b82}
+.global-ad-empty>span{font-size:20px;color:#8a63d2}
+.global-ad-empty b{font:800 12px Manrope,sans-serif;color:#38275c}
+.global-ad-empty small{font-size:10px;color:#7b718e}
+@media(max-width:560px){.global-ad-board-section{padding-left:12px;padding-right:12px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}.global-ad-board{min-height:92px;border-radius:12px}.global-ad-frame{height:clamp(92px,30vw,140px);border-radius:11px}.global-ad-empty{min-height:92px;padding:13px}}
