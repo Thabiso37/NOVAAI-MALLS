@@ -535,3 +535,18 @@ body.tv-home .malls-nav-item.active{
 .market-style-empty{grid-column:1/-1;padding:26px 18px;text-align:center;background:#fff;border:1px solid #e3e8f0;border-radius:13px;color:#667085}
 .market-style-empty b{display:block;color:#10284b;font-size:15px}.market-style-empty p{margin:6px 0 0;font-size:12px}
 @media(max-width:560px){.market-style-store{padding:0 0 24px}.market-style-banner{margin-top:8px;border-radius:12px 12px 10px 10px;height:145px}.market-style-identity{margin:-10px 8px 19px;padding:12px;gap:11px}.market-style-store-logo{width:62px;height:62px;flex-basis:62px}.market-style-store-info h1{font-size:20px}.market-style-store-info>p:not(.eyebrow){font-size:12px}.market-style-products-head{margin:0 8px 10px}.market-style-product-grid{gap:8px;padding:0 8px}.market-style-product-info{padding:8px}.market-style-product-info b{font-size:12px}.market-style-product-info strong{font-size:14px}}
+
+/* Live approved product previews inside each mall directory storefront */
+.mall-store-card-live{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:16px;text-align:left}
+.mall-store-card-live .mall-store-card-open{display:grid;grid-template-columns:54px 1fr;column-gap:12px;align-items:center;text-align:left;border:0;background:transparent;padding:0;color:inherit;cursor:pointer}
+.mall-store-card-live .mall-store-card-open .mall-store-card-logo{grid-row:span 2}
+.mall-store-card-live .mall-store-card-open strong{font-size:1rem}
+.mall-store-card-live .mall-store-card-open small{font-size:.66rem;letter-spacing:.08em;color:#64748b}
+.mall-store-product-preview{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border:1px solid #e8edf4;border-radius:14px;background:#f8fafc;text-align:left;cursor:pointer;color:#12233d}
+.mall-store-product-preview img,.mall-product-preview-placeholder{width:66px;height:66px;flex:0 0 66px;object-fit:cover;border-radius:10px;background:#e8eef6}
+.mall-product-preview-placeholder{display:grid;place-items:center;font-weight:800;color:#64748b}
+.mall-store-product-preview>span:last-child{display:grid;gap:7px;min-width:0}
+.mall-store-product-preview b{font-size:.88rem;overflow-wrap:anywhere}
+.mall-store-product-preview strong{font-size:.9rem;color:#1459c7}
+.mall-store-no-products{margin:0;color:#64748b;font-size:.82rem}
+.mall-store-card-live .mall-store-card-enter{align-self:flex-start;border:0;background:transparent;color:#1459c7;font-weight:700;cursor:pointer;padding:4px 0}
