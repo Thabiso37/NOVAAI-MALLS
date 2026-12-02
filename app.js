@@ -139,7 +139,7 @@ mallGrid.addEventListener("click",e=>{const card=e.target.closest("[data-mall]")
 mallGrid.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-mall]")){e.preventDefault();openMall(e.target.dataset.mall)}});
 $("#closeDialog").addEventListener("click",()=>dialog.close());
 dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
-$("#sellerOpenButton").addEventListener("click",showSeller);
+$("#sellerOpenButton").addEventListener("click",()=>{if(!document.body.classList.contains("seller-standalone"))window.location.href="seller.html";else showSeller()});
 $("#backToMalls").addEventListener("click",showMalls);
 $("#showLogin").addEventListener("click",()=>setAuthMode("login"));
 $("#showSignup").addEventListener("click",()=>setAuthMode("signup"));
