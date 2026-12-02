@@ -634,3 +634,34 @@ body.tv-home .malls-nav-item.active{
 .mall-page-hero .mall-advertising-hero .mall-ad-display:before{content:"ADVERTISING BOARD";position:absolute;z-index:2;top:12px;left:14px;padding:6px 9px;border-radius:5px;background:#061a35d9;color:#fff;font:800 8px Manrope,sans-serif;letter-spacing:.14em;pointer-events:none}
 .mall-page-hero .mall-advertising-hero .mall-ad-label{display:none}
 @media(max-width:650px){.mall-page-hero .mall-advertising-hero .mall-ad-display{height:clamp(170px,52vw,230px);min-height:170px;aspect-ratio:auto}.mall-page-hero .mall-advertising-hero .mall-ad-frame,.mall-page-hero .mall-advertising-hero .mall-ad-media{height:100%;min-height:170px;max-height:230px}}
+
+/* NOVAAI MALLS product details and seller contact controls */
+.market-style-product-card.mall-product-open{display:block;width:100%;padding:0;text-align:left;font:inherit;cursor:pointer;color:inherit;appearance:none}
+.market-style-product-card.mall-product-open:focus-visible{outline:3px solid #1769e0;outline-offset:3px}
+.market-style-product-info{display:flex}
+.market-style-product-info em{display:flex;align-items:center;justify-content:space-between;margin-top:5px;color:#1769e0;font-size:11px;font-style:normal;font-weight:800}
+.mall-product-short-description{margin:0;color:#667085;font-size:11px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mall-product-detail{max-width:900px;margin:0 auto 40px;padding:0 12px;color:#172033}
+.mall-product-detail-photo{position:relative;width:100%;height:clamp(240px,60vw,490px);overflow:hidden;border-radius:16px;background:#eef2f7}
+.mall-product-detail-photo>img{width:100%;height:100%;object-fit:contain;background:#f4f6f9}
+.mall-product-detail-photo .market-style-product-placeholder{height:100%;font-size:76px}
+.mall-product-share{position:absolute;right:14px;top:14px;width:44px;height:44px;border:1px solid #ffffffb8;border-radius:50%;background:#fff;color:#10284b;display:grid;place-items:center;box-shadow:0 5px 18px #071a3522;cursor:pointer}
+.mall-product-share svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mall-product-detail-content{padding:22px 2px}
+.mall-product-detail-content>.eyebrow{margin:0 0 8px}
+.mall-product-detail-content h1{margin:0;color:#10284b;font:800 clamp(25px,5vw,36px)/1.2 Manrope,sans-serif}
+.mall-product-detail-price{margin:13px 0 22px;color:#1769e0;font-size:27px;font-weight:900}
+.mall-product-description,.mall-product-seller{padding:18px;margin:14px 0;border:1px solid #e2e9f2;border-radius:14px;background:#fff;box-shadow:0 4px 14px #10284b08}
+.mall-product-description h2,.mall-product-seller h2{margin:0 0 9px;color:#10284b;font-size:17px}
+.mall-product-description p,.mall-product-seller-note{margin:0;color:#475467;font-size:14px;line-height:1.75;white-space:pre-wrap}
+.mall-product-seller>.eyebrow{margin:0 0 7px}
+.mall-product-seller h2{font-size:19px}
+.mall-product-seller-note{font-size:12px;margin-bottom:14px}
+.mall-product-contact{display:flex;gap:10px;flex-wrap:wrap}
+.mall-product-contact-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 17px;border-radius:10px;color:#fff;background:#1769e0;font-size:13px;font-weight:800}
+.mall-product-contact-button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mall-product-contact-button.mall-whatsapp-button{background:#159b58}
+.mall-no-contact{margin:0;color:#718096;font-size:12px}
+.seller-contact-hint{display:block;color:#718096;font-size:11px;line-height:1.5;margin-top:8px}
+.seller-contact-panel{align-self:start}
+@media(max-width:560px){.mall-product-detail{padding:0 8px}.mall-product-detail-photo{border-radius:12px}.mall-product-detail-content{padding:17px 2px}.mall-product-description,.mall-product-seller{padding:13px}.mall-product-contact-button{flex:1 1 145px}}
