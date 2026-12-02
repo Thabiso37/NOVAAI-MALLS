@@ -250,7 +250,7 @@ $("#createStoreForm").addEventListener("submit",async e=>{
   setFeedback("contactStoreFeedback","Contact details saved. They will appear on your approved product pages.");
  });
 
-$("#productCategory").addEventListener("input",()=>{$("#clothingSizeFields").hidden=!isClothingCategory($("#productCategory").value)});
+$("#productCategory").addEventListener("change",()=>{$("#clothingSizeFields").hidden=!isClothingCategory($("#productCategory").value)});
 $("#createProductForm").addEventListener("submit",async e=>{
 
  e.preventDefault();if(!currentUser)return;setFeedback("productFeedback","Submitting product…");
@@ -261,7 +261,7 @@ $("#createProductForm").addEventListener("submit",async e=>{
   const size_variants=isClothingCategory(category)?Array.from(document.querySelectorAll("[data-size-row]")).map(row=>{const v={size:row.dataset.sizeRow};row.querySelectorAll("[data-size-field]").forEach(input=>{v[input.dataset.sizeField]=Number(input.value||0)});return v}).filter(v=>v.stock>0||v.shoulder_cm>0||v.bust_cm>0||v.length_cm>0||v.sleeve_length_cm>0):[];
   const payload={store_id:store.id,owner_id:currentUser.id,name:$("#productName").value.trim(),description:$("#productDescription").value.trim(),category,price:Number($("#productPrice").value),image_url,size_variants,status:"pending"};
   const {error}=await db.from("products").insert(payload);if(error)throw error;
-  e.target.reset();setFeedback("productFeedback","Product submitted for review.");await loadSellerDashboard();
+  e.target.reset();$("#clothingSizeFields").hidden=true;setFeedback("productFeedback","Product submitted for review.");await loadSellerDashboard();
  }catch(err){setFeedback("productFeedback",err.message||"Could not submit product.",true)}
 });
 if(db)db.auth.onAuthStateChange(()=>{setTimeout(refreshAuth,0)});
