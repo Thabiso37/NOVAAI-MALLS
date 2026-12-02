@@ -597,3 +597,9 @@ body.tv-home .malls-nav-item.active{
 .mall-store-description{display:block;min-width:0;padding:0 3px 8px;color:#64748b;font:400 11px/1.45 Manrope,'DM Sans',sans-serif;overflow-wrap:anywhere}
 .mall-store-description:empty{display:none}
 @media(min-width:651px){.mall-store-description{font-size:12px}}
+
+/* Share icon overlaid at the top-right corner of the storefront photo */
+.market-style-banner{position:relative}
+.store-photo-share{position:absolute;z-index:3;top:12px;right:12px;width:42px;height:42px;display:grid;place-items:center;border:1px solid #ffffffa8;border-radius:50%;background:#ffffffed;color:#145da8;box-shadow:0 4px 16px #071d3540;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.store-photo-share svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.store-photo-share:active{transform:scale(.94)}
