@@ -49,7 +49,18 @@ async function openMall(id){
  if(error){grid.innerHTML='<p class="directory-loading">Store directory is temporarily unavailable. Please try again.</p>';$("#storeCount").textContent="";return}
  $("#storeCount").textContent=(stores?.length||0)+" stores";
  if(!stores?.length){grid.innerHTML='<div class="no-live-stores"><span>✦</span><b>Be one of the first stores here.</b><p>This destination is ready for independent sellers. Approved stores will appear here automatically.</p></div>';return}
- grid.innerHTML=stores.map(s=>'<button class="mall-store-card" type="button" data-store="'+s.id+'"><span class="mall-store-card-logo">'+(s.logo_url?'<img src="'+escapeHtml(s.logo_url)+'" alt="'+escapeHtml(s.name)+' logo">' : '<b>'+escapeHtml(s.name.slice(0,1).toUpperCase())+'</b>')+'</span><strong>'+escapeHtml(s.name)+'</strong><small>INDEPENDENT STORE</small><span class="mall-store-card-enter">Explore store&nbsp; ↗</span></button>').join("");
+ const storeIds=stores.map(s=>s.id);
+ const {data:mallProducts,error:mallProductsError}=storeIds.length?await db.from("products").select("id,store_id,name,price,image_url").in("store_id",storeIds).eq("status","approved").order("created_at",{ascending:false}):{data:[],error:null};
+ if(mallProductsError)console.warn("Mall product previews could not be loaded:",mallProductsError.message);
+ const productsByStore={};
+ (mallProducts||[]).forEach(p=>{(productsByStore[p.store_id] ||= []).push(p)});
+ grid.innerHTML=stores.map(s=>{
+  const items=productsByStore[s.id]||[];
+  const preview=items[0];
+  return '<article class="mall-store-card mall-store-card-live"><button class="mall-store-card-open" type="button" data-store="'+s.id+'"><span class="mall-store-card-logo">'+(s.logo_url?'<img src="'+escapeHtml(s.logo_url)+'" alt="'+escapeHtml(s.name)+' logo">' : '<b>'+escapeHtml(s.name.slice(0,1).toUpperCase())+'</b>')+'</span><strong>'+escapeHtml(s.name)+'</strong><small>INDEPENDENT STORE · '+items.length+' PRODUCT'+(items.length===1?'':'S')+'</small></button>'+
+  (preview?'<button class="mall-store-product-preview" type="button" data-store="'+s.id+'">'+(preview.image_url?'<img loading="lazy" src="'+escapeHtml(preview.image_url)+'" alt="'+escapeHtml(preview.name)+'">':'<span class="mall-product-preview-placeholder">N</span>')+'<span><b>'+escapeHtml(preview.name)+'</b><strong>R '+Number(preview.price||0).toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2})+'</strong></span></button>':'<p class="mall-store-no-products">No approved products yet</p>')+
+  '<button class="mall-store-card-enter" type="button" data-store="'+s.id+'">Explore store&nbsp; ↗</button></article>';
+ }).join("");
  grid.querySelectorAll("[data-store]").forEach(btn=>btn.addEventListener("click",()=>openStore(btn.dataset.store)));
 }
 async function openStore(storeId){
