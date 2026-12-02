@@ -34,7 +34,7 @@
     <label>Choose destination<select id="storeMall" required><option value="vaal-on-mall">Vaal on Mall</option><option value="botshabelo-on-mall">Botshabelo on Mall</option></select></label>
     <label>Store name<input id="storeName" required maxlength="70" placeholder="e.g. Thandi's Fashion"></label>
     <label>Store web address<input id="storeSlug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="thandis-fashion"></label>
-    <label>Short store description (max 100 characters)<textarea id="storeDescription" maxlength="100" rows="2" placeholder="e.g. Fashion, shoes and accessories"></textarea></label>
+    <label>Short store description (up to 25 words)<textarea id="storeDescription" maxlength="300" rows="2" placeholder="e.g. Fashion, shoes and accessories"></textarea></label>
     <label>Store logo (PNG, JPG or WebP)<input id="storeLogo" type="file" accept="image/png,image/jpeg,image/webp"></label>
     <button class="seller-primary-button" type="submit">Submit storefront</button><p class="seller-feedback" id="storeFeedback" role="status"></p>
    </form>
@@ -62,7 +62,7 @@
 <a class="malls-nav-item" id="mallsNavButton" href="#malls" aria-label="Malls" title="Malls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-5 9 5v12"/><path d="M2 21h20M7 10h3v3H7zM14 10h3v3h-3zM7 16h3v3H7zM14 16h3v3h-3zM10 21v-4h4v4"/></svg></a>
 <button class="malls-nav-item" id="sellerNavButton" type="button" aria-label="Seller portal" title="Seller portal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21v-1.7a7 7 0 0 1 14 0V21z"/><path d="M18 4.5h4v4"/></svg></button>
 </nav>
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script><script defer src="app.js?v=18"></script><script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script><script defer src="app.js?v=19"></script><script>
 (function(){
 "use strict";
 const SUPABASE_URL="https://naeaddqpkhedqwmgqqme.supabase.co";
