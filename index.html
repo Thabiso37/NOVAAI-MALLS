@@ -64,15 +64,17 @@
 <nav class="malls-bottom-nav" aria-label="Main navigation">
 <a class="malls-nav-item active" id="tvNavButton" href="#tv" aria-label="Mall TV" title="Mall TV"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="m8 22 4-4 4 4M8 2l4 3 4-3"/></svg></a>
 <a class="malls-nav-item" id="mallsNavButton" href="#malls" aria-label="Malls" title="Malls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13"/><path d="M2 21h20M7 10h2v2H7zM15 10h2v2h-2zM7 15h2v2H7zM15 15h2v2h-2zM10 21v-5h4v5"/></svg></a>
+<button class="malls-nav-item" id="sellerNavButton" type="button" aria-label="Seller portal" title="Seller portal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-1.5a7 7 0 0 1 14 0V21z"/><path d="M18 5h4M20 3v4"/></svg></button>
 </nav>
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script><script defer src="app.js?v=9"></script><script defer src="tv.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script><script defer src="app.js?v=10"></script><script defer src="tv.js"></script>
 <script>
 (function(){
  const tv=document.getElementById('tvHome'), mall=document.getElementById('mallApp');
- function setActive(which){document.getElementById('tvNavButton').classList.toggle('active',which==='tv');document.getElementById('mallsNavButton').classList.toggle('active',which==='malls');}
+ function setActive(which){document.getElementById('tvNavButton').classList.toggle('active',which==='tv');document.getElementById('mallsNavButton').classList.toggle('active',which==='malls');document.getElementById('sellerNavButton').classList.toggle('active',which==='seller');}
  function showMalls(){tv.hidden=true;mall.hidden=false;document.body.classList.remove('tv-home');setActive('malls');window.scrollTo(0,0);}
  function showTV(){mall.hidden=true;tv.hidden=false;document.body.classList.add('tv-home');setActive('tv');window.scrollTo(0,0);}
  document.addEventListener('showMalls',showMalls);
+ document.getElementById('sellerNavButton').addEventListener('click',function(){showMalls();setActive('seller');document.getElementById('sellerOpenButton').click();});
  document.addEventListener('click',function(e){const a=e.target.closest('a[href="#tv"],a[href="#malls"]');if(!a)return;e.preventDefault();if(a.getAttribute('href')==='#malls')showMalls();else showTV();});
  window.addEventListener('hashchange',function(){if(location.hash==='#tv')showTV();});
 })();
