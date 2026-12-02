@@ -550,3 +550,13 @@ body.tv-home .malls-nav-item.active{
 .mall-store-product-preview strong{font-size:.9rem;color:#1459c7}
 .mall-store-no-products{margin:0;color:#64748b;font-size:.82rem}
 .mall-store-card-live .mall-store-card-enter{align-self:flex-start;border:0;background:transparent;color:#1459c7;font-weight:700;cursor:pointer;padding:4px 0}
+
+
+/* Storefront directory: clean square image-only tiles */
+.mall-store-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px;margin:0 auto}
+.mall-store-picture-tile{display:block;position:relative;width:100%;aspect-ratio:1/1;min-width:0;padding:0;overflow:hidden;border:1px solid #dce5f0;border-radius:18px;background:#e8eef6;cursor:pointer;box-shadow:0 10px 26px rgba(8,30,60,.12);transition:transform .2s,box-shadow .2s}
+.mall-store-picture-tile:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(8,30,60,.18)}
+.mall-store-picture-tile img{display:block;width:100%;height:100%;object-fit:cover}
+.mall-store-picture-fallback{display:block;width:100%;height:100%;background:linear-gradient(145deg,#dce8f5 0%,#a9c2dc 48%,#547ba5 100%)}
+.mall-store-picture-tile:focus-visible{outline:3px solid #2478e8;outline-offset:3px}
+@media(max-width:650px){.mall-store-list{gap:10px}.mall-store-picture-tile{border-radius:13px}}
