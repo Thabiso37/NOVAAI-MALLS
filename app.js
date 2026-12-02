@@ -1,31 +1,116 @@
-const malls = [
-  {id:"vaal-mall",name:"Vaal on Mall",city:"Vanderbijlpark",province:"Gauteng",area:"Vaal Triangle",logo:"assets/vaal-on-mall.svg",description:"A digital shopping destination for independent businesses across the Vaal."},
-  {id:"botshabelo-mall",name:"Botshabelo on Mall",city:"Botshabelo",province:"Free State",area:"Botshabelo",logo:"assets/botshabelo-on-mall.svg",description:"A digital shopping destination connecting Botshabelo shoppers with independent local sellers."}
+const SUPABASE_URL="https://naeaddqpkhedqwmgqqme.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable__p7FH1vEdQH8SYKczGO4Xg_sqQ2eO0A";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const malls=[
+ {id:"vaal-on-mall",name:"Vaal on Mall",city:"Vanderbijlpark",province:"Gauteng",logo:"assets/vaal-on-mall.svg",description:"A digital shopping destination for independent businesses across the Vaal."},
+ {id:"botshabelo-on-mall",name:"Botshabelo on Mall",city:"Botshabelo",province:"Free State",logo:"assets/botshabelo-on-mall.svg",description:"A digital shopping destination connecting shoppers with independent local sellers."}
 ];
 const $=s=>document.querySelector(s);
-const mallGrid=$("#mallGrid"), search=$("#mallSearch"), dialog=$("#detailDialog");
+const mallGrid=$("#mallGrid"),search=$("#mallSearch"),dialog=$("#detailDialog");
+let authMode="login",currentUser=null,ownedStores=[];
+const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slugify=value=>value.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+function setFeedback(id,msg,isError=false){const el=$("#"+id);el.textContent=msg;el.classList.toggle("error",isError)}
 function renderMalls(query=""){
- const filtered=malls.filter(m=>(m.name+" "+m.city+" "+m.province+" "+m.area).toLowerCase().includes(query.toLowerCase()));
+ const filtered=malls.filter(m=>(m.name+" "+m.city+" "+m.province).toLowerCase().includes(query.toLowerCase()));
  $("#mallCount").textContent=filtered.length+" destination"+(filtered.length===1?"":"s");
  mallGrid.innerHTML=filtered.length?filtered.map((m,i)=>`<article class="mall-card" data-mall="${m.id}" tabindex="0" role="button" aria-label="Enter ${m.name}">
-  <div class="mall-visual mall-architecture mall-architecture-${i+1}" aria-hidden="true">
-   <div class="mall-skyline"></div><div class="mall-building-shell"><div class="mall-roofline"></div><div class="mall-glass-level level-upper"><i></i><i></i><i></i><i></i><i></i></div><div class="mall-canopy"></div><div class="mall-glass-level level-lower"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="mall-entry"><span></span></div><div class="mall-steps"></div></div><div class="mall-landscape landscape-left"></div><div class="mall-landscape landscape-right"></div><span class="mall-visual-kicker">NOVAAI DIGITAL DESTINATION</span><span class="mall-number">N° 0${i+1}</span>
-  </div>
-  <div class="mall-card-body"><img class="destination-logo" src="${m.logo}" alt="" loading="lazy"><div class="mall-card-copy"><h3>${m.name}</h3><span class="mall-location">${m.city} · ${m.province}</span><p>Independent shops. Local finds. One destination.</p></div><span class="mall-enter" aria-hidden="true">↗</span></div>
- </article>`).join(""):'<div class="empty-state">No destinations match your search. Try another location.</div>';
+  <div class="mall-visual mall-architecture mall-architecture-${i+1}" aria-hidden="true"><div class="mall-skyline"></div><div class="mall-building-shell"><div class="mall-roofline"></div><div class="mall-glass-level level-upper"><i></i><i></i><i></i><i></i><i></i></div><div class="mall-canopy"></div><div class="mall-glass-level level-lower"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="mall-entry"><span></span></div><div class="mall-steps"></div></div><div class="mall-landscape landscape-left"></div><div class="mall-landscape landscape-right"></div><span class="mall-visual-kicker">NOVAAI DIGITAL DESTINATION</span><span class="mall-number">N° 0${i+1}</span></div>
+  <div class="mall-card-body"><img class="destination-logo" src="${m.logo}" alt=""><div class="mall-card-copy"><h3>${m.name}</h3><span class="mall-location">${m.city} · ${m.province}</span><p>Independent shops. Local finds. One destination.</p></div><span class="mall-enter" aria-hidden="true">↗</span></div></article>`).join(""):'<div class="empty-state">No destinations match your search.</div>';
 }
-function openMall(id){
+async function openMall(id){
  const mall=malls.find(m=>m.id===id);if(!mall)return;
- const spaces=Array.from({length:6},(_,i)=>`<article class="storefront-space"><div class="storefront-art"><div class="storefront-awning"></div><div class="storefront-window"><span></span><span></span><span></span></div><div class="storefront-door"></div></div><div class="storefront-caption"><span>SELLER SPACE 0${i+1}</span><b>Independent storefront</b></div></article>`).join("");
- $("#dialogContent").innerHTML=`<div class="mall-interior-hero"><div class="interior-ceiling"></div><div class="interior-balcony"></div><div class="interior-shopfronts"><i></i><i></i><i></i><i></i><i></i></div><div class="interior-floor"></div><span class="interior-label">NOVAAI MALLS · ${mall.city.toUpperCase()}</span></div><div class="dialog-mall-heading"><img class="dialog-destination-logo" src="${mall.logo}" alt=""><div><p class="eyebrow">${mall.city.toUpperCase()} · ${mall.province.toUpperCase()}</p><h2 class="dialog-title">${mall.name}</h2><p class="dialog-muted">${mall.description}</p></div></div><div class="store-section-heading"><div><p class="eyebrow">THE SHOPPING DIRECTORY</p><h3>Independent storefronts</h3><p>Each space is ready for an independent seller to make it their own.</p></div><span class="store-count">SELLER SPACES</span></div><div class="store-directory">${spaces}</div><div class="seller-invite"><div class="seller-invite-mark">N</div><div><b>Your business belongs here.</b><p>Seller storefronts and their real logos will appear as businesses join this destination.</p></div></div>`;
+ $("#dialogContent").innerHTML='<div class="mall-interior-hero"><div class="interior-ceiling"></div><div class="interior-balcony"></div><div class="interior-shopfronts"><i></i><i></i><i></i><i></i><i></i></div><div class="interior-floor"></div><span class="interior-label">NOVAAI MALLS · '+escapeHtml(mall.city.toUpperCase())+'</span></div><div class="dialog-mall-heading"><img class="dialog-destination-logo" src="'+mall.logo+'" alt=""><div><p class="eyebrow">'+escapeHtml(mall.city.toUpperCase())+' · '+escapeHtml(mall.province.toUpperCase())+'</p><h2 class="dialog-title">'+escapeHtml(mall.name)+'</h2><p class="dialog-muted">'+escapeHtml(mall.description)+'</p></div></div><div class="store-section-heading"><div><p class="eyebrow">THE SHOPPING DIRECTORY</p><h3>Independent stores</h3><p>Discover businesses that have joined this destination.</p></div></div><div class="live-store-grid" id="liveStoreGrid"><p class="directory-loading">Loading stores…</p></div><div class="seller-invite"><div class="seller-invite-mark">N</div><div><b>Bring your business into this mall.</b><p>Create a seller account and open your own digital storefront.</p><button type="button" class="seller-inline-link" id="openSellerFromMall">Open seller portal →</button></div></div>';
  dialog.showModal();
+ const {data:stores,error}=await db.from("stores").select("id,name,slug,description,logo_url").eq("mall_slug",id).eq("status","approved").order("created_at",{ascending:false});
+ if(!dialog.open)return;
+ const grid=$("#liveStoreGrid");
+ if(error){grid.innerHTML='<p class="directory-loading">Store directory is temporarily unavailable. Please try again.</p>';return}
+ if(!stores?.length){grid.innerHTML='<div class="no-live-stores"><span>✦</span><b>Be one of the first stores here.</b><p>This destination is ready for independent sellers. Approved stores will appear here automatically.</p></div>'}
+ else grid.innerHTML=stores.map(s=>`<button class="live-store-card" type="button" data-store="${s.id}"><span class="live-store-logo">${s.logo_url?'<img src="'+escapeHtml(s.logo_url)+'" alt="">':'<b>'+escapeHtml(s.name.slice(0,1).toUpperCase())+'</b>'}</span><strong>${escapeHtml(s.name)}</strong><small>Independent seller</small></button>`).join("");
+ $("#openSellerFromMall")?.addEventListener("click",()=>{dialog.close();showSeller()});
+ grid.querySelectorAll("[data-store]").forEach(btn=>btn.addEventListener("click",()=>openStore(btn.dataset.store)));
 }
+async function openStore(storeId){
+ const {data:store,error}=await db.from("stores").select("id,name,description,logo_url").eq("id",storeId).eq("status","approved").single();
+ if(error||!store)return;
+ const {data:products}=await db.from("products").select("id,name,description,price,image_url,category").eq("store_id",storeId).eq("status","approved").order("created_at",{ascending:false});
+ $("#dialogContent").innerHTML='<div class="store-detail-head">'+(store.logo_url?'<img src="'+escapeHtml(store.logo_url)+'" alt="">':'<span>'+escapeHtml(store.name.slice(0,1))+'</span>')+'<div><p class="eyebrow">INDEPENDENT STOREFRONT</p><h2>'+escapeHtml(store.name)+'</h2><p>'+escapeHtml(store.description)+'</p></div></div><div class="store-section-heading"><div><p class="eyebrow">SHOP THE COLLECTION</p><h3>Available products</h3></div></div><div class="live-product-grid">'+((products||[]).length?products.map(p=>'<article class="live-product-card">'+(p.image_url?'<img src="'+escapeHtml(p.image_url)+'" alt="">':'<div class="product-no-image">N</div>')+'<div><small>'+escapeHtml(p.category)+'</small><b>'+escapeHtml(p.name)+'</b><p>'+escapeHtml(p.description)+'</p><strong>R '+Number(p.price).toFixed(2)+'</strong></div></article>').join(""):'<p class="directory-loading">This store has not published products yet.</p>')+'</div>';
+}
+function showSeller(){ $("#malls").hidden=true;$("#sellerArea").hidden=false;window.scrollTo(0,0);refreshAuth();}
+function showMalls(){ $("#sellerArea").hidden=true;$("#malls").hidden=false;window.scrollTo(0,0);}
+function setAuthMode(mode){authMode=mode;const signup=mode==="signup";$("#showLogin").classList.toggle("active",!signup);$("#showSignup").classList.toggle("active",signup);$("#displayNameField").hidden=!signup;$("#sellerAuthSubmit").textContent=signup?"Create seller account":"Sign in";$("#sellerPassword").autocomplete=signup?"new-password":"current-password";setFeedback("sellerAuthFeedback","");}
+async function refreshAuth(){
+ const {data:{session}}=await db.auth.getSession();currentUser=session?.user||null;
+ $("#sellerAuthCard").hidden=!!currentUser;$("#sellerDashboard").hidden=!currentUser;
+ if(currentUser)await loadSellerDashboard();
+}
+async function loadSellerDashboard(){
+ $("#sellerWelcome").textContent="Welcome"+(currentUser.user_metadata?.display_name?" "+currentUser.user_metadata.display_name:"");
+ $("#sellerAccountEmail").textContent=currentUser.email||"";
+ const {data:stores,error}=await db.from("stores").select("id,name,slug,mall_slug,status,created_at").eq("owner_id",currentUser.id).order("created_at",{ascending:false});
+ if(error){setFeedback("storeFeedback",error.message,true);return}
+ ownedStores=stores||[];
+ $("#productStore").innerHTML=ownedStores.length?ownedStores.map(s=>'<option value="'+s.id+'">'+escapeHtml(s.name)+' · '+escapeHtml(s.status)+'</option>').join(""):'<option value="">Create a store first</option>';
+ $("#sellerRecords").innerHTML=ownedStores.length?ownedStores.map(s=>'<div class="seller-record-row"><div><b>'+escapeHtml(s.name)+'</b><small>'+escapeHtml(malls.find(m=>m.id===s.mall_slug)?.name||s.mall_slug)+'</small></div><span class="status-pill status-'+s.status+'">'+escapeHtml(s.status)+'</span></div>').join(""):'<p class="directory-loading">You have not opened a storefront yet.</p>';
+ const {data:products}=await db.from("products").select("id,name,status,price,store_id").eq("owner_id",currentUser.id).order("created_at",{ascending:false});
+ if(products?.length)$("#sellerRecords").innerHTML+='<div class="seller-product-list"><b>Your product submissions</b>'+products.map(p=>'<div class="seller-record-row"><div><b>'+escapeHtml(p.name)+'</b><small>R '+Number(p.price).toFixed(2)+'</small></div><span class="status-pill status-'+p.status+'">'+escapeHtml(p.status)+'</span></div>').join("")+'</div>';
+}
+async function uploadAsset(file){
+ if(!file)return null;
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024)throw new Error("Use a JPG, PNG or WebP image up to 5 MB.");
+ const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+ const path=currentUser.id+"/"+crypto.randomUUID()+"."+ext;
+ const {error}=await db.storage.from("mall-store-assets").upload(path,file,{upsert:false,contentType:file.type});
+ if(error)throw error;
+ return db.storage.from("mall-store-assets").getPublicUrl(path).data.publicUrl;
+}
+$("#mallSearch").addEventListener("input",()=>renderMalls(search.value.trim()));
 mallGrid.addEventListener("click",e=>{const card=e.target.closest("[data-mall]");if(card)openMall(card.dataset.mall)});
 mallGrid.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-mall]")){e.preventDefault();openMall(e.target.dataset.mall)}});
-search.addEventListener("input",()=>renderMalls(search.value.trim()));
 $("#closeDialog").addEventListener("click",()=>dialog.close());
 dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
+$("#sellerOpenButton").addEventListener("click",showSeller);
+$("#backToMalls").addEventListener("click",showMalls);
+$("#showLogin").addEventListener("click",()=>setAuthMode("login"));
+$("#showSignup").addEventListener("click",()=>setAuthMode("signup"));
+$("#sellerAuthForm").addEventListener("submit",async e=>{
+ e.preventDefault();setFeedback("sellerAuthFeedback","Working…");
+ const email=$("#sellerEmail").value.trim(),password=$("#sellerPassword").value;
+ let result;
+ if(authMode==="signup"){
+  const display_name=$("#sellerDisplayName").value.trim();
+  if(!display_name){setFeedback("sellerAuthFeedback","Enter your contact name.",true);return}
+  result=await db.auth.signUp({email,password,options:{data:{display_name},emailRedirectTo:window.location.origin+window.location.pathname}});
+  if(!result.error&&!result.data.session){setFeedback("sellerAuthFeedback","Account created. Check your email to confirm your address, then sign in.");return}
+ }else result=await db.auth.signInWithPassword({email,password});
+ if(result.error){setFeedback("sellerAuthFeedback",result.error.message,true);return}
+ setFeedback("sellerAuthFeedback","Signed in successfully.");await refreshAuth();
+});
+$("#sellerSignOut").addEventListener("click",async()=>{await db.auth.signOut();currentUser=null;await refreshAuth();setAuthMode("login")});
+$("#storeName").addEventListener("input",()=>{if(!$("#storeSlug").dataset.edited)$("#storeSlug").value=slugify($("#storeName").value)});
+$("#storeSlug").addEventListener("input",()=>{$("#storeSlug").dataset.edited="1";$("#storeSlug").value=slugify($("#storeSlug").value)});
+$("#createStoreForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!currentUser)return;setFeedback("storeFeedback","Submitting storefront…");
+ try{
+  const logo_url=await uploadAsset($("#storeLogo").files[0]);
+  const payload={mall_slug:$("#storeMall").value,owner_id:currentUser.id,name:$("#storeName").value.trim(),slug:slugify($("#storeSlug").value),description:$("#storeDescription").value.trim(),logo_url,status:"pending"};
+  const {error}=await db.from("stores").insert(payload);if(error)throw error;
+  e.target.reset();$("#storeSlug").dataset.edited="";setFeedback("storeFeedback","Storefront submitted for review. It will appear in the mall after approval.");await loadSellerDashboard();
+ }catch(err){setFeedback("storeFeedback",err.message||"Could not submit storefront.",true)}
+});
+$("#createProductForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!currentUser)return;setFeedback("productFeedback","Submitting product…");
+ try{
+  const store=ownedStores.find(s=>s.id===$("#productStore").value);if(!store)throw new Error("Create a storefront first.");
+  const image_url=await uploadAsset($("#productImage").files[0]);
+  const payload={store_id:store.id,owner_id:currentUser.id,name:$("#productName").value.trim(),description:$("#productDescription").value.trim(),category:$("#productCategory").value.trim()||"General",price:Number($("#productPrice").value),image_url,status:"pending"};
+  const {error}=await db.from("products").insert(payload);if(error)throw error;
+  e.target.reset();setFeedback("productFeedback","Product submitted for review.");await loadSellerDashboard();
+ }catch(err){setFeedback("productFeedback",err.message||"Could not submit product.",true)}
+});
+db.auth.onAuthStateChange(()=>{setTimeout(refreshAuth,0)});
 $("#year").textContent=new Date().getFullYear();
 $("#menuToggle").addEventListener("click",()=>{const nav=$("#mainNav"),open=nav.classList.toggle("open");$("#menuToggle").setAttribute("aria-expanded",String(open))});
 $("#mainNav").addEventListener("click",e=>{if(e.target.closest("a")){$("#mainNav").classList.remove("open");$("#menuToggle").setAttribute("aria-expanded","false")}});
-renderMalls();
+renderMalls();setAuthMode("login");
