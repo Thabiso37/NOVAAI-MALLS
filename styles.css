@@ -806,3 +806,14 @@ body:not(.tv-home){padding-bottom:96px}
 .mall-clothing-measurement-grid>span{display:flex;justify-content:space-between;gap:8px;color:#68778a;font-size:11px}
 .mall-clothing-measurement-grid strong{color:#172d4a;font-size:11px;white-space:nowrap}
 @media(max-width:420px){.mall-clothing-sizes{padding:12px}.mall-clothing-size-chip{flex-basis:44px}.mall-clothing-measurement-grid>span{flex-direction:column;gap:2px}}
+
+
+/* Seller Portal — smooth, natural page scrolling on touch devices */
+html:has(body.seller-standalone){scroll-behavior:smooth;scroll-padding-top:24px}
+body.seller-standalone{min-height:100%;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;scroll-behavior:smooth}
+.seller-standalone #mallApp{overflow:visible;touch-action:pan-y}
+.seller-standalone .seller-area{scroll-margin-top:20px}
+.seller-standalone .seller-panel,.seller-standalone .seller-auth-card{scroll-margin-top:20px}
+@media(prefers-reduced-motion:reduce){
+ html:has(body.seller-standalone),body.seller-standalone{scroll-behavior:auto}
+}
