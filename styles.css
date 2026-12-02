@@ -707,3 +707,47 @@ body:not(.tv-home){padding-bottom:96px}
  .mall-product-description,.mall-product-seller{margin:8px 0;padding:12px}
  .mall-product-contact-button{flex:1 1 130px}
 }
+
+/* Consistent NOVAAI storefront styling for mall and product detail screens.
+   The Raider37 storefront itself is intentionally left unchanged. */
+#mallDetailContent{width:100%;max-width:1180px;margin:0 auto;padding:0 22px}
+#mallDetailContent>.mall-page-back,
+#mallDetailContent>.mall-page-back:visited{display:inline-flex;align-items:center;gap:8px;min-height:42px;margin:18px 0 14px;padding:0 15px;border:1px solid #e2e8f0;border-radius:11px;background:#fff;color:#17406b;font:750 12px Manrope,'DM Sans',sans-serif;box-shadow:0 3px 12px rgba(16,40,75,.06)}
+#mallDetailContent>.mall-page-hero{overflow:hidden;border:1px solid #e3eaf2;border-radius:18px;background:#fff;box-shadow:0 8px 26px rgba(16,40,75,.06)}
+#mallDetailContent .mall-page-title{align-items:center;gap:16px;padding:22px 24px 24px}
+#mallDetailContent .mall-page-title img{width:70px;height:64px;object-fit:contain;padding:5px;border:1px solid #e7edf4;border-radius:13px;background:#f7f9fc}
+#mallDetailContent .mall-page-title h1{font:850 clamp(23px,4vw,32px)/1.15 Manrope,sans-serif;letter-spacing:-.035em;color:#10284b}
+#mallDetailContent .mall-page-title p:last-child{max-width:620px;font-size:12px;line-height:1.55;color:#718096}
+#mallDetailContent .mall-page-directory{padding:25px 2px 34px}
+#mallDetailContent .mall-page-directory>.store-section-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 15px;padding:0 2px}
+#mallDetailContent .mall-page-directory .directory-count{display:inline-flex;align-items:center;min-height:30px;padding:6px 11px;border:1px solid #e3eaf3;border-radius:999px;background:#fff;color:#526174;font-size:11px;font-weight:800}
+#mallDetailContent .mall-store-list{width:100%;max-width:900px;margin:0 auto;gap:16px}
+#mallDetailContent .mall-store-card{gap:9px}
+#mallDetailContent .mall-store-card .mall-store-picture-tile{border:1px solid #e3eaf2;border-radius:15px;background:#edf2f8;box-shadow:0 5px 18px rgba(16,40,75,.07)}
+#mallDetailContent .mall-store-name{font-size:13px;color:#172b49}
+#mallDetailContent .mall-store-description{padding-bottom:10px;color:#748197;font-size:11px;line-height:1.5}
+#mallDetailContent .mall-product-detail{max-width:900px;margin:0 auto 36px;padding:0 0 24px}
+#mallDetailContent .mall-product-detail-photo{border:1px solid #e3eaf2;border-radius:16px;background:#eef2f7;box-shadow:0 5px 20px rgba(16,40,75,.06)}
+#mallDetailContent .mall-product-detail-content{padding:14px 2px 8px}
+#mallDetailContent .mall-product-description,
+#mallDetailContent .mall-product-seller{border:1px solid #e3eaf2;border-radius:14px;background:#fff;box-shadow:0 5px 18px rgba(16,40,75,.045)}
+#mallDetailContent .mall-product-description h2,
+#mallDetailContent .mall-product-seller h2{font-family:Manrope,'DM Sans',sans-serif;letter-spacing:-.02em}
+#mallDetailContent .mall-product-seller{padding:15px}
+#mallDetailContent .mall-product-contact-button{min-height:46px;border-radius:10px;font-weight:800}
+#mallDetailContent .mall-no-contact{padding:10px 12px;border-radius:9px;background:#f7f9fc}
+@media(max-width:650px){
+ #mallDetailContent{padding:0 15px}
+ #mallDetailContent>.mall-page-back{margin:14px 0 12px;min-height:40px}
+ #mallDetailContent>.mall-page-hero{border-radius:14px}
+ #mallDetailContent .mall-page-title{padding:16px;gap:12px}
+ #mallDetailContent .mall-page-title img{width:56px;height:54px}
+ #mallDetailContent .mall-page-title h1{font-size:22px}
+ #mallDetailContent .mall-page-directory{padding:21px 0 28px}
+ #mallDetailContent .mall-store-list{gap:11px}
+ #mallDetailContent .mall-store-card .mall-store-picture-tile{border-radius:12px}
+ #mallDetailContent .mall-store-name{font-size:12px}
+ #mallDetailContent .mall-product-detail{padding:0 0 20px}
+ #mallDetailContent .mall-product-detail-photo{border-radius:13px}
+ #mallDetailContent .mall-product-detail-content{padding:11px 1px 6px}
+}
