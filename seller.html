@@ -45,7 +45,20 @@
     <p class="eyebrow">02 · ADD YOUR PRODUCTS</p><h3>List a product</h3>
     <label>Your storefront<select id="productStore" required><option value="">Create a store first</option></select></label>
     <label>Product name<input id="productName" required maxlength="100" placeholder="Product name"></label>
-    <label>Category<input id="productCategory" maxlength="60" placeholder="Fashion, electronics, home..."></label>
+    <label>Product category<select id="productCategory" required>
+     <option value="">Choose a category</option>
+     <option value="Fashion / Clothing">Fashion / Clothing</option>
+     <option value="Shoes & Accessories">Shoes & Accessories</option>
+     <option value="Electronics">Electronics</option>
+     <option value="Home & Living">Home & Living</option>
+     <option value="Beauty & Personal Care">Beauty & Personal Care</option>
+     <option value="Sports & Outdoors">Sports & Outdoors</option>
+     <option value="Toys & Games">Toys & Games</option>
+     <option value="Books & Stationery">Books & Stationery</option>
+     <option value="Food & Groceries">Food & Groceries</option>
+     <option value="Automotive">Automotive</option>
+     <option value="Other">Other</option>
+    </select></label>
     <div id="clothingSizeFields" class="clothing-size-fields" hidden>
      <p class="eyebrow">CLOTHING SIZE & STOCK</p><p class="clothing-size-help">Enter actual garment measurements in centimetres and available quantity for each size. Leave a size's measurements and stock at zero if it is not offered.</p>
      <div class="clothing-size-editor">
