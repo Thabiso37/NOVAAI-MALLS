@@ -21,18 +21,27 @@ async function refreshAll(){await Promise.all([loadStats(),loadTab(activeTab)])}
 async function loadStats(){
  const queries=await Promise.all([
  db.from("mall_destinations").select("slug",{count:"exact",head:true}),
+ db.from("seller_profiles").select("id",{count:"exact",head:true}),
  db.from("stores").select("id",{count:"exact",head:true}),
  db.from("stores").select("id",{count:"exact",head:true}).eq("status","pending"),
  db.from("products").select("id",{count:"exact",head:true}),
  db.from("products").select("id",{count:"exact",head:true}).eq("status","pending")
  ]);
- const ids=["#statMalls","#statStores","#statPendingStores","#statProducts","#statPendingProducts"];
+ const ids=["#statMalls","#statSellers","#statStores","#statPendingStores","#statProducts","#statPendingProducts"];
  queries.forEach((q,i)=>$(ids[i]).textContent=q.error?"—":String(q.count??0));
 }
-function setTab(tab){activeTab=tab;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));const meta={stores:["SELLER MANAGEMENT","Storefronts"],products:["LISTING MANAGEMENT","Products"],malls:["DESTINATION MANAGEMENT","Mall destinations"],advertising:["PROMOTION MANAGEMENT","Advertising board"]}[tab];$("#panelEyebrow").textContent=meta[0];$("#panelTitle").textContent=meta[1];message("#actionMessage","");loadTab(tab)}
+function setTab(tab){activeTab=tab;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));const meta={sellers:["SELLER MANAGEMENT","Seller accounts"],stores:["SELLER MANAGEMENT","Storefronts"],products:["LISTING MANAGEMENT","Products"],malls:["DESTINATION MANAGEMENT","Mall destinations"],advertising:["PROMOTION MANAGEMENT","Advertising board"]}[tab];$("#panelEyebrow").textContent=meta[0];$("#panelTitle").textContent=meta[1];message("#actionMessage","");loadTab(tab)}
 async function loadTab(tab){
  $("#adminContent").innerHTML='<div class="loading">Loading…</div>';
- if(tab==="stores"){
+ if(tab==="sellers"){
+ const {data,error}=await db.from("seller_profiles").select("id,display_name,created_at").order("created_at",{ascending:false});
+ if(error)return fail(error);
+ const ids=(data||[]).map(s=>s.id);
+ let storeRows=[];
+ if(ids.length){const result=await db.from("stores").select("owner_id,id,name,status").in("owner_id",ids);if(result.error)return fail(result.error);storeRows=result.data||[];}
+ const grouped={};storeRows.forEach(s=>{(grouped[s.owner_id]??=[]).push(s)});
+ $("#adminContent").innerHTML=data?.length?'<div class="record-list">'+data.map(s=>{const owned=grouped[s.id]||[];return '<article class="record"><div class="record-main"><span class="record-avatar">S</span><div class="record-copy"><strong>'+esc(s.display_name||"Seller")+'</strong><small>Seller account · Joined '+new Date(s.created_at).toLocaleDateString()+' · '+owned.length+' storefront(s)</small><small>Account reference: '+esc(s.id)+'</small></div></div><div class="record-controls">'+(owned.length?owned.map(st=>'<span class="status status-'+esc(st.status)+'">'+esc(st.name)+' · '+esc(st.status)+'</span>').join(""):'<span class="status">No storefront yet</span>')+'</div></article>'}).join("")+'</div>':'<div class="empty">No seller profiles have been created yet. Seller accounts appear here after they sign in.</div>';
+ }else if(tab==="stores"){
  const {data,error}=await db.from("stores").select("id,name,slug,description,logo_url,mall_slug,status,created_at").order("created_at",{ascending:false});
  if(error)return fail(error);
  $("#adminContent").innerHTML=data?.length?'<div class="record-list">'+data.map(s=>'<article class="record"><div class="record-main">'+(s.logo_url?'<img class="record-avatar" src="'+esc(s.logo_url)+'" alt="">':'<span class="record-avatar">'+esc(s.name.slice(0,1).toUpperCase())+'</span>')+'<div class="record-copy"><strong>'+esc(s.name)+'</strong><small>'+esc(mallNames[s.mall_slug]||s.mall_slug)+' · /'+esc(s.slug)+' · '+esc(s.description||"No description")+'</small></div></div><div class="record-controls"><span class="status status-'+esc(s.status)+'">'+esc(s.status)+'</span><select aria-label="Store status" id="store-status-'+s.id+'">'+["pending","approved","rejected","suspended"].map(v=>'<option '+(s.status===v?'selected':'')+' value="'+v+'">'+v+'</option>').join("")+'</select><button class="save-btn" data-save-store="'+s.id+'">Save</button></div></article>').join("")+'</div>':'<div class="empty">No seller storefronts have been submitted yet.</div>';
