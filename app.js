@@ -8,7 +8,7 @@ let malls=[
 ];
 const $=s=>document.querySelector(s);
 const mallGrid=$("#mallGrid"),search=$("#mallSearch"),dialog=$("#detailDialog");
-let authMode="login",currentUser=null,ownedStores=[];
+let authMode="login",currentUser=null,ownedStores=[],mallAdRotationTimer=null;
 const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slugify=value=>value.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function setFeedback(id,msg,isError=false){const el=$("#"+id);el.textContent=msg;el.classList.toggle("error",isError)}
@@ -32,6 +32,25 @@ function showMallListing(){
  $("#sellerArea").hidden=true;
  window.scrollTo({top:0,behavior:"smooth"});
 }
+async function loadMallAdvertisingBoard(mallId,host){
+ if(mallAdRotationTimer){clearInterval(mallAdRotationTimer);mallAdRotationTimer=null}
+ host.innerHTML='<div class="mall-ad-empty"><span>✦</span><b>Advertising board</b><small>Loading active advertisements…</small></div>';
+ if(!db)return;
+ const {data,error}=await db.from("mall_advertisements").select("id,title,media_type,image_url,video_url,click_url,sort_order,created_at").eq("is_active",true).or("mall_slug.is.null,mall_slug.eq."+mallId).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
+ if(currentMallId!==mallId||!host.isConnected)return;
+ const ads=(data||[]).filter(ad=>(ad.media_type==="video"?ad.video_url:ad.image_url)&&/^https:\/\//i.test(ad.media_type==="video"?ad.video_url:ad.image_url));
+ if(error||!ads.length){host.innerHTML='<div class="mall-ad-empty"><span>✦</span><b>Advertising board</b><small>Featured promotions will appear here.</small></div>';return}
+ let index=0;
+ const show=()=>{
+  if(!host.isConnected)return;
+  const ad=ads[index];
+  const media=ad.media_type==="video"?'<video class="mall-ad-media" src="'+escapeHtml(ad.video_url)+'" autoplay muted playsinline loop></video>':'<img class="mall-ad-media" src="'+escapeHtml(ad.image_url)+'" alt="'+escapeHtml(ad.title||"Advertisement")+'" loading="eager">';
+  const content='<div class="mall-ad-frame">'+media+'<span class="mall-ad-label">ADVERTISEMENT</span>'+(ad.title?'<span class="mall-ad-title">'+escapeHtml(ad.title)+'</span>':'')+'</div>';
+  host.innerHTML=ad.click_url&&/^https:\/\//i.test(ad.click_url)?'<a class="mall-ad-link" href="'+escapeHtml(ad.click_url)+'" target="_blank" rel="noopener noreferrer" aria-label="Open '+escapeHtml(ad.title||"advertisement")+'">'+content+'</a>':content;
+ };
+ show();
+ if(ads.length>1)mallAdRotationTimer=setInterval(()=>{index=(index+1)%ads.length;show()},10000);
+}
 async function openMall(id){
  const mall=malls.find(m=>m.id===id);if(!mall)return;
  currentMallId=id;
@@ -39,8 +58,9 @@ async function openMall(id){
  $("#sellerArea").hidden=true;
  $("#mallDetailPage").hidden=false;
  const page=$("#mallDetailContent");
- page.innerHTML='<button type="button" class="mall-page-back" id="backToMallList">← All malls</button><div class="mall-page-hero"><div class="mall-interior-hero"><div class="interior-ceiling"></div><div class="interior-balcony"></div><div class="interior-shopfronts"><i></i><i></i><i></i><i></i><i></i></div><div class="interior-floor"></div><span class="interior-label">NOVAAI MALLS · '+escapeHtml(mall.city.toUpperCase())+'</span></div><div class="mall-page-title"><img src="'+mall.logo+'" alt=""><div><p class="eyebrow">'+escapeHtml(mall.city.toUpperCase())+' · '+escapeHtml(mall.province.toUpperCase())+'</p><h1>'+escapeHtml(mall.name)+'</h1><p>'+escapeHtml(mall.description)+'</p></div></div></div><div class="mall-page-directory"><div class="store-section-heading"><span class="directory-count" id="storeCount">Loading…</span></div><div class="mall-store-list" id="liveStoreGrid"><p class="directory-loading">Loading stores…</p></div></div>';
+ page.innerHTML='<button type="button" class="mall-page-back" id="backToMallList">← All malls</button><div class="mall-page-hero"><div class="mall-interior-hero"><div class="interior-ceiling"></div><div class="interior-balcony"></div><div class="interior-shopfronts"><i></i><i></i><i></i><i></i><i></i></div><div class="interior-floor"></div><span class="interior-label">NOVAAI MALLS · '+escapeHtml(mall.city.toUpperCase())+'</span></div><div class="mall-page-title"><img src="'+mall.logo+'" alt=""><div><p class="eyebrow">'+escapeHtml(mall.city.toUpperCase())+' · '+escapeHtml(mall.province.toUpperCase())+'</p><h1>'+escapeHtml(mall.name)+'</h1><p>'+escapeHtml(mall.description)+'</p></div></div></div><section class="mall-advertising-section" aria-label="Mall advertising"><div class="mall-ad-heading"><span>✦</span><div><b>Advertising board</b><small>Promotions from our advertising partners</small></div></div><div class="mall-ad-display" id="mallAdvertisingBoard"><div class="mall-ad-empty"><span>✦</span><b>Advertising board</b><small>Loading active advertisements…</small></div></div></section><div class="mall-page-directory"><div class="store-section-heading"><span class="directory-count" id="storeCount">Loading…</span></div><div class="mall-store-list" id="liveStoreGrid"><p class="directory-loading">Loading stores…</p></div></div>';
  $("#backToMallList").addEventListener("click",showMallListing);
+ loadMallAdvertisingBoard(id,$("#mallAdvertisingBoard"));
 
  if(!db){$("#liveStoreGrid").innerHTML='<p class="directory-loading">The store directory is reconnecting. Please try again shortly.</p>';$("#storeCount").textContent="";return}
  const {data:stores,error}=await db.from("stores").select("id,name,slug,description,logo_url").eq("mall_slug",id).eq("status","approved").order("created_at",{ascending:false});
