@@ -2,7 +2,7 @@ const SUPABASE_URL="https://naeaddqpkhedqwmgqqme.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable__p7FH1vEdQH8SYKczGO4Xg_sqQ2eO0A";
 let db=null;
 try{if(window.supabase?.createClient)db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY)}catch(error){console.warn("NOVAAI MALLS connection is unavailable:",error)}
-const malls=[
+let malls=[
  {id:"vaal-on-mall",name:"Vaal on Mall",city:"Vanderbijlpark",province:"Gauteng",logo:"assets/vaal-on-mall.svg",description:"A digital shopping destination for independent businesses across the Vaal."},
  {id:"botshabelo-on-mall",name:"Botshabelo on Mall",city:"Botshabelo",province:"Free State",logo:"assets/botshabelo-on-mall.svg",description:"A digital shopping destination connecting shoppers with independent local sellers."}
 ];
@@ -12,6 +12,14 @@ let authMode="login",currentUser=null,ownedStores=[];
 const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slugify=value=>value.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function setFeedback(id,msg,isError=false){const el=$("#"+id);el.textContent=msg;el.classList.toggle("error",isError)}
+async function loadMallDestinations(){
+ if(!db){renderMalls();return}
+ const {data,error}=await db.from("mall_destinations").select("slug,name,city,province").eq("is_active",true).order("name");
+ if(error){console.warn("Could not load mall destinations:",error);renderMalls();return}
+ const logos={"vaal-on-mall":"assets/vaal-on-mall.svg","botshabelo-on-mall":"assets/botshabelo-on-mall.svg"};
+ malls=(data||[]).map(m=>({id:m.slug,name:m.name,city:m.city,province:m.province,logo:logos[m.slug]||"assets/favicon.svg",description:"A NOVAAI digital shopping destination for independent sellers."}));
+ renderMalls();
+}
 function renderMalls(query=""){
  const filtered=malls.filter(m=>(m.name+" "+m.city+" "+m.province).toLowerCase().includes(query.toLowerCase()));
  $("#mallCount").textContent=filtered.length+" destination"+(filtered.length===1?"":"s");
@@ -134,4 +142,4 @@ if(db)db.auth.onAuthStateChange(()=>{setTimeout(refreshAuth,0)});
 $("#year").textContent=new Date().getFullYear();
 $("#menuToggle").addEventListener("click",()=>{const nav=$("#mainNav"),open=nav.classList.toggle("open");$("#menuToggle").setAttribute("aria-expanded",String(open))});
 $("#mainNav").addEventListener("click",e=>{if(e.target.closest("a")){$("#mainNav").classList.remove("open");$("#menuToggle").setAttribute("aria-expanded","false")}});
-renderMalls();setAuthMode("login");
+loadMallDestinations();setAuthMode("login");
