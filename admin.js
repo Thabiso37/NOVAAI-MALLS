@@ -52,7 +52,7 @@ async function loadTab(tab){
  }else if(tab==="advertising"){
  const {data,error}=await db.from("mall_advertisements").select("*").order("sort_order").order("created_at",{ascending:false});
  if(error)return fail(error);
- $("#adminContent").innerHTML='<form id="adCreateForm" class="ad-create-form"><h3>Add an advertisement</h3><label>Advertisement title<input name="title" maxlength="120" required placeholder="Campaign or business name"></label><label>Advertisement media (JPG, PNG, WebP, MP4 or WebM · maximum 50 MB)<input name="media" type="file" accept="*/*" required></label><div id="adMediaPreview" class="ad-media-preview" hidden aria-live="polite"></div><label>Destination<select name="mall_slug"><option value="">All malls / Mall TV</option><option value="vaal-on-mall">Vaal on Mall</option><option value="botshabelo-on-mall">Botshabelo on Mall</option></select></label><label>Click-through link (optional)<input name="click_url" type="url" placeholder="https://example.com"></label><label>Display order<input name="sort_order" type="number" value="0"></label><button class="primary-btn" type="submit">Upload advertisement</button><p class="message" id="adFormMessage" role="status"></p></form><h3 class="ad-list-heading">Advertising board</h3>'+(data?.length?'<div class="record-list">'+data.map(ad=>'<article class="record ad-record"><div class="record-main">'+(ad.media_type==="video"?'<video class="record-avatar ad-preview" src="'+esc(ad.video_url)+'" muted playsinline controls preload="metadata"></video>':'<img class="record-avatar ad-preview" src="'+esc(ad.image_url||"")+'" alt="">')+'<div class="record-copy"><strong>'+esc(ad.title)+'</strong><small>'+(ad.media_type==="video"?"VIDEO":"IMAGE")+' · '+(ad.mall_slug?esc(mallNames[ad.mall_slug]||ad.mall_slug):'All malls / Mall TV')+' · '+(ad.is_active?'Active':'Paused')+'</small></div></div><div class="record-controls"><label class="toggle-label"><input type="checkbox" data-ad-active="'+ad.id+'" '+(ad.is_active?'checked':'')+'> Active</label><button class="save-btn" data-ad-delete="'+ad.id+'">Delete</button></div></article>').join("")+'</div>':'<div class="empty">No advertisements yet. Upload your first campaign above.</div>');
+ $("#adminContent").innerHTML='<form id="adCreateForm" class="ad-create-form"><h3>Add an advertisement</h3><label>Advertisement title<input name="title" maxlength="120" required placeholder="Campaign or business name"></label><label>Advertisement media (maximum 50 MB)</label><div class="ad-media-choices"><button type="button" class="secondary-btn" id="chooseAdImage">Choose image</button><button type="button" class="secondary-btn" id="chooseAdVideo">Choose video</button></div><input id="adImageFile" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden><input id="adVideoFile" type="file" accept="video/mp4,video/webm,.mp4,.webm" hidden><p id="adSelectedMediaName" class="muted">No media selected yet.</p><div id="adMediaPreview" class="ad-media-preview" hidden aria-live="polite"></div><label>Destination<select name="mall_slug"><option value="">All malls / Mall TV</option><option value="vaal-on-mall">Vaal on Mall</option><option value="botshabelo-on-mall">Botshabelo on Mall</option></select></label><label>Click-through link (optional)<input name="click_url" type="url" placeholder="https://example.com"></label><label>Display order<input name="sort_order" type="number" value="0"></label><button class="primary-btn" type="submit">Upload advertisement</button><p class="message" id="adFormMessage" role="status"></p></form><h3 class="ad-list-heading">Advertising board</h3>'+(data?.length?'<div class="record-list">'+data.map(ad=>'<article class="record ad-record"><div class="record-main">'+(ad.media_type==="video"?'<video class="record-avatar ad-preview" src="'+esc(ad.video_url)+'" muted playsinline controls preload="metadata"></video>':'<img class="record-avatar ad-preview" src="'+esc(ad.image_url||"")+'" alt="">')+'<div class="record-copy"><strong>'+esc(ad.title)+'</strong><small>'+(ad.media_type==="video"?"VIDEO":"IMAGE")+' · '+(ad.mall_slug?esc(mallNames[ad.mall_slug]||ad.mall_slug):'All malls / Mall TV')+' · '+(ad.is_active?'Active':'Paused')+'</small></div></div><div class="record-controls"><label class="toggle-label"><input type="checkbox" data-ad-active="'+ad.id+'" '+(ad.is_active?'checked':'')+'> Active</label><button class="save-btn" data-ad-delete="'+ad.id+'">Delete</button></div></article>').join("")+'</div>':'<div class="empty">No advertisements yet. Upload your first campaign above.</div>');
  }else{
  const {data,error}=await db.from("mall_destinations").select("slug,name,city,province,is_active").order("name");
  if(error)return fail(error);
@@ -67,14 +67,20 @@ async function saveStatus(table,id,status){
  if(error){message("#actionMessage",error.message,true);return}
  message("#actionMessage","Saved successfully.");await refreshAll();
 }
-let selectedMediaUrl=null;
+let selectedMediaUrl=null,selectedMediaFile=null;
+document.addEventListener("click",e=>{
+ if(e.target.closest("#chooseAdImage")){$("#adImageFile")?.click();return}
+ if(e.target.closest("#chooseAdVideo")){$("#adVideoFile")?.click();return}
+});
 document.addEventListener("change",e=>{
- if(!e.target.matches('#adCreateForm input[name="media"]'))return;
- const input=e.target,file=input.files&&input.files[0],box=$("#adMediaPreview");
- if(selectedMediaUrl){URL.revokeObjectURL(selectedMediaUrl);selectedMediaUrl=null}
- if(!file){box.hidden=true;box.innerHTML="";return}
+ if(!e.target.matches("#adImageFile,#adVideoFile"))return;
+ const file=e.target.files&&e.target.files[0],box=$("#adMediaPreview"),name=$("#adSelectedMediaName");
+ if(!file)return;
+ selectedMediaFile=file;
+ if(selectedMediaUrl)URL.revokeObjectURL(selectedMediaUrl);
  selectedMediaUrl=URL.createObjectURL(file);
- const isVideo=file.type.startsWith("video/")||/\\.(mp4|webm)$/i.test(file.name);
+ const isVideo=e.target.id==="adVideoFile";
+ name.textContent=(isVideo?"Video selected: ":"Image selected: ")+file.name;
  box.hidden=false;
  box.innerHTML=isVideo
   ? '<video controls playsinline muted preload="metadata" src="'+esc(selectedMediaUrl)+'"></video><p>'+esc(file.name)+' · '+(file.size/1024/1024).toFixed(1)+' MB</p>'
@@ -90,7 +96,7 @@ document.addEventListener("click",async e=>{
 document.addEventListener("submit",async e=>{
  if(e.target.matches("#adCreateForm")){
   e.preventDefault();
-  const form=e.target,fd=new FormData(form),file=fd.get("media"),title=String(fd.get("title")||"").trim(),raw=String(fd.get("click_url")||"").trim();
+  const form=e.target,fd=new FormData(form),file=selectedMediaFile,title=String(fd.get("title")||"").trim(),raw=String(fd.get("click_url")||"").trim();
   if(!file||!file.size){message("#adFormMessage","Choose an image or video to upload.",true);return}
   if(file.size>50*1024*1024){message("#adFormMessage","Media must be 50 MB or smaller.",true);return}
   const ext=(String(file.name||"").split(".").pop()||"").toLowerCase();
@@ -114,7 +120,7 @@ document.addEventListener("submit",async e=>{
   const payload={title,media_type,image_url:media_type==="image"?publicUrl:null,video_url:media_type==="video"?publicUrl:null,click_url,mall_slug:fd.get("mall_slug")||null,sort_order:Number(fd.get("sort_order")||0),created_by:adminUser.id,is_active:true};
   const saved=await db.from("mall_advertisements").insert(payload);btn.disabled=false;
   if(saved.error){message("#adFormMessage",saved.error.message,true);return}
-  form.reset();message("#actionMessage",media_type==="video"?"Video advertisement added to the board.":"Image advertisement added to the board.");await loadTab("advertising");return
+  form.reset();selectedMediaFile=null;if(selectedMediaUrl){URL.revokeObjectURL(selectedMediaUrl);selectedMediaUrl=null}message("#actionMessage",media_type==="video"?"Video advertisement added to the board.":"Image advertisement added to the board.");await loadTab("advertising");return
  }
  if(e.target.matches("#adminLogin")){e.preventDefault();if($("#adminEmail").value.trim().toLowerCase()!==AUTHORISED_ADMIN_EMAIL){message("#loginMessage","Use the authorised administrator email.",true);return}message("#loginMessage","Signing in…");const {error}=await db.auth.signInWithPassword({email:AUTHORISED_ADMIN_EMAIL,password:$("#adminPassword").value});if(error){message("#loginMessage",error.message,true);return}await checkAdmin()}
  if(e.target.matches("[data-mall-form]")){e.preventDefault();const f=e.target,fd=new FormData(f),slug=f.dataset.mallForm;const payload={name:String(fd.get("name")).trim(),city:String(fd.get("city")).trim(),province:String(fd.get("province")).trim(),is_active:fd.get("is_active")==="on"};const btn=f.querySelector("button");btn.disabled=true;const {error}=await db.from("mall_destinations").update(payload).eq("slug",slug);btn.disabled=false;if(error){message("#actionMessage",error.message,true);return}message("#actionMessage","Destination updated.");await refreshAll()}
