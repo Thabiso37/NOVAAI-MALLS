@@ -80,14 +80,22 @@ document.addEventListener("submit",async e=>{
   const form=e.target,fd=new FormData(form),file=fd.get("media"),title=String(fd.get("title")||"").trim(),raw=String(fd.get("click_url")||"").trim();
   if(!file||!file.size){message("#adFormMessage","Choose an image or video to upload.",true);return}
   if(file.size>50*1024*1024){message("#adFormMessage","Media must be 50 MB or smaller.",true);return}
-  const allowed=["image/jpeg","image/png","image/webp","video/mp4","video/webm"];
-  if(!allowed.includes(file.type)){message("#adFormMessage","Use JPG, PNG, WebP, MP4 or WebM media.",true);return}
+  const ext=(String(file.name||"").split(".").pop()||"").toLowerCase();
+  const mimeByExt={"jpg":"image/jpeg","jpeg":"image/jpeg","png":"image/png","webp":"image/webp","mp4":"video/mp4","webm":"video/webm"};
+  const detectedMime=String(file.type||"").toLowerCase();
+  const uploadMime=detectedMime||mimeByExt[ext]||"";
+  const acceptedMime=["image/jpeg","image/png","image/webp","video/mp4","video/webm"];
+  const acceptedExtension=["jpg","jpeg","png","webp","mp4","webm"];
+  if(!acceptedMime.includes(uploadMime)&&!acceptedExtension.includes(ext)){message("#adFormMessage","This file format is not supported. Choose an MP4 or WebM video (or JPG, PNG or WebP image). File type detected: "+(detectedMime||"not reported")+".",true);return}
+  const finalMime=acceptedMime.includes(uploadMime)?uploadMime:mimeByExt[ext];
+  if(!finalMime){message("#adFormMessage","Could not identify this media file. Please choose an MP4 or WebM video.",true);return}
   let click_url=null;
   if(raw){try{const u=new URL(raw);if(!["http:","https:"].includes(u.protocol))throw 0;click_url=u.href}catch{message("#adFormMessage","Enter a valid http or https link.",true);return}}
-  const media_type=file.type.startsWith("video/")?"video":"image";
+  const media_type=finalMime.startsWith("video/")?"video":"image";
   const btn=form.querySelector("button[type=submit]");btn.disabled=true;message("#adFormMessage","Uploading "+media_type+" advertisement…");
-  const path=adminUser.id+"/advertising/"+crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  const upload=await db.storage.from("mall-store-assets").upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type});
+  const safeName=String(file.name||("advertisement."+ext)).replace(/[^a-zA-Z0-9._-]/g,"_");
+  const path=adminUser.id+"/advertising/"+crypto.randomUUID()+"-"+safeName;
+  const upload=await db.storage.from("mall-store-assets").upload(path,file,{cacheControl:"3600",upsert:false,contentType:finalMime});
   if(upload.error){btn.disabled=false;message("#adFormMessage",upload.error.message,true);return}
   const publicUrl=db.storage.from("mall-store-assets").getPublicUrl(path).data.publicUrl;
   const payload={title,media_type,image_url:media_type==="image"?publicUrl:null,video_url:media_type==="video"?publicUrl:null,click_url,mall_slug:fd.get("mall_slug")||null,sort_order:Number(fd.get("sort_order")||0),created_by:adminUser.id,is_active:true};
