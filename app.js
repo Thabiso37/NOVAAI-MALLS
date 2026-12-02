@@ -1,6 +1,7 @@
 const SUPABASE_URL="https://naeaddqpkhedqwmgqqme.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable__p7FH1vEdQH8SYKczGO4Xg_sqQ2eO0A";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let db=null;
+try{if(window.supabase?.createClient)db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY)}catch(error){console.warn("NOVAAI MALLS connection is unavailable:",error)}
 const malls=[
  {id:"vaal-on-mall",name:"Vaal on Mall",city:"Vanderbijlpark",province:"Gauteng",logo:"assets/vaal-on-mall.svg",description:"A digital shopping destination for independent businesses across the Vaal."},
  {id:"botshabelo-on-mall",name:"Botshabelo on Mall",city:"Botshabelo",province:"Free State",logo:"assets/botshabelo-on-mall.svg",description:"A digital shopping destination connecting shoppers with independent local sellers."}
@@ -22,6 +23,7 @@ async function openMall(id){
  const mall=malls.find(m=>m.id===id);if(!mall)return;
  $("#dialogContent").innerHTML='<div class="mall-interior-hero"><div class="interior-ceiling"></div><div class="interior-balcony"></div><div class="interior-shopfronts"><i></i><i></i><i></i><i></i><i></i></div><div class="interior-floor"></div><span class="interior-label">NOVAAI MALLS · '+escapeHtml(mall.city.toUpperCase())+'</span></div><div class="dialog-mall-heading"><img class="dialog-destination-logo" src="'+mall.logo+'" alt=""><div><p class="eyebrow">'+escapeHtml(mall.city.toUpperCase())+' · '+escapeHtml(mall.province.toUpperCase())+'</p><h2 class="dialog-title">'+escapeHtml(mall.name)+'</h2><p class="dialog-muted">'+escapeHtml(mall.description)+'</p></div></div><div class="store-section-heading"><div><p class="eyebrow">THE SHOPPING DIRECTORY</p><h3>Independent stores</h3><p>Discover businesses that have joined this destination.</p></div></div><div class="live-store-grid" id="liveStoreGrid"><p class="directory-loading">Loading stores…</p></div><div class="seller-invite"><div class="seller-invite-mark">N</div><div><b>Bring your business into this mall.</b><p>Create a seller account and open your own digital storefront.</p><button type="button" class="seller-inline-link" id="openSellerFromMall">Open seller portal →</button></div></div>';
  dialog.showModal();
+ if(!db){$("#liveStoreGrid").innerHTML='<p class="directory-loading">The store directory is reconnecting. Please try again shortly.</p>';return}
  const {data:stores,error}=await db.from("stores").select("id,name,slug,description,logo_url").eq("mall_slug",id).eq("status","approved").order("created_at",{ascending:false});
  if(!dialog.open)return;
  const grid=$("#liveStoreGrid");
@@ -41,6 +43,7 @@ function showSeller(){ $("#malls").hidden=true;$("#sellerArea").hidden=false;win
 function showMalls(){ $("#sellerArea").hidden=true;$("#malls").hidden=false;window.scrollTo(0,0);}
 function setAuthMode(mode){authMode=mode;const signup=mode==="signup";$("#showLogin").classList.toggle("active",!signup);$("#showSignup").classList.toggle("active",signup);$("#displayNameField").hidden=!signup;$("#sellerAuthSubmit").textContent=signup?"Create seller account":"Sign in";$("#sellerPassword").autocomplete=signup?"new-password":"current-password";setFeedback("sellerAuthFeedback","");}
 async function refreshAuth(){
+ if(!db){$("#sellerAuthCard").hidden=false;$("#sellerDashboard").hidden=true;setFeedback("sellerAuthFeedback","Seller services are reconnecting. Please refresh and try again.",true);return}
  const {data:{session}}=await db.auth.getSession();currentUser=session?.user||null;
  $("#sellerAuthCard").hidden=!!currentUser;$("#sellerDashboard").hidden=!currentUser;
  if(currentUser)await loadSellerDashboard();
@@ -109,7 +112,7 @@ $("#createProductForm").addEventListener("submit",async e=>{
   e.target.reset();setFeedback("productFeedback","Product submitted for review.");await loadSellerDashboard();
  }catch(err){setFeedback("productFeedback",err.message||"Could not submit product.",true)}
 });
-db.auth.onAuthStateChange(()=>{setTimeout(refreshAuth,0)});
+if(db)db.auth.onAuthStateChange(()=>{setTimeout(refreshAuth,0)});
 $("#year").textContent=new Date().getFullYear();
 $("#menuToggle").addEventListener("click",()=>{const nav=$("#mainNav"),open=nav.classList.toggle("open");$("#menuToggle").setAttribute("aria-expanded",String(open))});
 $("#mainNav").addEventListener("click",e=>{if(e.target.closest("a")){$("#mainNav").classList.remove("open");$("#menuToggle").setAttribute("aria-expanded","false")}});
