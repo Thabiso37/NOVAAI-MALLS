@@ -7,6 +7,7 @@ let malls=[
  {id:"botshabelo-on-mall",name:"Botshabelo on Mall",city:"Botshabelo",province:"Free State",logo:"assets/botshabelo-on-mall.svg",description:"A digital shopping destination connecting shoppers with independent local sellers."}
 ];
 const $=s=>document.querySelector(s);
+function isClothingCategory(category){return /fashion|clothing|apparel/i.test(String(category||""))}
 const mallGrid=$("#mallGrid"),search=$("#mallSearch"),dialog=$("#detailDialog");
 let authMode="login",currentUser=null,ownedStores=[],mallAdRotationTimer=null;
 const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -134,12 +135,30 @@ async function openMallProduct(product,store){
  '<section class="mall-product-detail">'+
  '<div class="mall-product-detail-photo">'+(product.image_url?'<img src="'+escapeHtml(product.image_url)+'" alt="'+escapeHtml(product.name||"Product photo")+'">':'<div class="market-style-product-placeholder">N</div>')+'<span class="mall-photo-hint">Product photo · Tap to view</span><span class="mall-photo-pagination"><i></i></span><button type="button" class="mall-product-share" id="shareMallProduct" aria-label="Share product" title="Share product"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"></path></svg></button></div>'+
  '<div class="mall-product-detail-content"><p class="mall-product-category">'+escapeHtml(product.category||"GENERAL")+'</p><h1>'+escapeHtml(product.name||"Product")+'</h1><div class="mall-product-price-row"><div class="mall-product-detail-price">'+money+'</div><span class="mall-product-availability">Ask seller</span></div>'+
- '<section class="mall-product-description"><h2>Product information</h2><p>'+escapeHtml(product.description||"The seller has not supplied a product description.")+'</p></section>'+
+ '<section class="mall-product-description"><h2>Product information</h2><p>'+escapeHtml(product.description||"The seller has not supplied a product description.")+'</p></section>'+'<section class="mall-clothing-sizes" id="mallClothingSizes" hidden><div class="mall-clothing-size-heading"><div><p class="eyebrow">FIND YOUR FIT</p><h2>Select a size</h2></div><span class="mall-clothing-selected-label" id="clothingSelectedLabel">Select size</span></div><div class="mall-clothing-size-chips" id="clothingSizeChips"></div><div class="mall-clothing-measurements" id="clothingMeasurements" aria-live="polite"><b>Garment measurements</b><p>Select a size to view its measurements.</p></div></section>'+
  '<section class="mall-product-seller"><div class="mall-seller-identity"><span class="mall-seller-avatar">'+escapeHtml((store.name||"S").trim().charAt(0).toUpperCase())+'</span><div><h2>'+escapeHtml(store.name)+'</h2><p class="mall-approved-label">APPROVED SELLER <svg viewBox="0 0 20 20" aria-label="Approved seller" role="img"><path d="M10 1.5 12.4 3l3-.1.9 2.8 2.2 2-1 2.8.5 2.9-2.5 1.7-1.2 2.7-3-.4-2.7 1.3-2.2-2-3-.5-.5-2.9-2.1-2 1-2.8-.5-2.9 2.5-1.7 1.2-2.7 3 .4z" fill="currentColor"/><path d="m6.2 10.1 2.4 2.3 5.1-5" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></p></div></div><p class="mall-product-seller-note">Contact the seller directly about this product.</p><div class="mall-product-contact">'+
  (phone?'<a class="mall-product-contact-button mall-call-button" href="'+escapeHtml(callHref)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2Z"/></svg>Call Seller</a>':'')+
  (waHref?'<a class="mall-product-contact-button mall-whatsapp-button" href="'+escapeHtml(waHref)+'" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5Z"/><path d="M8.2 7.8c.3-.5.6-.5.9-.5h.5l1.1 2.4-.8.9c.7 1.3 1.7 2.2 3 2.8l.8-.9 2.4 1.1v.5c0 .4-.2.8-.6 1-1 .5-2.5.1-4.2-.8-1.7-.9-3.3-2.5-4-4.1-.5-1.2-.2-2 .9-2.4Z"/></svg>WhatsApp Seller</a>':'')+
  ((!phone&&!waHref)?'<p class="mall-no-contact">Seller contact details have not been added yet.</p>':'')+
  '</div></section></div></section>';
+ if(isClothingCategory(product.category)){
+  const variants=Array.isArray(product.size_variants)?product.size_variants:[];
+  if(variants.length){
+   const section=$("#mallClothingSizes"),chips=$("#clothingSizeChips"),measure=$("#clothingMeasurements"),label=$("#clothingSelectedLabel");
+   section.hidden=false;
+   const available=["XS","S","M","L","XL","XXL"].map(size=>variants.find(v=>String(v.size).toUpperCase()===size)).filter(Boolean);
+   let selected=available.find(v=>Number(v.stock)>0)||available[0];
+   const showVariant=v=>{
+    selected=v;label.textContent=v.size+" selected";
+    chips.querySelectorAll("button").forEach(b=>{const active=b.dataset.size===v.size;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});
+    const fields=[["Shoulder",v.shoulder_cm],["Bust",v.bust_cm],["Length",v.length_cm],["Sleeve length",v.sleeve_length_cm]].filter(x=>Number(x[1])>0);
+    measure.innerHTML='<b>'+escapeHtml(v.size)+' garment measurements</b>'+(fields.length?'<div class="mall-clothing-measurement-grid">'+fields.map(x=>'<span>'+x[0]+'<strong>'+Number(x[1]).toLocaleString("en-ZA")+' cm</strong></span>').join("")+'</div>':'<p>Measurements have not been provided for this size.</p>');
+   };
+   chips.innerHTML=available.map(v=>'<button type="button" class="mall-clothing-size-chip" data-size="'+escapeHtml(v.size)+'" aria-pressed="false" '+(Number(v.stock)<=0?'disabled aria-label="'+escapeHtml(v.size)+' out of stock':'')+'>'+escapeHtml(v.size)+(Number(v.stock)>0&&Number(v.stock)<=5?'<small>'+Number(v.stock)+' left</small>':'')+'</button>').join("");
+   chips.querySelectorAll("button:not(:disabled)").forEach(b=>b.addEventListener("click",()=>showVariant(available.find(v=>v.size===b.dataset.size))));
+   if(selected&&Number(selected.stock)>0)showVariant(selected);else if(selected){label.textContent="Out of stock";measure.innerHTML='<b>'+escapeHtml(selected.size)+'</b><p>This size is currently out of stock.</p>'}
+  }
+ }
  $("#backToProductStore").addEventListener("click",()=>openStore(store.id));
  $("#shareMallProduct").addEventListener("click",async()=>{
   const shareUrl=new URL(window.location.href);shareUrl.searchParams.set("store",store.id);
@@ -232,11 +251,15 @@ $("#createStoreForm").addEventListener("submit",async e=>{
  });
 
 $("#createProductForm").addEventListener("submit",async e=>{
+ $("#productCategory").addEventListener("input",()=>{$("#clothingSizeFields").hidden=!isClothingCategory($("#productCategory").value)});
+
  e.preventDefault();if(!currentUser)return;setFeedback("productFeedback","Submitting product…");
  try{
   const store=ownedStores.find(s=>s.id===$("#productStore").value);if(!store)throw new Error("Create a storefront first.");
   const image_url=await uploadAsset($("#productImage").files[0]);
-  const payload={store_id:store.id,owner_id:currentUser.id,name:$("#productName").value.trim(),description:$("#productDescription").value.trim(),category:$("#productCategory").value.trim()||"General",price:Number($("#productPrice").value),image_url,status:"pending"};
+  const category=$("#productCategory").value.trim()||"General";
+  const size_variants=isClothingCategory(category)?Array.from(document.querySelectorAll("[data-size-row]")).map(row=>{const v={size:row.dataset.sizeRow};row.querySelectorAll("[data-size-field]").forEach(input=>{v[input.dataset.sizeField]=Number(input.value||0)});return v}).filter(v=>v.stock>0||v.shoulder_cm>0||v.bust_cm>0||v.length_cm>0||v.sleeve_length_cm>0):[];
+  const payload={store_id:store.id,owner_id:currentUser.id,name:$("#productName").value.trim(),description:$("#productDescription").value.trim(),category,price:Number($("#productPrice").value),image_url,size_variants,status:"pending"};
   const {error}=await db.from("products").insert(payload);if(error)throw error;
   e.target.reset();setFeedback("productFeedback","Product submitted for review.");await loadSellerDashboard();
  }catch(err){setFeedback("productFeedback",err.message||"Could not submit product.",true)}
