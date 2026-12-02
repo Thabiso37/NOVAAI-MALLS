@@ -51,6 +51,27 @@ async function loadMallAdvertisingBoard(mallId,host){
  show();
  if(ads.length>1)mallAdRotationTimer=setInterval(()=>{index=(index+1)%ads.length;show()},10000);
 }
+let globalAdRotationTimer=null;
+async function loadGlobalAdvertisingBoard(){
+ const host=$("#globalAdvertisingBoard");if(!host)return;
+ host.innerHTML='<div class="global-ad-empty"><span>✦</span><b>Advertising board</b><small>Loading featured promotions…</small></div>';
+ if(!db)return;
+ const {data,error}=await db.from("mall_advertisements").select("id,title,media_type,image_url,video_url,click_url,sort_order,created_at").eq("is_active",true).is("mall_slug",null).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
+ if(!host.isConnected)return;
+ const ads=(data||[]).filter(ad=>(ad.media_type==="video"?ad.video_url:ad.image_url)&&/^https:\/\//i.test(ad.media_type==="video"?ad.video_url:ad.image_url));
+ if(error||!ads.length){host.innerHTML='<div class="global-ad-empty"><span>✦</span><b>Advertising board</b><small>Featured promotions and announcements will appear here.</small></div>';return}
+ let index=0;
+ const show=()=>{
+  if(!host.isConnected)return;
+  const ad=ads[index];
+  const media=ad.media_type==="video"?'<video class="global-ad-media" src="'+escapeHtml(ad.video_url)+'" autoplay muted playsinline loop></video>':'<img class="global-ad-media" src="'+escapeHtml(ad.image_url)+'" alt="'+escapeHtml(ad.title||"Featured promotion")+'" loading="eager">';
+  const card='<div class="global-ad-frame">'+media+'<span class="global-ad-tag">ADVERTISEMENT</span>'+(ad.title?'<span class="global-ad-title">'+escapeHtml(ad.title)+'</span>':'')+(ads.length>1?'<span class="global-ad-pagination">'+(index+1)+' / '+ads.length+'</span>':'')+'</div>';
+  host.innerHTML=ad.click_url&&/^https:\/\//i.test(ad.click_url)?'<a class="global-ad-link" href="'+escapeHtml(ad.click_url)+'" target="_blank" rel="noopener noreferrer" aria-label="Open '+escapeHtml(ad.title||"featured promotion")+'">'+card+'</a>':card;
+ };
+ show();
+ if(globalAdRotationTimer)clearInterval(globalAdRotationTimer);
+ if(ads.length>1)globalAdRotationTimer=setInterval(()=>{index=(index+1)%ads.length;show()},10000);
+}
 async function openMall(id){
  const mall=malls.find(m=>m.id===id);if(!mall)return;
  currentMallId=id;
@@ -224,4 +245,5 @@ if(db)db.auth.onAuthStateChange(()=>{setTimeout(refreshAuth,0)});
 $("#year").textContent=new Date().getFullYear();
 $("#menuToggle").addEventListener("click",()=>{const nav=$("#mainNav"),open=nav.classList.toggle("open");$("#menuToggle").setAttribute("aria-expanded",String(open))});
 $("#mainNav").addEventListener("click",e=>{if(e.target.closest("a")){$("#mainNav").classList.remove("open");$("#menuToggle").setAttribute("aria-expanded","false")}});
-loadMallDestinations().then(async()=>{const sharedStoreId=new URLSearchParams(window.location.search).get("store");if(!sharedStoreId||!db)return;const {data:sharedStore}=await db.from("stores").select("id,mall_slug").eq("id",sharedStoreId).eq("status","approved").maybeSingle();if(sharedStore&&malls.some(m=>m.id===sharedStore.mall_slug)){await openMall(sharedStore.mall_slug);await openStore(sharedStore.id)}});setAuthMode("login");
+loadGlobalAdvertisingBoard();
+ loadMallDestinations().then(async()=>{const sharedStoreId=new URLSearchParams(window.location.search).get("store");if(!sharedStoreId||!db)return;const {data:sharedStore}=await db.from("stores").select("id,mall_slug").eq("id",sharedStoreId).eq("status","approved").maybeSingle();if(sharedStore&&malls.some(m=>m.id===sharedStore.mall_slug)){await openMall(sharedStore.mall_slug);await openStore(sharedStore.id)}});setAuthMode("login");
