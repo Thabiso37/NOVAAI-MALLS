@@ -54,13 +54,7 @@ async function openMall(id){
  if(mallProductsError)console.warn("Mall product previews could not be loaded:",mallProductsError.message);
  const productsByStore={};
  (mallProducts||[]).forEach(p=>{(productsByStore[p.store_id] ||= []).push(p)});
- grid.innerHTML=stores.map(s=>{
-  const items=productsByStore[s.id]||[];
-  const preview=items[0];
-  return '<article class="mall-store-card mall-store-card-live"><button class="mall-store-card-open" type="button" data-store="'+s.id+'"><span class="mall-store-card-logo">'+(s.logo_url?'<img src="'+escapeHtml(s.logo_url)+'" alt="'+escapeHtml(s.name)+' logo">' : '<b>'+escapeHtml(s.name.slice(0,1).toUpperCase())+'</b>')+'</span><strong>'+escapeHtml(s.name)+'</strong><small>INDEPENDENT STORE · '+items.length+' PRODUCT'+(items.length===1?'':'S')+'</small></button>'+
-  (preview?'<button class="mall-store-product-preview" type="button" data-store="'+s.id+'">'+(preview.image_url?'<img loading="lazy" src="'+escapeHtml(preview.image_url)+'" alt="'+escapeHtml(preview.name)+'">':'<span class="mall-product-preview-placeholder">N</span>')+'<span><b>'+escapeHtml(preview.name)+'</b><strong>R '+Number(preview.price||0).toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2})+'</strong></span></button>':'<p class="mall-store-no-products">No approved products yet</p>')+
-  '<button class="mall-store-card-enter" type="button" data-store="'+s.id+'">Explore store&nbsp; ↗</button></article>';
- }).join("");
+ grid.innerHTML=stores.map(s=>'<button class="mall-store-picture-tile" type="button" data-store="'+s.id+'" aria-label="Open '+escapeHtml(s.name)+' storefront">'+(s.logo_url?'<img loading="lazy" src="'+escapeHtml(s.logo_url)+'" alt="">':'<span class="mall-store-picture-fallback" aria-hidden="true"></span>')+'</button>').join("");
  grid.querySelectorAll("[data-store]").forEach(btn=>btn.addEventListener("click",()=>openStore(btn.dataset.store)));
 }
 async function openStore(storeId){
