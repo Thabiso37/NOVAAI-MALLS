@@ -625,3 +625,12 @@ body.tv-home .malls-nav-item.active{
 .mall-ad-empty b{font:800 14px Manrope,sans-serif}
 .mall-ad-empty small{font-size:10px;color:#aac4e7}
 @media(max-width:650px){.mall-advertising-section{margin-top:16px;padding:12px;border-radius:15px}.mall-ad-display{aspect-ratio:4/3;min-height:190px}.mall-ad-frame,.mall-ad-media{min-height:190px}}
+
+/* Place the advertising board in the former blue mall hero banner position. */
+.mall-page-hero .mall-advertising-hero{margin:0;padding:0;background:#071d43;border:0;border-radius:0;box-shadow:none;width:100%}
+.mall-page-hero .mall-advertising-hero .mall-ad-display{width:100%;height:clamp(190px,28vw,310px);min-height:190px;max-height:310px;aspect-ratio:auto;border-radius:0}
+.mall-page-hero .mall-advertising-hero .mall-ad-frame,.mall-page-hero .mall-advertising-hero .mall-ad-media{height:100%;min-height:190px;max-height:310px}
+.mall-page-hero .mall-advertising-hero .mall-ad-empty{min-height:190px}
+.mall-page-hero .mall-advertising-hero .mall-ad-display:before{content:"ADVERTISING BOARD";position:absolute;z-index:2;top:12px;left:14px;padding:6px 9px;border-radius:5px;background:#061a35d9;color:#fff;font:800 8px Manrope,sans-serif;letter-spacing:.14em;pointer-events:none}
+.mall-page-hero .mall-advertising-hero .mall-ad-label{display:none}
+@media(max-width:650px){.mall-page-hero .mall-advertising-hero .mall-ad-display{height:clamp(170px,52vw,230px);min-height:170px;aspect-ratio:auto}.mall-page-hero .mall-advertising-hero .mall-ad-frame,.mall-page-hero .mall-advertising-hero .mall-ad-media{height:100%;min-height:170px;max-height:230px}}
