@@ -70,6 +70,10 @@ function setAuthMode(mode){authMode=mode;const signup=mode==="signup";$("#showLo
 async function refreshAuth(){
  if(!db){$("#sellerAuthCard").hidden=false;$("#sellerDashboard").hidden=true;setFeedback("sellerAuthFeedback","Seller services are reconnecting. Please refresh and try again.",true);return}
  const {data:{session}}=await db.auth.getSession();currentUser=session?.user||null;
+ if(currentUser){
+  const {error:profileError}=await db.from("seller_profiles").upsert({id:currentUser.id,display_name:String(currentUser.user_metadata?.display_name||"").slice(0,80)},{onConflict:"id"});
+  if(profileError)console.warn("Seller profile sync failed:",profileError.message);
+ }
  $("#sellerAuthCard").hidden=!!currentUser;$("#sellerDashboard").hidden=!currentUser;
  if(currentUser)await loadSellerDashboard();
 }
