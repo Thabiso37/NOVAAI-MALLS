@@ -494,3 +494,9 @@ body.tv-home .malls-nav-item.active{
   background:linear-gradient(145deg,#edf5ff,#dceaff);
   box-shadow:inset 0 0 0 1px #c9ddfb;
 }
+
+/* Crisp, consistent professional navigation icon system */
+.malls-nav-item svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.malls-nav-item svg .nav-icon-fill{fill:currentColor;stroke:none}
+.malls-nav-item{color:#52627a}
+.malls-nav-item.active{color:#145fca}
