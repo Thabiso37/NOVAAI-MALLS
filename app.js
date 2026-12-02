@@ -106,7 +106,7 @@ async function openStore(storeId){
  $("#backToMall").addEventListener("click",()=>openMall(currentMallId));
  const {data:store,error}=await db.from("stores").select("id,name,description,logo_url,phone_number,whatsapp_number").eq("id",storeId).eq("status","approved").single();
  if(error||!store){page.innerHTML='<button type="button" class="mall-page-back" id="backToMall">← Back to stores</button><p class="directory-loading">This storefront is unavailable.</p>';$("#backToMall").addEventListener("click",()=>openMall(currentMallId));return}
- const {data:products,error:productsError}=await db.from("products").select("id,name,description,price,image_url,category").eq("store_id",storeId).eq("status","approved").order("created_at",{ascending:false});
+ const {data:products,error:productsError}=await db.from("products").select("id,name,description,price,image_url,category,size_variants").eq("store_id",storeId).eq("status","approved").order("created_at",{ascending:false});
  if(productsError){page.innerHTML='<button type="button" class="mall-page-back" id="backToMall">← Back to stores</button><p class="directory-loading">Products could not be loaded. Please try again.</p>';$("#backToMall").addEventListener("click",()=>openMall(currentMallId));return}
  const rows=products||[];
  page.innerHTML='<button type="button" class="mall-page-back" id="backToMall">← Back to stores</button>'+
