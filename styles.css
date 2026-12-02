@@ -448,3 +448,32 @@ html{scroll-behavior:smooth}
  .malls-directory-wrap .mall-enter-button{font-size:10px;padding:9px 7px}
 }
 @media(max-width:350px){.malls-directory-wrap .mall-grid{gap:8px}.malls-directory-wrap .mall-card-info p{display:none}}
+
+
+/* Refined floating icon dock */
+.malls-bottom-nav{
+  left:50%;right:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  width:min(390px,calc(100% - 28px));transform:translateX(-50%);
+  grid-template-columns:repeat(3,1fr);gap:8px;padding:9px;
+  border:1px solid #dce6f3;border-radius:24px;
+  background:rgba(255,255,255,.94);
+  box-shadow:0 12px 38px rgba(7,26,53,.2);
+}
+.malls-nav-item{
+  position:relative;min-height:52px;border-radius:17px;padding:10px;
+  color:#77869c;transition:background .2s ease,color .2s ease,transform .2s ease;
+}
+.malls-nav-item svg{width:27px;height:27px;stroke-width:1.85}
+.malls-nav-item.active{color:#1264d8;background:linear-gradient(145deg,#eaf3ff,#dceaff);box-shadow:inset 0 0 0 1px #c9ddfb}
+.malls-nav-item:active{transform:scale(.94)}
+.malls-nav-item:focus-visible{outline:3px solid #64a5ff;outline-offset:2px}
+body.tv-home .malls-bottom-nav{
+  background:rgba(7,23,45,.9);border-color:#ffffff24;
+  box-shadow:0 12px 38px #0006;
+}
+body.tv-home .malls-nav-item{color:#a9bdd5}
+body.tv-home .malls-nav-item.active{
+  color:#65e3f3;background:linear-gradient(145deg,#16476a,#123957);
+  box-shadow:inset 0 0 0 1px #65d9ef45,0 4px 14px #0003;
+}
+#mallApp{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
