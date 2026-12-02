@@ -128,7 +128,7 @@ let touchY=null;document.addEventListener("touchstart",function(e){touchY=e.chan
  function showMalls(){tv.hidden=true;mall.hidden=false;document.body.classList.remove('tv-home');setActive('malls');window.scrollTo(0,0);}
  function showTV(){mall.hidden=true;tv.hidden=false;document.body.classList.add('tv-home');setActive('tv');window.scrollTo(0,0);}
  document.addEventListener('showMalls',showMalls);
- document.getElementById('sellerNavButton').addEventListener('click',function(){showMalls();setActive('seller');document.getElementById('sellerOpenButton').click();});
+ document.getElementById('sellerNavButton').addEventListener('click',function(){window.location.href='seller.html';});
  document.addEventListener('click',function(e){const a=e.target.closest('a[href="#tv"],a[href="#malls"]');if(!a)return;e.preventDefault();if(a.getAttribute('href')==='#malls')showMalls();else showTV();});
  window.addEventListener('hashchange',function(){if(location.hash==='#tv')showTV();});
 })();
