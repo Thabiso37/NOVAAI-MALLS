@@ -1,0 +1,67 @@
+const SUPABASE_URL="https://naeaddqpkhedqwmgqqme.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable__p7FH1vEdQH8SYKczGO4Xg_sqQ2eO0A";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let activeTab="stores",adminUser=null;
+const mallNames={"vaal-on-mall":"Vaal on Mall","botshabelo-on-mall":"Botshabelo on Mall"};
+function message(id,text,error=false){const el=$(id);el.textContent=text;el.classList.toggle("error",error)}
+function show(view){["#loginView","#deniedView","#dashboardView"].forEach(s=>$(s).hidden=s!==view);$("#signOutBtn").hidden=view!=="#dashboardView"}
+async function signOut(){await db.auth.signOut();adminUser=null;show("#loginView")}
+async function checkAdmin(){
+ const {data:{session}}=await db.auth.getSession();
+ if(!session){show("#loginView");return}
+ const {data,error}=await db.from("mall_admins").select("user_id").eq("user_id",session.user.id).maybeSingle();
+ if(error||!data){$("#deniedMessage").textContent=error?"Could not verify admin access. Please try again.":"This signed-in account has not been assigned administrator access yet.";show("#deniedView");return}
+ adminUser=session.user;show("#dashboardView");await refreshAll();
+}
+async function refreshAll(){await Promise.all([loadStats(),loadTab(activeTab)])}
+async function loadStats(){
+ const queries=await Promise.all([
+ db.from("mall_destinations").select("slug",{count:"exact",head:true}),
+ db.from("stores").select("id",{count:"exact",head:true}),
+ db.from("stores").select("id",{count:"exact",head:true}).eq("status","pending"),
+ db.from("products").select("id",{count:"exact",head:true}),
+ db.from("products").select("id",{count:"exact",head:true}).eq("status","pending")
+ ]);
+ const ids=["#statMalls","#statStores","#statPendingStores","#statProducts","#statPendingProducts"];
+ queries.forEach((q,i)=>$(ids[i]).textContent=q.error?"—":String(q.count??0));
+}
+function setTab(tab){activeTab=tab;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));const meta={stores:["SELLER MANAGEMENT","Storefronts"],products:["LISTING MANAGEMENT","Products"],malls:["DESTINATION MANAGEMENT","Mall destinations"]}[tab];$("#panelEyebrow").textContent=meta[0];$("#panelTitle").textContent=meta[1];message("#actionMessage","");loadTab(tab)}
+async function loadTab(tab){
+ $("#adminContent").innerHTML='<div class="loading">Loading…</div>';
+ if(tab==="stores"){
+ const {data,error}=await db.from("stores").select("id,name,slug,description,logo_url,mall_slug,status,created_at").order("created_at",{ascending:false});
+ if(error)return fail(error);
+ $("#adminContent").innerHTML=data?.length?'<div class="record-list">'+data.map(s=>'<article class="record"><div class="record-main">'+(s.logo_url?'<img class="record-avatar" src="'+esc(s.logo_url)+'" alt="">':'<span class="record-avatar">'+esc(s.name.slice(0,1).toUpperCase())+'</span>')+'<div class="record-copy"><strong>'+esc(s.name)+'</strong><small>'+esc(mallNames[s.mall_slug]||s.mall_slug)+' · /'+esc(s.slug)+' · '+esc(s.description||"No description")+'</small></div></div><div class="record-controls"><span class="status status-'+esc(s.status)+'">'+esc(s.status)+'</span><select aria-label="Store status" id="store-status-'+s.id+'">'+["pending","approved","rejected","suspended"].map(v=>'<option '+(s.status===v?'selected':'')+' value="'+v+'">'+v+'</option>').join("")+'</select><button class="save-btn" data-save-store="'+s.id+'">Save</button></div></article>').join("")+'</div>':'<div class="empty">No seller storefronts have been submitted yet.</div>';
+ }else if(tab==="products"){
+ const {data,error}=await db.from("products").select("id,name,description,category,price,currency,image_url,status,store_id,stores(name,mall_slug)").order("created_at",{ascending:false});
+ if(error)return fail(error);
+ $("#adminContent").innerHTML=data?.length?'<div class="record-list">'+data.map(p=>'<article class="record"><div class="record-main">'+(p.image_url?'<img class="record-avatar" src="'+esc(p.image_url)+'" alt="">':'<span class="record-avatar">P</span>')+'<div class="record-copy"><strong>'+esc(p.name)+'</strong><small>'+esc(p.stores?.name||"Store")+' · '+esc(p.category||"General")+' · R '+Number(p.price).toFixed(2)+'</small></div></div><div class="record-controls"><span class="status status-'+esc(p.status)+'">'+esc(p.status)+'</span><select aria-label="Product status" id="product-status-'+p.id+'">'+["pending","approved","rejected","archived"].map(v=>'<option '+(p.status===v?'selected':'')+' value="'+v+'">'+v+'</option>').join("")+'</select><button class="save-btn" data-save-product="'+p.id+'">Save</button></div></article>').join("")+'</div>':'<div class="empty">No product listings have been submitted yet.</div>';
+ }else{
+ const {data,error}=await db.from("mall_destinations").select("slug,name,city,province,is_active").order("name");
+ if(error)return fail(error);
+ $("#adminContent").innerHTML=data?.length?'<div class="record-list">'+data.map(m=>'<article class="record"><div class="record-copy" style="width:100%"><strong>'+esc(m.name)+'</strong><small>'+esc(m.slug)+' · Destination visibility and display details</small><form class="destination-edit" data-mall-form="'+esc(m.slug)+'"><label>Display name<input name="name" maxlength="80" required value="'+esc(m.name)+'"></label><label>City / town<input name="city" maxlength="80" required value="'+esc(m.city)+'"></label><label>Province<input name="province" maxlength="80" required value="'+esc(m.province)+'"></label><div class="record-controls"><label class="toggle-label"><input type="checkbox" name="is_active" '+(m.is_active?'checked':'')+'> Visible to public</label><button class="save-btn" type="submit">Save destination</button></div></form></div></article>').join("")+'</div>':'<div class="empty">No mall destinations found.</div>';
+ }
+}
+function fail(error){$("#adminContent").innerHTML='<div class="empty">Could not load this section: '+esc(error.message)+'</div>'}
+async function saveStatus(table,id,status){
+ const allowed=table==="stores"?["pending","approved","rejected","suspended"]:["pending","approved","rejected","archived"];
+ if(!allowed.includes(status))return;
+ const {error}=await db.from(table).update({status,updated_at:new Date().toISOString()}).eq("id",id);
+ if(error){message("#actionMessage",error.message,true);return}
+ message("#actionMessage","Saved successfully.");await refreshAll();
+}
+document.addEventListener("click",async e=>{
+ const s=e.target.closest("[data-save-store]");if(s){s.disabled=true;await saveStatus("stores",s.dataset.saveStore,$("#store-status-"+s.dataset.saveStore).value);return}
+ const p=e.target.closest("[data-save-product]");if(p){p.disabled=true;await saveStatus("products",p.dataset.saveProduct,$("#product-status-"+p.dataset.saveProduct).value);return}
+ const t=e.target.closest("[data-tab]");if(t)setTab(t.dataset.tab);
+});
+document.addEventListener("submit",async e=>{
+ if(e.target.matches("#adminLogin")){e.preventDefault();message("#loginMessage","Signing in…");const {error}=await db.auth.signInWithPassword({email:$("#adminEmail").value.trim(),password:$("#adminPassword").value});if(error){message("#loginMessage",error.message,true);return}await checkAdmin()}
+ if(e.target.matches("[data-mall-form]")){e.preventDefault();const f=e.target,fd=new FormData(f),slug=f.dataset.mallForm;const payload={name:String(fd.get("name")).trim(),city:String(fd.get("city")).trim(),province:String(fd.get("province")).trim(),is_active:fd.get("is_active")==="on"};const btn=f.querySelector("button");btn.disabled=true;const {error}=await db.from("mall_destinations").update(payload).eq("slug",slug);btn.disabled=false;if(error){message("#actionMessage",error.message,true);return}message("#actionMessage","Destination updated.");await refreshAll()}
+});
+$("#signOutBtn").addEventListener("click",signOut);$("#deniedSignOut").addEventListener("click",signOut);$("#refreshBtn").addEventListener("click",refreshAll);
+$("#year").textContent=new Date().getFullYear();
+db.auth.onAuthStateChange(()=>setTimeout(checkAdmin,0));
+checkAdmin();
