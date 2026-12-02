@@ -21,7 +21,6 @@ async function loadTvAds(){
   const endpoint=SUPABASE_URL+"/rest/v1/mall_advertisements?select=id,title,image_url,click_url,sort_order,created_at&is_active=eq.true&order=sort_order.asc,created_at.asc";
   const response=await fetch(endpoint,{method:"GET",cache:"no-store",headers:{
    apikey:SUPABASE_PUBLISHABLE_KEY,
-   Authorization:"Bearer "+SUPABASE_PUBLISHABLE_KEY,
    Accept:"application/json"
   }});
   if(!response.ok)throw new Error("Advertisement request failed ("+response.status+"): "+(await response.text()).slice(0,300));
