@@ -10,19 +10,19 @@
 <header class="admin-top"><a class="admin-brand" href="./"><span>N</span><b>NOVAAI MALLS</b></a><div class="admin-top-right"><span class="secure-label">SECURE ADMIN</span><button id="signOutBtn" class="quiet-btn" hidden>Sign out</button></div></header>
 <main class="admin-main">
 <section id="loginView" class="login-wrap">
-<div class="login-mark">N</div><p class="eyebrow">CONTROL CENTRE</p><h1>Admin sign in</h1><p class="muted">Manage mall destinations, seller storefronts and product listings.</p>
+<div class="login-mark">N</div><p class="eyebrow">CONTROL CENTRE</p><h1>Admin sign in</h1><p class="muted">Manage seller accounts, storefronts, products, destinations and advertising.</p>
 <form id="adminLogin" class="admin-form"><label>Email address<input id="adminEmail" type="email" autocomplete="username" required value="thabisoputlane@gmail.com" readonly></label><label>Password<input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Your password"></label><button class="primary-btn" type="submit">Sign in securely</button><p id="loginMessage" class="message" role="status"></p></form>
 <a class="back-link" href="./">← Back to NOVAAI MALLS</a>
 </section>
 <section id="deniedView" class="notice-card" hidden><div class="notice-icon">!</div><h1>Admin access not enabled</h1><p id="deniedMessage">This account is not assigned as a NOVAAI MALLS administrator.</p><p class="muted">Sign out and use the authorised administrator account.</p><button id="deniedSignOut" class="primary-btn">Sign out</button></section>
 <section id="dashboardView" hidden>
 <div class="dashboard-heading"><div><p class="eyebrow">NOVAAI MALLS · MANAGEMENT</p><h1>Admin dashboard</h1><p class="muted">Your control room for the independent shopping destinations.</p></div><span class="admin-badge">Administrator</span></div>
-<div class="stats-grid"><article class="stat-card"><span>Destinations</span><b id="statMalls">—</b></article><article class="stat-card"><span>Storefronts</span><b id="statStores">—</b></article><article class="stat-card"><span>Pending stores</span><b id="statPendingStores">—</b></article><article class="stat-card"><span>Products</span><b id="statProducts">—</b></article><article class="stat-card"><span>Pending products</span><b id="statPendingProducts">—</b></article></div>
-<nav class="admin-tabs" aria-label="Admin sections"><button class="active" data-tab="stores">Storefronts</button><button data-tab="products">Products</button><button data-tab="malls">Mall destinations</button><button data-tab="advertising">Advertising board</button></nav>
+<div class="stats-grid"><article class="stat-card"><span>Destinations</span><b id="statMalls">—</b></article><article class="stat-card"><span>Seller accounts</span><b id="statSellers">—</b></article><article class="stat-card"><span>Storefronts</span><b id="statStores">—</b></article><article class="stat-card"><span>Pending stores</span><b id="statPendingStores">—</b></article><article class="stat-card"><span>Products</span><b id="statProducts">—</b></article><article class="stat-card"><span>Pending products</span><b id="statPendingProducts">—</b></article></div>
+<nav class="admin-tabs" aria-label="Admin sections"><button class="active" data-tab="stores">Storefronts</button><button data-tab="sellers">Sellers</button><button data-tab="products">Products</button><button data-tab="malls">Mall destinations</button><button data-tab="advertising">Advertising board</button></nav>
 <div class="admin-panel"><div class="panel-heading"><div><p class="eyebrow" id="panelEyebrow">SELLER MANAGEMENT</p><h2 id="panelTitle">Storefronts</h2></div><button id="refreshBtn" class="quiet-btn">↻ Refresh</button></div><p id="actionMessage" class="message" role="status"></p><div id="adminContent"><div class="loading">Loading management data…</div></div></div>
 </section>
 </main>
 <footer>© <span id="year"></span> NOVAAI MALLS · Private administration</footer>
 </div>
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script><script defer src="admin.js?v=3"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script><script defer src="admin.js?v=4"></script>
 </body></html>
