@@ -195,3 +195,9 @@ html{scroll-behavior:smooth}
 .store-logo-card[hidden]{display:none}
 .mall-detail-actions{margin-top:18px}
 @media(max-width:430px){.store-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.store-logo-card{flex-direction:column;align-items:flex-start;gap:8px;padding:9px}.store-brand-mark{width:100%;display:flex;justify-content:flex-start}.store-wordmark{width:100%;height:42px;flex-basis:auto}.store-info strong{font-size:11px}.store-info span{font-size:9px}.store-info small{font-size:8px}.store-toolbar{gap:8px}}
+
+/* Original NOVAAI MALLS destination identities */
+.destination-logo{display:block;width:min(100%,230px);height:58px;object-fit:contain;object-position:left center;margin:0 0 13px}
+.dialog-destination-logo{display:block;width:min(100%,280px);height:76px;object-fit:contain;object-position:left center;margin:8px 0 12px}
+.mall-card-body h3{margin-top:3px}
+@media(max-width:560px){.destination-logo{height:49px;width:min(100%,190px);margin-bottom:10px}.dialog-destination-logo{height:66px}}
