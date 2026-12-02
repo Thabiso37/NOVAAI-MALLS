@@ -201,3 +201,28 @@ html{scroll-behavior:smooth}
 .dialog-destination-logo{display:block;width:min(100%,280px);height:76px;object-fit:contain;object-position:left center;margin:8px 0 12px}
 .mall-card-body h3{margin-top:3px}
 @media(max-width:560px){.destination-logo{height:49px;width:min(100%,190px);margin-bottom:10px}.dialog-destination-logo{height:66px}}
+
+
+/* Minimal independent-store gallery: clean square tiles, no visible wording */
+.store-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:18px}
+.store-logo-card{min-width:0;aspect-ratio:1/1;border:1px solid #e7edf5;border-radius:15px;padding:0;overflow:hidden;background:#f6f9fd;box-shadow:0 5px 16px #102b4a0b;transition:transform .2s ease,box-shadow .2s ease}
+.store-logo-card:hover{transform:translateY(-3px);box-shadow:0 12px 25px #102b4a18}
+.store-square{position:relative;width:100%;height:100%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(145deg,#e8f2ff,#c8ddf4)}
+.store-square:before,.store-square:after{content:"";position:absolute;border-radius:50%;background:#ffffff55}
+.store-square:before{width:78%;aspect-ratio:1;top:-30%;right:-20%}
+.store-square:after{width:58%;aspect-ratio:1;bottom:-25%;left:-12%;background:#071a3515}
+.store-square i,.store-square b,.store-square span{position:absolute;z-index:1;display:block}
+.store-square i{width:42%;height:42%;border:5px solid #fff;border-radius:13px;transform:rotate(45deg);box-shadow:0 9px 24px #071a3520}
+.store-square b{width:23%;height:23%;border-radius:50%;background:#fff;box-shadow:0 0 0 8px #ffffff35}
+.store-square span{width:66%;height:9px;bottom:19%;border-radius:10px;background:#ffffffa8}
+.store-art-1{background:linear-gradient(145deg,#fff0d9,#f3c98a)}.store-art-1 i{border-radius:50%;border-color:#fff}.store-art-1 b{background:#b96b32}
+.store-art-2{background:linear-gradient(145deg,#e6e0ff,#b7a7ef)}.store-art-2 i{border-radius:5px;transform:rotate(0);border-color:#fff}.store-art-2 b{border-radius:4px;background:#6652b7}
+.store-art-3{background:linear-gradient(145deg,#d9f8ec,#8bd8bd)}.store-art-3 i{border-radius:50% 50% 12px 12px;border-color:#fff}.store-art-3 b{background:#168b72}
+.store-art-4{background:linear-gradient(145deg,#ffe2ec,#efa5c0)}.store-art-4 i{transform:rotate(0) skew(-12deg);border-color:#fff}.store-art-4 b{background:#b43c75}
+.store-art-5{background:linear-gradient(145deg,#e0f4ff,#91c9e9)}.store-art-5 i{border-radius:50% 50% 8px 8px;border-color:#fff}.store-art-5 b{background:#247db0}
+.store-art-6{background:linear-gradient(145deg,#f5e8d9,#d8b797)}.store-art-6 i{transform:rotate(0);border-radius:50%;border-color:#fff}.store-art-6 b{background:#8b603e}
+.store-art-7{background:linear-gradient(145deg,#e7edff,#aebff1)}.store-art-7 i{transform:rotate(45deg) scale(.8);border-color:#fff}.store-art-7 b{background:#405fbd}
+.store-art-8{background:linear-gradient(145deg,#e1f2e1,#a7d39f)}.store-art-8 i{border-radius:5px 22px 5px 22px;border-color:#fff}.store-art-8 b{background:#528c4d}
+.store-art-9{background:linear-gradient(145deg,#fce8d9,#eab08c)}.store-art-9 i{border-radius:50%;border-style:dashed;border-color:#fff}.store-art-9 b{background:#bd6843}
+.store-info{display:none!important}
+@media(max-width:430px){.store-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.store-logo-card{border-radius:12px}}
