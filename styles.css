@@ -508,3 +508,30 @@ body.tv-home .malls-nav-item.active{
 .tv-ad-overlay img{display:block;width:100%;height:100%;object-fit:contain;background:#061326}
 .tv-ad-label{position:absolute;right:18px;top:18px;padding:7px 11px;border-radius:20px;background:#071a35d9;color:#fff;font-size:10px;letter-spacing:1.5px}
 .tv-ad-counter{position:absolute;right:18px;bottom:18px;padding:6px 10px;border-radius:20px;background:#071a35c9;color:#fff;font-size:12px}
+
+/* NOVAAI MARKET-inspired storefront presentation, using NOVAAI MALLS data only */
+.market-style-store{max-width:1120px;margin:0 auto 36px;padding:0 0 28px;color:#172033}
+.market-style-banner{height:clamp(130px,28vw,250px);margin:14px 0 0;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#10284b,#1769e0);display:flex;align-items:center;justify-content:center}
+.market-style-banner img{width:100%;height:100%;object-fit:cover;display:block}
+.market-style-monogram{font:900 clamp(60px,12vw,110px) Manrope,Arial;color:#fff}
+.market-style-identity{display:flex;align-items:center;gap:16px;position:relative;margin:-12px 12px 22px;padding:18px;background:#fff;border:1px solid #e3e8f0;border-radius:16px;box-shadow:0 8px 28px #10284b0b}
+.market-style-store-logo{width:82px;height:82px;flex:0 0 82px;border:1px solid #e3e8f0;border-radius:14px;overflow:hidden;background:#f3f6fb;display:grid;place-items:center}
+.market-style-store-logo img{width:100%;height:100%;object-fit:cover}.market-style-store-logo span{font-size:32px;font-weight:900;color:#174ea6}
+.market-style-store-info{min-width:0}.market-style-store-info h1{margin:2px 0 6px;color:#10284b;font-size:clamp(22px,4vw,30px)}
+.market-style-store-info>p:not(.eyebrow){margin:0;color:#667085;font-size:13px;line-height:1.55}
+.market-style-store-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.market-style-store-meta span,.market-style-products-head>span{padding:7px 10px;border:1px solid #e3eaf3;border-radius:999px;background:#f7f9fc;color:#526174;font-size:11px;font-weight:750}
+.market-style-products-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 12px 13px}
+.market-style-products-head .eyebrow{margin:0 0 5px}.market-style-products-head h2{margin:0;color:#10284b;font-size:21px}
+.market-style-product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 12px}
+.market-style-product-card{min-width:0;overflow:hidden;border:1px solid #e3e8f0;border-radius:13px;background:#fff;box-shadow:0 3px 12px #10284b08}
+.market-style-product-card>img,.market-style-product-placeholder{display:block;width:100%;height:clamp(120px,24vw,190px);object-fit:cover;background:#edf1f7}
+.market-style-product-placeholder{display:grid;place-items:center;color:#174ea6;font-size:40px;font-weight:900}
+.market-style-product-info{display:flex;flex-direction:column;gap:6px;padding:11px}
+.market-style-product-info small{color:#718096;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.market-style-product-info b{color:#172033;font-size:14px;line-height:1.35}
+.market-style-product-info p{margin:0;color:#667085;font-size:11px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.market-style-product-info strong{margin-top:2px;color:#174ea6;font-size:16px;font-weight:900}
+.market-style-empty{grid-column:1/-1;padding:26px 18px;text-align:center;background:#fff;border:1px solid #e3e8f0;border-radius:13px;color:#667085}
+.market-style-empty b{display:block;color:#10284b;font-size:15px}.market-style-empty p{margin:6px 0 0;font-size:12px}
+@media(max-width:560px){.market-style-store{padding:0 0 24px}.market-style-banner{margin-top:8px;border-radius:12px 12px 10px 10px;height:145px}.market-style-identity{margin:-10px 8px 19px;padding:12px;gap:11px}.market-style-store-logo{width:62px;height:62px;flex-basis:62px}.market-style-store-info h1{font-size:20px}.market-style-store-info>p:not(.eyebrow){font-size:12px}.market-style-products-head{margin:0 8px 10px}.market-style-product-grid{gap:8px;padding:0 8px}.market-style-product-info{padding:8px}.market-style-product-info b{font-size:12px}.market-style-product-info strong{font-size:14px}}
