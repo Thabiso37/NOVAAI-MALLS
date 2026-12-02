@@ -3,6 +3,7 @@ const SUPABASE_PUBLISHABLE_KEY="sb_publishable__p7FH1vEdQH8SYKczGO4Xg_sqQ2eO0A";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const AUTHORISED_ADMIN_EMAIL="thabisoputlane@gmail.com";
 let activeTab="stores",adminUser=null;
 const mallNames={"vaal-on-mall":"Vaal on Mall","botshabelo-on-mall":"Botshabelo on Mall"};
 function message(id,text,error=false){const el=$(id);el.textContent=text;el.classList.toggle("error",error)}
@@ -11,6 +12,7 @@ async function signOut(){await db.auth.signOut();adminUser=null;show("#loginView
 async function checkAdmin(){
  const {data:{session}}=await db.auth.getSession();
  if(!session){show("#loginView");return}
+ if(String(session.user.email||"").toLowerCase()!==AUTHORISED_ADMIN_EMAIL){await db.auth.signOut();message("#loginMessage","This admin sign-in is restricted to the authorised administrator email.",true);show("#loginView");return}
  const {data,error}=await db.from("mall_admins").select("user_id").eq("user_id",session.user.id).maybeSingle();
  if(error||!data){$("#deniedMessage").textContent=error?"Could not verify admin access. Please try again.":"This signed-in account has not been assigned administrator access yet.";show("#deniedView");return}
  adminUser=session.user;show("#dashboardView");await refreshAll();
@@ -58,7 +60,7 @@ document.addEventListener("click",async e=>{
  const t=e.target.closest("[data-tab]");if(t)setTab(t.dataset.tab);
 });
 document.addEventListener("submit",async e=>{
- if(e.target.matches("#adminLogin")){e.preventDefault();message("#loginMessage","Signing in…");const {error}=await db.auth.signInWithPassword({email:$("#adminEmail").value.trim(),password:$("#adminPassword").value});if(error){message("#loginMessage",error.message,true);return}await checkAdmin()}
+ if(e.target.matches("#adminLogin")){e.preventDefault();if($("#adminEmail").value.trim().toLowerCase()!==AUTHORISED_ADMIN_EMAIL){message("#loginMessage","Use the authorised administrator email.",true);return}message("#loginMessage","Signing in…");const {error}=await db.auth.signInWithPassword({email:AUTHORISED_ADMIN_EMAIL,password:$("#adminPassword").value});if(error){message("#loginMessage",error.message,true);return}await checkAdmin()}
  if(e.target.matches("[data-mall-form]")){e.preventDefault();const f=e.target,fd=new FormData(f),slug=f.dataset.mallForm;const payload={name:String(fd.get("name")).trim(),city:String(fd.get("city")).trim(),province:String(fd.get("province")).trim(),is_active:fd.get("is_active")==="on"};const btn=f.querySelector("button");btn.disabled=true;const {error}=await db.from("mall_destinations").update(payload).eq("slug",slug);btn.disabled=false;if(error){message("#actionMessage",error.message,true);return}message("#actionMessage","Destination updated.");await refreshAll()}
 });
 $("#signOutBtn").addEventListener("click",signOut);$("#deniedSignOut").addEventListener("click",signOut);$("#refreshBtn").addEventListener("click",refreshAll);
