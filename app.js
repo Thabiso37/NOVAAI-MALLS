@@ -182,7 +182,7 @@ async function openStore(storeId){
  $("#backToMall").addEventListener("click",()=>openMall(currentMallId));
  // Reset scroll once when navigation starts, not after the asynchronous database requests.
  window.scrollTo({top:0,left:0,behavior:"instant"});
- const {data:store,error}=await db.from("stores").select("id,name,description,logo_url,phone_number,whatsapp_number,store_background_color").eq("id",storeId).eq("status","approved").single();
+ const {data:store,error}=await db.from("stores").select("id,name,description,logo_url,store_banner_url,phone_number,whatsapp_number,store_background_color").eq("id",storeId).eq("status","approved").single();
  if(error||!store){page.innerHTML='<p class="directory-loading">This storefront is unavailable.</p>';return}
  const {data:products,error:productsError}=await db.from("products").select("id,name,description,price,image_url,image_urls,category,size_variants").eq("store_id",storeId).eq("status","approved").order("created_at",{ascending:false});
  if(productsError){page.innerHTML='<p class="directory-loading">Products could not be loaded. Please try again.</p>';return}
@@ -190,7 +190,7 @@ async function openStore(storeId){
  const storeTheme=storeColorTheme(store.store_background_color);
  page.innerHTML='<button type="button" class="mall-page-back" id="backToMall">← Back to stores</button>'+
  '<section class="market-style-store" style="--store-background:'+storeTheme.background+';--store-text:'+storeTheme.text+';--store-muted:'+storeTheme.muted+';">'+
- '<div class="market-style-banner">'+(store.logo_url?'<img src="'+escapeHtml(store.logo_url)+'" alt="'+escapeHtml(store.name)+' store image">':'<span class="market-style-monogram">'+escapeHtml(store.name.slice(0,1).toUpperCase())+'</span>')+'<button type="button" class="store-photo-share" id="shareStoreButton" aria-label="Share this store" title="Share this store"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"></path></svg></button></div>'+
+ '<div class="market-style-banner">'+((store.store_banner_url||store.logo_url)?'<img src="'+escapeHtml(store.store_banner_url||store.logo_url)+'" alt="'+escapeHtml(store.name)+' storefront banner">':'<span class="market-style-monogram">'+escapeHtml(store.name.slice(0,1).toUpperCase())+'</span>')+'<button type="button" class="store-photo-share" id="shareStoreButton" aria-label="Share this store" title="Share this store"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"></path></svg></button></div>'+
  '<div class="market-style-identity"><div class="market-style-store-logo">'+(store.logo_url?'<img src="'+escapeHtml(store.logo_url)+'" alt="">':'<span>'+escapeHtml(store.name.slice(0,1).toUpperCase())+'</span>')+'</div><div class="market-style-store-info"><p class="eyebrow">INDEPENDENT STOREFRONT</p><h1>'+escapeHtml(store.name)+'</h1><p>'+escapeHtml(store.description||"Browse products from this independent seller.")+'</p><div class="market-style-store-meta"><span>✦ Approved store</span><span>'+rows.length+' product'+(rows.length===1?"":"s")+'</span></div></div></div>'+
  '<div class="market-style-products-head"><div><p class="eyebrow">SHOP THE COLLECTION</p><h2>Products from this Store</h2></div><span>'+rows.length+' available</span></div>'+
   '<div class="market-style-product-grid">'+(rows.length?rows.map(p=>'<button type="button" class="market-style-product-card mall-product-open" data-product="'+p.id+'" aria-label="View '+escapeHtml(p.name||"product")+'">'+(p.image_url?'<img loading="lazy" src="'+escapeHtml(p.image_url)+'" alt="'+escapeHtml(p.name)+'">':'<div class="market-style-product-placeholder">N</div>')+'<span class="market-style-product-info"><small>'+escapeHtml(p.category||"General")+'</small><b>'+escapeHtml(p.name||"Product")+'</b><span class="mall-product-short-description">'+escapeHtml(p.description||"")+'</span><strong>R '+Number(p.price||0).toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2})+'</strong><em>View product <span>→</span></em></span></button>').join(""):'<div class="market-style-empty"><b>No products available yet</b><p>This store has not published approved products. Check back soon.</p></div>')+'</div></section>';
@@ -274,7 +274,7 @@ async function refreshAuth(){
  $("#sellerAuthCard").hidden=!!currentUser;$("#sellerDashboard").hidden=!currentUser;
  if(currentUser)await loadSellerDashboard();
 }
-function syncStoreContactFields(){const s=ownedStores.find(x=>x.id===$("#contactStore").value);$("#contactPhone").value=s?.phone_number||"";$("#contactWhatsapp").value=s?.whatsapp_number||"";$("#contactStoreBackgroundColor").value=s?.store_background_color||"#ffffff";$("#contactStoreFeedback").textContent="";}
+function syncStoreContactFields(){const s=ownedStores.find(x=>x.id===$("#contactStore").value);$("#contactPhone").value=s?.phone_number||"";$("#contactWhatsapp").value=s?.whatsapp_number||"";$("#contactStoreBackgroundColor").value=s?.store_background_color||"#ffffff";const preview=$("#contactStoreBannerPreview");if(preview){preview.src=s?.store_banner_url||"";preview.hidden=!s?.store_banner_url;}$("#contactStoreBanner").value="";$("#contactStoreFeedback").textContent="";}
 function showSellerView(view="home"){
  const dashboard=$("#sellerDashboard");
  const menu=$("#sellerDashboardMenu");
@@ -409,7 +409,7 @@ $("#createStoreForm").addEventListener("submit",async e=>{
   const phone_number=$("#contactPhone").value.trim()||null,whatsapp_number=$("#contactWhatsapp").value.trim()||null,store_background_color=$("#contactStoreBackgroundColor").value||"#ffffff";
   const {error}=await db.from("stores").update({phone_number,whatsapp_number,store_background_color}).eq("id",store.id).eq("owner_id",currentUser.id);
   if(error){setFeedback("contactStoreFeedback",error.message,true);return}
-  store.phone_number=phone_number;store.whatsapp_number=whatsapp_number;store.store_background_color=store_background_color;
+  store.phone_number=phone_number;store.whatsapp_number=whatsapp_number;store.store_background_color=store_background_color;store.store_banner_url=store_banner_url;syncStoreContactFields();
   setFeedback("contactStoreFeedback","Store appearance and contact details saved.");
  });
 $("#productCategory").addEventListener("change",()=>{$("#clothingSizeFields").hidden=!isClothingCategory($("#productCategory").value)});
