@@ -328,9 +328,7 @@ $("#sellerAuthForm").addEventListener("submit",async e=>{
   const signedInUser=result.data.user;
   if(!signedInUser)throw new Error("Sign-in succeeded but no user session was returned. Please try again.");
   const displayName=String(signedInUser.user_metadata?.display_name||email.split("@")[0]).slice(0,80);
-  const {data:userUpdate,error:userUpdateError}=await db.auth.updateUser({data:{...signedInUser.user_metadata,display_name:displayName,account_type:"seller"}});
-  if(userUpdateError)throw userUpdateError;
-  const {error:profileError}=await db.from("seller_profiles").upsert({id:userUpdate.data.user.id,display_name:displayName},{onConflict:"id"});
+  const {error:profileError}=await db.from("seller_profiles").upsert({id:signedInUser.id,display_name:displayName},{onConflict:"id"});
   if(profileError)throw profileError;
   setFeedback("sellerAuthFeedback","Seller account verified. Opening your dashboard…");
   await refreshAuth();
