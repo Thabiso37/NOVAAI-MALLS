@@ -877,3 +877,13 @@ body:not(.tv-home){padding-bottom:0}
 .global-ad-board .global-ad-media{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .global-ad-board .global-ad-tag,.global-ad-board .global-ad-title,.global-ad-board .global-ad-pagination{z-index:2}
 @media(min-width:650px){.global-ad-board{height:clamp(300px,32vw,440px);min-height:300px}}
+
+
+/* Stable natural scrolling on storefront and product detail pages. */
+#mallDetailPage,#mallDetailContent{overflow-anchor:none;scroll-behavior:auto}
+#mallDetailContent .mall-product-detail,
+#mallDetailContent .market-style-store{overflow-anchor:none}
+body:not(.seller-standalone):not(.tv-home){overflow-y:auto;overscroll-behavior-y:auto}
+.global-ad-board-section{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+.global-ad-board{flex:0 0 auto}
+footer{position:relative;display:grid;visibility:visible;opacity:1}
