@@ -1770,3 +1770,10 @@ body.mall-photo-lightbox-open{overflow:hidden}
   #liveStoreGrid .mall-store-product-count{font-size:9.5px!important}
   #liveStoreGrid .mall-store-card-visit{padding:9px 9px!important;font-size:10.5px!important}
 }
+
+
+/* Small 10% top-and-bottom extension on directory store information panels. */
+#liveStoreGrid .mall-store-card{box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;overflow:visible!important;padding:0!important}
+#liveStoreGrid .mall-store-card > .mall-store-picture-tile{flex:0 0 auto!important;width:100%!important;margin:0!important}
+#liveStoreGrid .mall-store-card > .mall-store-card-content{position:relative!important;z-index:2!important;box-sizing:border-box!important;display:flex!important;flex:0 0 auto!important;flex-direction:column!important;gap:17px!important;width:100%!important;min-height:275px!important;height:auto!important;margin:-28px 0 0!important;padding:28px 20px 58px!important;border-radius:20px 20px 0 0!important;background:#fff!important}
+@media(max-width:650px){#liveStoreGrid .mall-store-card > .mall-store-card-content{gap:13px!important;margin-top:-28px!important;padding:28px 11px 48px!important;border-radius:16px 16px 0 0!important}}
