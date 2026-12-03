@@ -106,7 +106,6 @@ async function checkSession(){
  if(user)refreshMine();
  db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;$("ghSubmit").textContent=user?"Publish my skills":"Sign in / create account to publish";if(user)refreshMine();});
 }
-$("ghOpenForm").addEventListener("click",()=>{panel(true);if(!user)status("You will be asked to sign in or create a free account before publishing.");});
 $("ghCloseForm").addEventListener("click",()=>panel(false));
 ["ghSearch","ghCategory","ghProvince","ghSuburb"].forEach(id=>$(id).addEventListener(id==="ghSearch"||id==="ghSuburb"?"input":"change",render));
 $("ghForm").addEventListener("submit",async e=>{
