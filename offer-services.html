@@ -113,11 +113,21 @@ async function authenticate(mode){
  $("ghSignIn").disabled=$("ghSignUp").disabled=true;
  $("ghAuthStatus").textContent=mode==="signup"?"Creating your account…":"Signing you in…";
  try{
-  const result=mode==="signup"?await db.auth.signUp({email,password}):await db.auth.signInWithPassword({email,password});
+  const result=mode==="signup"
+   ?await db.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin+window.location.pathname}})
+   :await db.auth.signInWithPassword({email,password});
   if(result.error)throw result.error;
   user=result.data.session?.user||null;
-  if(user){$("ghAuthStatus").textContent="You are signed in. Complete your service profile below.";refreshMine();}
-  else $("ghAuthStatus").textContent="Account created. Check your email to confirm your account, then return here and choose Sign in.";
+  if(user){
+   $("ghProfileContent").style.display="block";
+   $("ghAuthStatus").textContent="Your account is ready. Complete your service profile below.";
+   refreshMine();
+   $("ghProfileContent").scrollIntoView({behavior:"smooth",block:"start"});
+  }else if(mode==="signup"){
+   $("ghAuthStatus").textContent="Your account has been created. Open the confirmation email and confirm your address. You will return to this page; then sign in to unlock your service profile.";
+  }else{
+   $("ghAuthStatus").textContent="Sign-in completed, but no active session was returned. Please try again.";
+  }
  }catch(err){$("ghAuthStatus").textContent=err.message||"Could not complete account access. Please try again.";}
  finally{$("ghSignIn").disabled=$("ghSignUp").disabled=false;}
 }
