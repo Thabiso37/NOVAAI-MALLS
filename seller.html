@@ -34,9 +34,7 @@
    <button type="button" class="seller-menu-card" data-seller-view="contact"><span class="seller-menu-icon">⚙</span><b>Store appearance & contacts</b><small>Update colour, phone and WhatsApp</small><span class="seller-menu-arrow">›</span></button>
    <button type="button" class="seller-menu-card" data-seller-view="records"><span class="seller-menu-icon">▤</span><b>Your business</b><small>View stores, products and review status</small><span class="seller-menu-arrow">›</span></button>
   </div>
-  <div class="seller-view" id="sellerViewStore" hidden><button type="button" class="seller-view-back" data-seller-home>← Back to seller home</button>
-  <div class="seller-dashboard-grid">
-   <form id="createStoreForm" class="seller-form seller-panel">
+  <section class="seller-view" id="sellerViewStore" hidden><button type="button" class="seller-view-back" data-seller-home>← Back to seller home</button><form id="createStoreForm" class="seller-form seller-panel">
     <p class="eyebrow">01 · OPEN A STOREFRONT</p><h3>Create your store</h3>
     <label>Choose destination<select id="storeMall" required><option value="vaal-on-mall">Vaal on Mall</option><option value="botshabelo-on-mall">Botshabelo on Mall</option></select></label>
     <label>Store name<input id="storeName" required maxlength="70" placeholder="e.g. Thandi's Fashion"></label>
@@ -48,12 +46,8 @@
     <label>WhatsApp number (optional)<input id="newStoreWhatsapp" type="tel" maxlength="30" placeholder="+27 00 000 0000"></label>
     <small class="seller-contact-hint">These contact numbers will be shown publicly on your product pages.</small>
     <button class="seller-primary-button" type="submit">Submit storefront</button><p class="seller-feedback" id="storeFeedback" role="status"></p>
-   </form>
-
-  </div></div>
-    </div>
-  <div class="seller-view" id="sellerViewProduct" hidden><button type="button" class="seller-view-back" data-seller-home>← Back to seller home</button><div class="seller-dashboard-grid">
-   <form id="createProductForm" class="seller-form seller-panel">
+   </form></section>
+  <section class="seller-view" id="sellerViewProduct" hidden><button type="button" class="seller-view-back" data-seller-home>← Back to seller home</button><form id="createProductForm" class="seller-form seller-panel">
     <p class="eyebrow">02 · ADD YOUR PRODUCTS</p><h3>List a product</h3>
     <label>Your storefront<select id="productStore" required><option value="">Create a store first</option></select></label>
     <label>Product name<input id="productName" required maxlength="100" placeholder="Product name"></label>
@@ -82,9 +76,8 @@
     <label>Description<textarea id="productDescription" maxlength="1000" rows="3" placeholder="Describe your product"></textarea></label>
     <label>Product photos (up to 5)<input id="productImage" type="file" accept="image/png,image/jpeg,image/webp" multiple></label><small class="seller-contact-hint">Choose up to 5 JPG, PNG or WebP photos. The first photo will be the main product picture.</small><div id="productImagePreview" class="seller-image-preview" aria-live="polite"></div>
     <button class="seller-primary-button" type="submit">Submit product</button><p class="seller-feedback" id="productFeedback" role="status"></p>
-   </form>
-  </div></div>  <div class="seller-view" id="sellerViewContact" hidden><button type="button" class="seller-view-back" data-seller-home>← Back to seller home</button>
-  <form id="storeContactForm" class="seller-form seller-panel seller-contact-panel">
+   </form></section>
+  <section class="seller-view" id="sellerViewContact" hidden><button type="button" class="seller-view-back" data-seller-home>← Back to seller home</button><form id="storeContactForm" class="seller-form seller-panel seller-contact-panel">
     <p class="eyebrow">03 · SELLER CONTACT DETAILS</p><h3>Manage store contact details</h3>
     <label>Your storefront<select id="contactStore" required><option value="">Create a store first</option></select></label>
     <label>Call phone number<input id="contactPhone" type="tel" maxlength="30" placeholder="+27 00 000 0000"></label>
@@ -93,10 +86,8 @@
     <button class="seller-primary-button" type="submit">Save store appearance</button>
     <p class="seller-feedback" id="contactStoreFeedback" role="status"></p>
     <small class="seller-contact-hint">These numbers are public on your approved product pages. Leave a field empty to hide that contact button.</small>
-   </form>
-  </div>
-  <div class="seller-view" id="sellerViewRecords" hidden><button type="button" class="seller-view-back" data-seller-home>← Back to seller home</button>
-   <div class="seller-panel seller-records"><p class="eyebrow">04 · YOUR BUSINESS</p><h3>Your storefronts & products</h3><div id="sellerRecords"></div><p class="seller-review-note">New storefronts and products enter review before appearing publicly in the malls.</p></div>
+   </form></section>
+  <section class="seller-view" id="sellerViewRecords" hidden><button type="button" class="seller-view-back" data-seller-home>← Back to seller home</button><div class="seller-panel seller-records"><p class="eyebrow">04 · YOUR BUSINESS</p><h3>Your storefronts & products</h3><div id="sellerRecords"></div><p class="seller-review-note">New storefronts and products enter review before appearing publicly in the malls.</p></div></section>
  </div>
 </section>
 
