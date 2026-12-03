@@ -440,7 +440,5 @@ $("#createProductForm").addEventListener("submit",async e=>{
 });
 // Seller auth refreshes explicitly on page load, sign-in and sign-out to prevent duplicate layout updates during scrolling.
 $("#year").textContent=new Date().getFullYear();
-$("#menuToggle").addEventListener("click",()=>{const nav=$("#mainNav"),open=nav.classList.toggle("open");$("#menuToggle").setAttribute("aria-expanded",String(open))});
-$("#mainNav").addEventListener("click",e=>{if(e.target.closest("a")){$("#mainNav").classList.remove("open");$("#menuToggle").setAttribute("aria-expanded","false")}});
 setFooterAdPlacement("footer1");
  loadMallDestinations().then(async()=>{const sharedStoreId=new URLSearchParams(window.location.search).get("store");if(!sharedStoreId||!db)return;const {data:sharedStore}=await db.from("stores").select("id,mall_slug").eq("id",sharedStoreId).eq("status","approved").maybeSingle();if(sharedStore&&malls.some(m=>m.id===sharedStore.mall_slug)){await openMall(sharedStore.mall_slug);await openStore(sharedStore.id)}});setAuthMode("login");
