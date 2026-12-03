@@ -267,7 +267,19 @@ async function refreshAuth(){
  if(currentUser)await loadSellerDashboard();
 }
 function syncStoreContactFields(){const s=ownedStores.find(x=>x.id===$("#contactStore").value);$("#contactPhone").value=s?.phone_number||"";$("#contactWhatsapp").value=s?.whatsapp_number||"";$("#contactStoreBackgroundColor").value=s?.store_background_color||"#ffffff";$("#contactStoreFeedback").textContent="";}
+function showSellerView(view="home"){
+ const menu=$("#sellerDashboardMenu");
+ if(menu)menu.hidden=view!=="home";
+ ["store","product","contact","records"].forEach(key=>{const panel=$("#sellerView"+key[0].toUpperCase()+key.slice(1));if(panel)panel.hidden=view!==key;});
+ if(view!=="home")window.scrollTo({top:0,behavior:"smooth"});
+}
+document.addEventListener("click",event=>{
+ const tile=event.target.closest("[data-seller-view]");
+ if(tile){showSellerView(tile.dataset.sellerView);return;}
+ if(event.target.closest("[data-seller-home]"))showSellerView("home");
+});
 async function loadSellerDashboard(){
+ showSellerView("home");
  $("#sellerWelcome").textContent="Welcome"+(currentUser.user_metadata?.display_name?" "+currentUser.user_metadata.display_name:"");
  $("#sellerAccountEmail").textContent=currentUser.email||"";
  const {data:stores,error}=await db.from("stores").select("id,name,slug,mall_slug,status,created_at,phone_number,whatsapp_number,store_background_color").eq("owner_id",currentUser.id).order("created_at",{ascending:false});
