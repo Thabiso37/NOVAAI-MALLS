@@ -53,7 +53,7 @@ async function loadMallAdvertisingBoard(mallId,host){
  if(ads.length>1)mallAdRotationTimer=setInterval(()=>{index=(index+1)%ads.length;show()},10000);
 }
 let globalAdRotationTimer=null;
-async async function loadGlobalAdvertisingBoard(){
+async function loadGlobalAdvertisingBoard(){
  const host=$("#globalAdvertisingBoard");if(!host)return;
  host.innerHTML='<div class="global-ad-empty"><span>✦</span><b>Advertising board</b><small>Loading featured promotions…</small></div>';
  if(!db)return;
