@@ -268,15 +268,42 @@ async function refreshAuth(){
 }
 function syncStoreContactFields(){const s=ownedStores.find(x=>x.id===$("#contactStore").value);$("#contactPhone").value=s?.phone_number||"";$("#contactWhatsapp").value=s?.whatsapp_number||"";$("#contactStoreBackgroundColor").value=s?.store_background_color||"#ffffff";$("#contactStoreFeedback").textContent="";}
 function showSellerView(view="home"){
+ const dashboard=$("#sellerDashboard");
  const menu=$("#sellerDashboardMenu");
- if(menu)menu.hidden=view!=="home";
- ["store","product","contact","records"].forEach(key=>{const panel=$("#sellerView"+key[0].toUpperCase()+key.slice(1));if(panel)panel.hidden=view!==key;});
- if(view!=="home")window.scrollTo({top:0,behavior:"smooth"});
+ const isHome=view==="home";
+ if(dashboard)dashboard.classList.toggle("seller-dashboard-in-section",!isHome);
+ if(menu){
+  menu.hidden=!isHome;
+  menu.style.display=isHome?"grid":"none";
+  menu.setAttribute("aria-hidden",String(!isHome));
+ }
+ ["store","product","contact","records"].forEach(key=>{
+  const panel=$("#sellerView"+key[0].toUpperCase()+key.slice(1));
+  if(!panel)return;
+  const active=view===key;
+  panel.hidden=!active;
+  panel.style.display=active?"block":"none";
+  panel.setAttribute("aria-hidden",String(!active));
+ });
+ if(!isHome){
+  window.scrollTo({top:0,behavior:"instant"});
+  const activePanel=$("#sellerView"+view[0].toUpperCase()+view.slice(1));
+  activePanel?.querySelector("[data-seller-home]")?.focus({preventScroll:true});
+ }else{
+  window.scrollTo({top:0,behavior:"instant"});
+ }
 }
 document.addEventListener("click",event=>{
  const tile=event.target.closest("[data-seller-view]");
- if(tile){showSellerView(tile.dataset.sellerView);return;}
- if(event.target.closest("[data-seller-home]"))showSellerView("home");
+ if(tile){
+  event.preventDefault();
+  showSellerView(tile.dataset.sellerView);
+  return;
+ }
+ if(event.target.closest("[data-seller-home]")){
+  event.preventDefault();
+  showSellerView("home");
+ }
 });
 async function loadSellerDashboard(){
  showSellerView("home");
