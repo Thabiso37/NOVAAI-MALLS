@@ -1075,3 +1075,6 @@ body.mall-photo-lightbox-open{overflow:hidden}
  .seller-standalone .seller-menu-card b{font-size:10px!important}
  .seller-standalone .seller-menu-card small{font-size:9px!important}
 }
+
+/* Ensure the seller home tiles stay hidden while a selected section is open. */
+.seller-standalone .seller-dashboard-menu[hidden]{display:none!important;}
