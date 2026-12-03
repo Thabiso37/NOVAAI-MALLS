@@ -1202,3 +1202,6 @@ body.mall-photo-lightbox-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .seller-standalone .seller-menu-card{transition:none!important}
 }
+
+/* Footer 2 is a clean media-only board: never show a section title or label above it. */
+#footer2AdBoardSection .global-ad-board-heading,#footer2AdBoardSection h1,#footer2AdBoardSection h2,#footer2AdBoardSection h3{display:none!important}
