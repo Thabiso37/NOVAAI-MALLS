@@ -59,6 +59,7 @@ body.gh-page{background:#f3f7fc;color:var(--gh-ink)}
 </div>
 <p class="gh-status" id="ghAuthStatus" role="status" style="margin-top:10px"></p>
 </div>
+<div id="ghProfileContent" style="display:none">
 <form class="gh-form" id="ghForm">
 <label class="gh-field">Your public name<input id="ghName" required maxlength="80" placeholder="Name or business name"></label>
 <label class="gh-field">Service / skill title<input id="ghTitle" required maxlength="100" placeholder="e.g. Residential electrician"></label>
@@ -72,7 +73,8 @@ body.gh-page{background:#f3f7fc;color:var(--gh-ink)}
 <label class="gh-field full">Photos of completed work<input id="ghPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple><span class="gh-hint">Upload up to 6 photos (JPG, PNG or WebP; max 5 MB each). Only upload photos you have permission to share.</span></label>
 <p class="gh-hint full">Your suburb, town/city and province, public name and any contact number you provide will be visible on an approved profile. Your account email is not displayed. New profiles are reviewed before publication.</p>
 <button class="gh-submit" id="ghSubmit" type="submit">Publish my skills</button><p class="gh-status" id="ghStatus" role="status"></p></form>
-<div class="gh-my-list" id="ghMyList" hidden><h3>Your submitted profiles</h3><div id="ghMine"></div></div></section>
+<div class="gh-my-list" id="ghMyList" hidden><h3>Your submitted profiles</h3><div id="ghMine"></div></div>
+</div></section>
 <p class="gh-footnote"><strong>Stay safe:</strong> Agree on the work and payment directly with the service provider. Do not post identity documents or private information in profile photos. NOVAAI MALLS reviews profiles before they appear publicly.</p>
 </main></div>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script>
@@ -97,8 +99,9 @@ async function checkSession(){
  if(!initClient())return;
  const {data}=await db.auth.getSession();user=data.session?.user||null;
  $("ghSubmit").textContent="Publish my skills";
- if(user){$("ghAuthStatus").textContent="You are signed in.";refreshMine();}
- db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;$("ghSubmit").textContent="Publish my skills";if(user){$("ghAuthStatus").textContent="You are signed in.";refreshMine();}});
+ $("ghProfileContent").style.display=user?"block":"none";
+ if(user){$("ghAuthStatus").textContent="You are signed in. Complete your service profile below.";$("ghProfileContent").style.display="block";refreshMine();}
+ db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;$("ghSubmit").textContent="Publish my skills";$("ghProfileContent").style.display=user?"block":"none";if(user){$("ghAuthStatus").textContent="You are signed in. Complete your service profile below.";refreshMine();}});
 }
 
 $("ghCloseForm").addEventListener("click",()=>panel(false));
