@@ -265,6 +265,9 @@ async function openMallProduct(product,store){
  });
  window.scrollTo({top:0,left:0,behavior:"instant"});
 }
+// Expose product detail navigation for the independent mall storefront recovery view.
+window.openMallProduct=openMallProduct;
+
 function showSeller(){if(!document.body.classList.contains("seller-standalone")){window.location.href="seller.html";return;}$("#malls").hidden=true;$("#mallDetailPage").hidden=true;$("#sellerArea").hidden=false;refreshAuth();}
 function showMalls(){ setFooterAdPlacement("footer1");$("#sellerArea").hidden=true;$("#mallDetailPage").hidden=true;$("#malls").hidden=false;window.scrollTo(0,0);}
 function setAuthMode(mode){authMode=mode;const signup=mode==="signup";$("#showLogin").classList.toggle("active",!signup);$("#showSignup").classList.toggle("active",signup);$("#displayNameField").hidden=!signup;$("#sellerAuthSubmit").textContent=signup?"Create seller account":"Sign in";$("#sellerPassword").autocomplete=signup?"new-password":"current-password";setFeedback("sellerAuthFeedback","");}
