@@ -77,6 +77,32 @@ function loadFooterAds(){
   render();
  }).catch(e=>console.error("Footer advertising recovery:",e));
 }
+async function enterStore(storeId,mall){
+ const content=$("mallDetailContent");if(!content)return;
+ const back=()=>enterMall(mall);
+ content.innerHTML='<button type="button" class="mall-page-back" id="fallbackStoreBack">← Back to stores</button><p class="directory-loading">Opening storefront…</p>';
+ window.scrollTo({top:0,left:0,behavior:"instant"});
+ $("fallbackStoreBack")?.addEventListener("click",back);
+ try{
+  const list=await rows("stores?select=id,name,slug,description,logo_url,store_banner_url,phone_number,whatsapp_number,store_background_color&id=eq."+encodeURIComponent(storeId)+"&status=eq.approved");
+  const store=list[0];
+  if(!store){content.innerHTML='<button type="button" class="mall-page-back" id="fallbackStoreBack">← Back to stores</button><p class="directory-loading">This storefront is unavailable.</p>';$("fallbackStoreBack")?.addEventListener("click",back);return;}
+  const products=await rows("products?select=id,name,description,price,image_url,category&store_id=eq."+encodeURIComponent(storeId)+"&status=eq.approved&order=created_at.desc");
+  const background=/^#[0-9a-f]{6}$/i.test(store.store_background_color||"")?store.store_background_color:"#ffffff";
+  const banner=store.store_banner_url||store.logo_url;
+  content.innerHTML='<button type="button" class="mall-page-back" id="fallbackStoreBack">← Back to stores</button>'+
+   '<section class="market-style-store" style="--store-background:'+background+';--store-text:#172b49;--store-muted:#64748b;">'+
+   '<div class="market-style-banner">'+(banner?'<img src="'+safe(banner)+'" alt="'+safe(store.name)+' storefront banner">':'<span class="market-style-monogram">'+safe((store.name||"S").slice(0,1).toUpperCase())+'</span>')+'</div>'+
+   '<div class="market-style-identity"><div class="market-style-store-logo">'+(store.logo_url?'<img src="'+safe(store.logo_url)+'" alt="">':'<span>'+safe((store.name||"S").slice(0,1).toUpperCase())+'</span>')+'</div><div class="market-style-store-info"><p class="eyebrow">INDEPENDENT STOREFRONT</p><h1>'+safe(store.name)+'</h1><p>'+safe(store.description||"Browse products from this independent seller.")+'</p><div class="market-style-store-meta"><span>✦ Approved store</span><span>'+products.length+' product'+(products.length===1?"":"s")+'</span></div></div></div>'+
+   '<div class="market-style-products-head"><div><p class="eyebrow">SHOP THE COLLECTION</p><h2>Products from this Store</h2></div><span>'+products.length+' available</span></div>'+
+   '<div class="market-style-product-grid">'+(products.length?products.map(p=>'<article class="market-style-product-card">'+(p.image_url?'<img loading="lazy" src="'+safe(p.image_url)+'" alt="'+safe(p.name)+'">':'<div class="market-style-product-placeholder">N</div>')+'<span class="market-style-product-info"><small>'+safe(p.category||"General")+'</small><b>'+safe(p.name||"Product")+'</b><span class="mall-product-short-description">'+safe(p.description||"")+'</span><strong>R '+Number(p.price||0).toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2})+'</strong></span></article>').join(""):'<div class="market-style-empty"><b>No products available yet</b><p>This store has not published approved products. Check back soon.</p></div>')+'</div></section>';
+  $("fallbackStoreBack")?.addEventListener("click",back);
+ }catch(err){
+  console.error("Storefront recovery:",err);
+  content.innerHTML='<button type="button" class="mall-page-back" id="fallbackStoreBack">← Back to stores</button><p class="directory-loading">The storefront could not load right now. Please try again.</p>';
+  $("fallbackStoreBack")?.addEventListener("click",back);
+ }
+}
 async function enterMall(mall){
  const directory=$("malls"),detail=$("mallDetailPage"),content=$("mallDetailContent");
  if(!mall||!detail||!content)return;
@@ -116,7 +142,7 @@ async function enterMall(mall){
   const grid=$("liveStoreGrid");if(!grid||detail.hidden)return;
   if(!stores.length){grid.innerHTML='<div class="no-live-stores"><span>✦</span><b>Be one of the first stores here.</b><p>This destination is ready for independent sellers. Approved stores will appear here automatically.</p></div>';return;}
   grid.innerHTML=stores.map(st=>'<button class="mall-store-card" type="button" data-fallback-store="'+safe(st.id)+'"><span class="mall-store-picture-tile">'+(st.store_banner_url||st.logo_url?'<img loading="lazy" src="'+safe(st.store_banner_url||st.logo_url)+'" alt="'+safe(st.name)+' storefront">':'<span class="mall-store-picture-fallback"></span>')+'</span><span class="mall-store-card-content"><span class="mall-store-card-identity"><span class="mall-store-card-logo">'+(st.logo_url?'<img loading="lazy" src="'+safe(st.logo_url)+'" alt="">':'<b>'+safe((st.name||"S").slice(0,1).toUpperCase())+'</b>')+'</span><span class="mall-store-card-copy"><strong class="mall-store-name">'+safe(st.name)+'</strong><small class="mall-store-approved">✓ Approved store</small></span></span><span class="mall-store-description">'+safe(st.description||"")+'</span><span class="mall-store-card-bottom"><span class="mall-store-product-count">Visit this store</span><span class="mall-store-card-visit">Visit Store ›</span></span></span></button>').join("");
-  grid.querySelectorAll("[data-fallback-store]").forEach(btn=>btn.addEventListener("click",()=>{if(typeof window.openStore==="function")window.openStore(btn.dataset.fallbackStore);else{const st=stores.find(x=>x.id===btn.dataset.fallbackStore);if(st)grid.innerHTML='<button type="button" class="mall-page-back" id="fallbackBack">← Back to stores</button><h2>'+safe(st.name)+'</h2><p>'+safe(st.description||"")+'</p>';$("fallbackBack")?.addEventListener("click",()=>enterMall(mall));}}));
+  grid.querySelectorAll("[data-fallback-store]").forEach(btn=>btn.addEventListener("click",()=>enterStore(btn.dataset.fallbackStore,mall)));
  }catch(err){console.error("Could not open mall:",err);const grid=$("liveStoreGrid");if(grid)grid.innerHTML='<p class="directory-loading">This mall is temporarily unavailable. Please try again.</p>';}
 }
 function showDirectory(){
