@@ -11,6 +11,7 @@ function isClothingCategory(category){return /fashion|clothing|apparel/i.test(St
 const mallGrid=$("#mallGrid"),search=$("#mallSearch"),dialog=$("#detailDialog");
 let authMode="login",currentUser=null,ownedStores=[],mallAdRotationTimer=null;
 const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function storeColorTheme(value){const background=/^#[0-9a-f]{6}$/i.test(String(value||""))?String(value):"#ffffff";const rgb=background.match(/[0-9a-f]{2}/gi).map(v=>parseInt(v,16)/255);const luminance=rgb.map(v=>v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)).reduce((sum,v,i)=>sum+v*[0.2126,0.7152,0.0722][i],0);return{background,text:luminance<0.42?"#ffffff":"#172033",muted:luminance<0.42?"#e5eaf2":"#526174"};}
 const slugify=value=>value.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function setFeedback(id,msg,isError=false){const el=$("#"+id);el.textContent=msg;el.classList.toggle("error",isError)}
 async function loadMallDestinations(){
@@ -173,13 +174,14 @@ async function openStore(storeId){
  $("#backToMall").addEventListener("click",()=>openMall(currentMallId));
  // Reset scroll once when navigation starts, not after the asynchronous database requests.
  window.scrollTo({top:0,left:0,behavior:"instant"});
- const {data:store,error}=await db.from("stores").select("id,name,description,logo_url,phone_number,whatsapp_number").eq("id",storeId).eq("status","approved").single();
+ const {data:store,error}=await db.from("stores").select("id,name,description,logo_url,phone_number,whatsapp_number,store_background_color").eq("id",storeId).eq("status","approved").single();
  if(error||!store){page.innerHTML='<button type="button" class="mall-page-back" id="backToMall">← Back to stores</button><p class="directory-loading">This storefront is unavailable.</p>';$("#backToMall").addEventListener("click",()=>openMall(currentMallId));return}
  const {data:products,error:productsError}=await db.from("products").select("id,name,description,price,image_url,image_urls,category,size_variants").eq("store_id",storeId).eq("status","approved").order("created_at",{ascending:false});
  if(productsError){page.innerHTML='<button type="button" class="mall-page-back" id="backToMall">← Back to stores</button><p class="directory-loading">Products could not be loaded. Please try again.</p>';$("#backToMall").addEventListener("click",()=>openMall(currentMallId));return}
  const rows=products||[];
+ const storeTheme=storeColorTheme(store.store_background_color);
  page.innerHTML='<button type="button" class="mall-page-back" id="backToMall">← Back to stores</button>'+
- '<section class="market-style-store">'+
+ '<section class="market-style-store" style="--store-background:'+storeTheme.background+';--store-text:'+storeTheme.text+';--store-muted:'+storeTheme.muted+';">'+
  '<div class="market-style-banner">'+(store.logo_url?'<img src="'+escapeHtml(store.logo_url)+'" alt="'+escapeHtml(store.name)+' store image">':'<span class="market-style-monogram">'+escapeHtml(store.name.slice(0,1).toUpperCase())+'</span>')+'<button type="button" class="store-photo-share" id="shareStoreButton" aria-label="Share this store" title="Share this store"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"></path></svg></button></div>'+
  '<div class="market-style-identity"><div class="market-style-store-logo">'+(store.logo_url?'<img src="'+escapeHtml(store.logo_url)+'" alt="">':'<span>'+escapeHtml(store.name.slice(0,1).toUpperCase())+'</span>')+'</div><div class="market-style-store-info"><p class="eyebrow">INDEPENDENT STOREFRONT</p><h1>'+escapeHtml(store.name)+'</h1><p>'+escapeHtml(store.description||"Browse products from this independent seller.")+'</p><div class="market-style-store-meta"><span>✦ Approved store</span><span>'+rows.length+' product'+(rows.length===1?"":"s")+'</span></div></div></div>'+
  '<div class="market-style-products-head"><div><p class="eyebrow">SHOP THE COLLECTION</p><h2>Products from this Store</h2></div><span>'+rows.length+' available</span></div>'+
@@ -264,11 +266,11 @@ async function refreshAuth(){
  $("#sellerAuthCard").hidden=!!currentUser;$("#sellerDashboard").hidden=!currentUser;
  if(currentUser)await loadSellerDashboard();
 }
-function syncStoreContactFields(){const s=ownedStores.find(x=>x.id===$("#contactStore").value);$("#contactPhone").value=s?.phone_number||"";$("#contactWhatsapp").value=s?.whatsapp_number||"";$("#contactStoreFeedback").textContent="";}
+function syncStoreContactFields(){const s=ownedStores.find(x=>x.id===$("#contactStore").value);$("#contactPhone").value=s?.phone_number||"";$("#contactWhatsapp").value=s?.whatsapp_number||"";$("#contactStoreBackgroundColor").value=s?.store_background_color||"#ffffff";$("#contactStoreFeedback").textContent="";}
 async function loadSellerDashboard(){
  $("#sellerWelcome").textContent="Welcome"+(currentUser.user_metadata?.display_name?" "+currentUser.user_metadata.display_name:"");
  $("#sellerAccountEmail").textContent=currentUser.email||"";
- const {data:stores,error}=await db.from("stores").select("id,name,slug,mall_slug,status,created_at,phone_number,whatsapp_number").eq("owner_id",currentUser.id).order("created_at",{ascending:false});
+ const {data:stores,error}=await db.from("stores").select("id,name,slug,mall_slug,status,created_at,phone_number,whatsapp_number,store_background_color").eq("owner_id",currentUser.id).order("created_at",{ascending:false});
  if(error){setFeedback("storeFeedback",error.message,true);return}
  ownedStores=stores||[];
  $("#productStore").innerHTML=ownedStores.length?ownedStores.map(s=>'<option value="'+s.id+'">'+escapeHtml(s.name)+' · '+escapeHtml(s.status)+'</option>').join(""):'<option value="">Create a store first</option>';
@@ -323,7 +325,7 @@ $("#createStoreForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!currentUser)return;setFeedback("storeFeedback","Submitting storefront…");
  try{
   const logo_url=await uploadAsset($("#storeLogo").files[0]);
-  const payload={mall_slug:$("#storeMall").value,owner_id:currentUser.id,name:$("#storeName").value.trim(),slug:slugify($("#storeSlug").value),description:$("#storeDescription").value.trim().split(/\s+/).slice(0,25).join(" "),logo_url,phone_number:$("#newStorePhone").value.trim()||null,whatsapp_number:$("#newStoreWhatsapp").value.trim()||null,status:"pending"};
+  const payload={mall_slug:$("#storeMall").value,owner_id:currentUser.id,name:$("#storeName").value.trim(),slug:slugify($("#storeSlug").value),description:$("#storeDescription").value.trim().split(/\s+/).slice(0,25).join(" "),logo_url,phone_number:$("#newStorePhone").value.trim()||null,whatsapp_number:$("#newStoreWhatsapp").value.trim()||null,store_background_color:$("#newStoreBackgroundColor").value||"#ffffff",status:"pending"};
   const {error}=await db.from("stores").insert(payload);if(error)throw error;
   e.target.reset();$("#storeSlug").dataset.edited="";setFeedback("storeFeedback","Storefront submitted for review. It will appear in the mall after approval.");await loadSellerDashboard();
  }catch(err){setFeedback("storeFeedback",err.message||"Could not submit storefront.",true)}
@@ -332,11 +334,11 @@ $("#createStoreForm").addEventListener("submit",async e=>{
  $("#storeContactForm").addEventListener("submit",async e=>{
   e.preventDefault();const store=ownedStores.find(s=>s.id===$("#contactStore").value);if(!store||!currentUser)return;
   setFeedback("contactStoreFeedback","Saving contact details…");
-  const phone_number=$("#contactPhone").value.trim()||null,whatsapp_number=$("#contactWhatsapp").value.trim()||null;
-  const {error}=await db.from("stores").update({phone_number,whatsapp_number}).eq("id",store.id).eq("owner_id",currentUser.id);
+  const phone_number=$("#contactPhone").value.trim()||null,whatsapp_number=$("#contactWhatsapp").value.trim()||null,store_background_color=$("#contactStoreBackgroundColor").value||"#ffffff";
+  const {error}=await db.from("stores").update({phone_number,whatsapp_number,store_background_color}).eq("id",store.id).eq("owner_id",currentUser.id);
   if(error){setFeedback("contactStoreFeedback",error.message,true);return}
-  store.phone_number=phone_number;store.whatsapp_number=whatsapp_number;
-  setFeedback("contactStoreFeedback","Contact details saved. They will appear on your approved product pages.");
+  store.phone_number=phone_number;store.whatsapp_number=whatsapp_number;store.store_background_color=store_background_color;
+  setFeedback("contactStoreFeedback","Store appearance and contact details saved.");
  });
 
 $("#productCategory").addEventListener("change",()=>{$("#clothingSizeFields").hidden=!isClothingCategory($("#productCategory").value)});
