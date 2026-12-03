@@ -74,7 +74,7 @@ async function loadMallAdvertisingBoard(mallId,host){
 let footerAdRotationTimer=null;
 let currentFooterAdPlacement="footer1";
 async function loadFooterAdvertisingBoard(placement,host){
- if(footerAdRotationTimer){clearInterval(footerAdRotationTimer);footerAdRotationTimer=null}
+ if(footerAdRotationTimer){clearTimeout(footerAdRotationTimer);footerAdRotationTimer=null}
  if(!host)return;
  host.innerHTML='<div class="global-ad-empty"><span>✦</span><b>Advertising board</b><small>Loading promotions…</small></div>';
  if(!db)return;
@@ -86,25 +86,39 @@ async function loadFooterAdvertisingBoard(placement,host){
  const link=document.createElement("a");link.className="global-ad-link";link.target="_blank";link.rel="noopener noreferrer";
  const frame=document.createElement("div");frame.className="global-ad-frame";
  const img=document.createElement("img");img.className="global-ad-media";img.alt="Footer advertisement";img.loading="eager";
- const video=document.createElement("video");video.className="global-ad-media";video.autoplay=true;video.muted=true;video.playsInline=true;video.loop=true;video.preload="metadata";video.setAttribute("playsinline","");
+ const video=document.createElement("video");video.className="global-ad-media";video.autoplay=true;video.muted=true;video.defaultMuted=true;video.playsInline=true;video.loop=false;video.controls=false;video.preload="auto";video.setAttribute("playsinline","");video.setAttribute("muted","");video.setAttribute("autoplay","");
  const tag=document.createElement("span");tag.className="global-ad-tag";tag.textContent="ADVERTISEMENT";
  const title=document.createElement("span");title.className="global-ad-title";
  const pagination=document.createElement("span");pagination.className="global-ad-pagination";
  frame.append(img,video,tag,title,pagination);link.append(frame);host.replaceChildren(link);
+ const next=()=>{if(footerAdRotationTimer)clearTimeout(footerAdRotationTimer);footerAdRotationTimer=null;index=(index+1)%ads.length;show()};
  const show=()=>{
   if(!host.isConnected||currentFooterAdPlacement!==placement)return;
+  if(footerAdRotationTimer){clearTimeout(footerAdRotationTimer);footerAdRotationTimer=null}
+  video.pause();video.onended=null;video.onerror=null;video.onloadeddata=null;video.controls=false;
   const ad=ads[index],isVideo=ad.media_type==="video",media=isVideo?video:img;
   img.hidden=isVideo;video.hidden=!isVideo;
   const src=isVideo?ad.video_url:ad.image_url;
-  if(media.getAttribute("src")!==src)media.setAttribute("src",src);
-  if(isVideo)video.play().catch(()=>{});else{img.alt=ad.title||"Footer advertisement";img.decode?.().catch(()=>{});}
+  if(isVideo){
+   if(video.getAttribute("src")!==src){video.setAttribute("src",src);video.load()}
+   video.onloadeddata=()=>{
+    if(!host.isConnected||currentFooterAdPlacement!==placement)return;
+    video.play().then(()=>{video.controls=false}).catch(()=>{video.controls=true});
+   };
+   video.onerror=()=>{footerAdRotationTimer=setTimeout(next,1200)};
+   video.onended=()=>{footerAdRotationTimer=setTimeout(next,500)};
+   footerAdRotationTimer=setTimeout(next,30000);
+  }else{
+   if(img.getAttribute("src")!==src){img.setAttribute("src",src);img.decode?.().catch(()=>{})}
+   img.alt=ad.title||"Footer advertisement";
+   footerAdRotationTimer=setTimeout(next,8000);
+  }
   if(ad.click_url&&String(ad.click_url).startsWith("https://")){link.href=ad.click_url;link.setAttribute("aria-label","Open "+(ad.title||"advertisement"));}
   else{link.removeAttribute("href");link.removeAttribute("aria-label");}
   title.textContent=ad.title||"";title.hidden=!ad.title;
   pagination.textContent=ads.length>1?(index+1)+" / "+ads.length:"";pagination.hidden=ads.length<=1;
  };
  show();
- if(ads.length>1)footerAdRotationTimer=setInterval(()=>{index=(index+1)%ads.length;show()},10000);
 }
 function setFooterAdPlacement(placement){
  currentFooterAdPlacement=placement;
