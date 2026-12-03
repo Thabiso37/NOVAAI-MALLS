@@ -1669,3 +1669,24 @@ body.mall-photo-lightbox-open{overflow:hidden}
     padding-bottom:20px!important;
   }
 }
+
+
+/* Every opened store page: extend its cover photo and the white identity panel below it. */
+#mallDetailContent .market-style-banner{
+  height:clamp(163px,35vw,313px)!important;
+}
+#mallDetailContent .market-style-banner img{
+  width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;
+}
+#mallDetailContent .market-style-identity{
+  box-sizing:border-box!important;
+  padding-bottom:42px!important;
+}
+@media(max-width:560px){
+  #mallDetailContent .market-style-banner{
+    height:181px!important;
+  }
+  #mallDetailContent .market-style-identity{
+    padding-bottom:42px!important;
+  }
+}
