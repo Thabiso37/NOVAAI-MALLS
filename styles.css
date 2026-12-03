@@ -1523,7 +1523,7 @@ body.mall-photo-lightbox-open{overflow:hidden}
 #mallDetailContent .mall-store-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1180px;margin:0 auto}
 #mallDetailContent .mall-store-card{display:flex;flex-direction:column;min-width:0;width:100%;padding:0;overflow:hidden;text-align:left;border:1px solid #dce5f2;border-radius:22px;background:linear-gradient(180deg,#fff 0%,#f8faff 100%);box-shadow:0 8px 24px rgba(13,39,82,.10);color:#10264b;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
 #mallDetailContent .mall-store-card:hover{transform:translateY(-4px);border-color:#9bbcf3;box-shadow:0 16px 34px rgba(13,39,82,.16)}
-#mallDetailContent .mall-store-card .mall-store-picture-tile{display:block;position:relative;width:100%;height:clamp(145px,19vw,220px);aspect-ratio:auto;overflow:hidden;border:0;border-radius:0;background:linear-gradient(135deg,#10264b,#2464c5);box-shadow:none}
+#mallDetailContent .mall-store-card .mall-store-picture-tile{display:block;position:relative;width:100%;height:clamp(189px,24.7vw,286px);aspect-ratio:auto;overflow:hidden;border:0;border-radius:0;background:linear-gradient(135deg,#10264b,#2464c5);box-shadow:none}
 #mallDetailContent .mall-store-card .mall-store-picture-tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
 #mallDetailContent .mall-store-card:hover .mall-store-picture-tile img{transform:scale(1.035)}
 #mallDetailContent .mall-store-card-content{display:flex;flex:1;flex-direction:column;gap:10px;padding:0 15px 15px}
@@ -1543,7 +1543,7 @@ body.mall-photo-lightbox-open{overflow:hidden}
 @media(max-width:650px){
  #mallDetailContent .mall-store-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  #mallDetailContent .mall-store-card{border-radius:15px}
- #mallDetailContent .mall-store-card .mall-store-picture-tile{height:clamp(105px,34vw,155px)}
+ #mallDetailContent .mall-store-card .mall-store-picture-tile{height:clamp(137px,44vw,202px)}
  #mallDetailContent .mall-store-card-content{gap:8px;padding:0 9px 10px}
  #mallDetailContent .mall-store-card-identity{gap:7px;margin-top:-23px}
  #mallDetailContent .mall-store-card-logo{flex-basis:50px;width:50px;height:50px;border-width:3px}
@@ -1555,7 +1555,3 @@ body.mall-photo-lightbox-open{overflow:hidden}
  #mallDetailContent .mall-store-card-visit{width:100%;justify-content:center;padding:8px 7px;font-size:10px}
  #mallDetailContent .mall-store-product-count{font-size:9px}
 }
-
-/* Small 30% overlay on the storefront card image. */
-#mallDetailContent .mall-store-picture-tile .mall-store-picture-percent{position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;justify-content:center;min-width:54px;padding:7px 11px;border:1px solid rgba(255,255,255,.65);border-radius:9px;background:linear-gradient(135deg,#124bd4,#1769e8);color:#fff;font:900 14px/1 Manrope,'DM Sans',sans-serif;letter-spacing:.02em;box-shadow:0 5px 14px rgba(5,24,65,.25);pointer-events:none}
-@media(max-width:650px){#mallDetailContent .mall-store-picture-tile .mall-store-picture-percent{top:8px;left:8px;min-width:43px;padding:6px 8px;border-radius:7px;font-size:12px}}
