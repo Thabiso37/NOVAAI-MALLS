@@ -923,3 +923,15 @@ body:not(.tv-home){height:auto!important;min-height:100svh;overflow-x:hidden!imp
 /* Footer order: active advertising board first, NOVAAI MALLS brand card second. */
 #globalAdBoardSection[hidden],#footer2AdBoardSection[hidden]{display:none!important}
 #mallApp>footer{position:relative;display:grid;visibility:visible;opacity:1;margin-top:18px;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px));}
+
+
+/* Nearby mall search controls, styled to match the mall directory search. */
+.mall-nearby-tools{margin:10px 0 18px;display:flex;justify-content:flex-start}
+#mallNearbyToggle{border:1px solid #dce4ef;background:#fff;color:#17345b;border-radius:10px;padding:10px 14px;font-weight:800;font-size:13px;box-shadow:0 4px 14px rgba(18,43,76,.06)}
+#mallNearbyToggle:active,#mallNearbySearch:active{transform:translateY(1px)}
+.mall-nearby-panel{margin-top:10px;width:100%;padding:14px;border:1px solid #e1e8f1;border-radius:14px;background:#fff;box-shadow:0 8px 24px rgba(18,43,76,.07)}
+.mall-nearby-panel-head{display:grid;gap:4px;color:#17345b}.mall-nearby-panel-head strong{font-size:15px}.mall-nearby-panel-head small{font-size:12px;color:#718096;line-height:1.45}
+.mall-nearby-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.mall-nearby-fields input,.mall-nearby-fields select{width:100%;min-width:0;padding:12px;border:1px solid #dce4ef;border-radius:9px;background:#fff;color:#172033;font:inherit;font-size:13px}
+.mall-nearby-actions{display:flex;gap:8px;margin-top:10px}.mall-nearby-actions button{border:0;border-radius:9px;padding:11px 14px;font-size:12px;font-weight:850}.mall-nearby-actions button:first-child{background:#173f78;color:#fff}.mall-nearby-actions button:last-child{background:#eef2f7;color:#31435b}
+#mallNearbyStatus{margin:9px 0 0;color:#718096;font-size:12px;line-height:1.5}
+@media(max-width:520px){.mall-nearby-fields{grid-template-columns:1fr}.mall-nearby-tools{margin-top:8px}}
