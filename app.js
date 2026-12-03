@@ -33,6 +33,7 @@ function renderMalls(query=""){
 }
 let currentMallId=null;
 function showMallListing(){
+ setFooterAdPlacement("footer1");
  $("#mallDetailPage").hidden=true;
  $("#malls").hidden=false;
  $("#sellerArea").hidden=true;
@@ -42,7 +43,7 @@ async function loadMallAdvertisingBoard(mallId,host){
  if(mallAdRotationTimer){clearInterval(mallAdRotationTimer);mallAdRotationTimer=null}
  host.innerHTML='<div class="mall-ad-empty"><span>✦</span><b>Advertising board</b><small>Loading active advertisements…</small></div>';
  if(!db)return;
- const {data,error}=await db.from("mall_advertisements").select("id,title,media_type,image_url,video_url,click_url,sort_order,created_at").eq("is_active",true).or("mall_slug.is.null,mall_slug.eq."+mallId).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
+ const {data,error}=await db.from("mall_advertisements").select("id,title,media_type,image_url,video_url,click_url,sort_order,created_at").eq("is_active",true).eq("placement","mall").eq("mall_slug",mallId).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
  if(currentMallId!==mallId||!host.isConnected)return;
  const ads=(data||[]).filter(ad=>(ad.media_type==="video"?ad.video_url:ad.image_url)&&/^https:\/\//i.test(ad.media_type==="video"?ad.video_url:ad.image_url));
  if(error||!ads.length){host.innerHTML='<div class="mall-ad-empty"><span>✦</span><b>Advertising board</b><small>Featured promotions will appear here.</small></div>';return}
@@ -70,45 +71,54 @@ async function loadMallAdvertisingBoard(mallId,host){
  show();
  if(ads.length>1)mallAdRotationTimer=setInterval(()=>{index=(index+1)%ads.length;show()},10000);
 }
-let globalAdRotationTimer=null;
-async function loadGlobalAdvertisingBoard(){
- const host=$("#globalAdvertisingBoard");if(!host)return;
- if(globalAdRotationTimer){clearInterval(globalAdRotationTimer);globalAdRotationTimer=null}
- host.innerHTML='<div class="global-ad-empty"><span>✦</span><b>Advertising board</b><small>Loading featured promotions…</small></div>';
+let footerAdRotationTimer=null;
+let currentFooterAdPlacement="footer1";
+async function loadFooterAdvertisingBoard(placement,host){
+ if(footerAdRotationTimer){clearInterval(footerAdRotationTimer);footerAdRotationTimer=null}
+ if(!host)return;
+ host.innerHTML='<div class="global-ad-empty"><span>✦</span><b>Advertising board</b><small>Loading promotions…</small></div>';
  if(!db)return;
- const {data,error}=await db.from("mall_advertisements").select("id,title,media_type,image_url,video_url,click_url,sort_order,created_at").eq("is_active",true).is("mall_slug",null).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
- if(!host.isConnected)return;
- const ads=(data||[]).filter(ad=>(ad.media_type==="video"?ad.video_url:ad.image_url)&&/^https:\/\//i.test(ad.media_type==="video"?ad.video_url:ad.image_url));
- if(error||!ads.length){host.innerHTML='<div class="global-ad-empty"><span>✦</span><b>Advertising board</b><small>Featured promotions and announcements will appear here.</small></div>';return}
+ const {data,error}=await db.from("mall_advertisements").select("id,title,media_type,image_url,video_url,click_url,sort_order,created_at").eq("is_active",true).eq("placement",placement).is("mall_slug",null).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
+ if(!host.isConnected||currentFooterAdPlacement!==placement)return;
+ const ads=(data||[]).filter(ad=>(ad.media_type==="video"?ad.video_url:ad.image_url)&&String(ad.media_type==="video"?ad.video_url:ad.image_url).startsWith("https://"));
+ if(error||!ads.length){host.innerHTML='<div class="global-ad-empty"><span>✦</span><b>Advertising board</b><small>No active '+(placement==="footer2"?"Footer 2":"Footer 1")+' advertisements yet.</small></div>';return}
  let index=0;
- // Keep a fixed DOM tree and fixed media slots for every rotation.
  const link=document.createElement("a");link.className="global-ad-link";link.target="_blank";link.rel="noopener noreferrer";
  const frame=document.createElement("div");frame.className="global-ad-frame";
- const img=document.createElement("img");img.className="global-ad-media";img.alt="Featured promotion";img.loading="eager";
+ const img=document.createElement("img");img.className="global-ad-media";img.alt="Footer advertisement";img.loading="eager";
  const video=document.createElement("video");video.className="global-ad-media";video.autoplay=true;video.muted=true;video.playsInline=true;video.loop=true;video.preload="metadata";video.setAttribute("playsinline","");
  const tag=document.createElement("span");tag.className="global-ad-tag";tag.textContent="ADVERTISEMENT";
  const title=document.createElement("span");title.className="global-ad-title";
  const pagination=document.createElement("span");pagination.className="global-ad-pagination";
  frame.append(img,video,tag,title,pagination);link.append(frame);host.replaceChildren(link);
  const show=()=>{
-  if(!host.isConnected)return;
+  if(!host.isConnected||currentFooterAdPlacement!==placement)return;
   const ad=ads[index],isVideo=ad.media_type==="video",media=isVideo?video:img;
   img.hidden=isVideo;video.hidden=!isVideo;
   const src=isVideo?ad.video_url:ad.image_url;
   if(media.getAttribute("src")!==src)media.setAttribute("src",src);
-  if(isVideo){video.play().catch(()=>{});}else{img.alt=ad.title||"Featured promotion";img.decode?.().catch(()=>{});}
-  if(ad.click_url&&/^https:\/\//i.test(ad.click_url)){link.href=ad.click_url;link.setAttribute("aria-label","Open "+(ad.title||"featured promotion"));}
+  if(isVideo)video.play().catch(()=>{});else{img.alt=ad.title||"Footer advertisement";img.decode?.().catch(()=>{});}
+  if(ad.click_url&&String(ad.click_url).startsWith("https://")){link.href=ad.click_url;link.setAttribute("aria-label","Open "+(ad.title||"advertisement"));}
   else{link.removeAttribute("href");link.removeAttribute("aria-label");}
   title.textContent=ad.title||"";title.hidden=!ad.title;
   pagination.textContent=ads.length>1?(index+1)+" / "+ads.length:"";pagination.hidden=ads.length<=1;
  };
  show();
- if(ads.length>1)globalAdRotationTimer=setInterval(()=>{index=(index+1)%ads.length;show()},10000);
+ if(ads.length>1)footerAdRotationTimer=setInterval(()=>{index=(index+1)%ads.length;show()},10000);
+}
+function setFooterAdPlacement(placement){
+ currentFooterAdPlacement=placement;
+ const footer1=$("#globalAdBoardSection"),footer2=$("#footer2AdBoardSection");
+ if(footer1)footer1.hidden=placement!=="footer1";
+ if(footer2)footer2.hidden=placement!=="footer2";
+ const host=placement==="footer2"?$("#footer2AdvertisingBoard"):$("#globalAdvertisingBoard");
+ loadFooterAdvertisingBoard(placement,host);
 }
 
 async function openMall(id){
  const mall=malls.find(m=>m.id===id);if(!mall)return;
  currentMallId=id;
+ setFooterAdPlacement("footer2");
  $("#malls").hidden=true;
  $("#sellerArea").hidden=true;
  $("#mallDetailPage").hidden=false;
@@ -203,7 +213,7 @@ async function openMallProduct(product,store){
  window.scrollTo({top:0,left:0,behavior:"instant"});
 }
 function showSeller(){ $("#malls").hidden=true;$("#mallDetailPage").hidden=true;$("#sellerArea").hidden=false;refreshAuth();}
-function showMalls(){ $("#sellerArea").hidden=true;$("#mallDetailPage").hidden=true;$("#malls").hidden=false;window.scrollTo(0,0);}
+function showMalls(){ setFooterAdPlacement("footer1");$("#sellerArea").hidden=true;$("#mallDetailPage").hidden=true;$("#malls").hidden=false;window.scrollTo(0,0);}
 function setAuthMode(mode){authMode=mode;const signup=mode==="signup";$("#showLogin").classList.toggle("active",!signup);$("#showSignup").classList.toggle("active",signup);$("#displayNameField").hidden=!signup;$("#sellerAuthSubmit").textContent=signup?"Create seller account":"Sign in";$("#sellerPassword").autocomplete=signup?"new-password":"current-password";setFeedback("sellerAuthFeedback","");}
 async function refreshAuth(){
  if(!db){$("#sellerAuthCard").hidden=false;$("#sellerDashboard").hidden=true;setFeedback("sellerAuthFeedback","Seller services are reconnecting. Please refresh and try again.",true);return}
@@ -303,5 +313,5 @@ $("#createProductForm").addEventListener("submit",async e=>{
 $("#year").textContent=new Date().getFullYear();
 $("#menuToggle").addEventListener("click",()=>{const nav=$("#mainNav"),open=nav.classList.toggle("open");$("#menuToggle").setAttribute("aria-expanded",String(open))});
 $("#mainNav").addEventListener("click",e=>{if(e.target.closest("a")){$("#mainNav").classList.remove("open");$("#menuToggle").setAttribute("aria-expanded","false")}});
-loadGlobalAdvertisingBoard();
+setFooterAdPlacement("footer1");
  loadMallDestinations().then(async()=>{const sharedStoreId=new URLSearchParams(window.location.search).get("store");if(!sharedStoreId||!db)return;const {data:sharedStore}=await db.from("stores").select("id,mall_slug").eq("id",sharedStoreId).eq("status","approved").maybeSingle();if(sharedStore&&malls.some(m=>m.id===sharedStore.mall_slug)){await openMall(sharedStore.mall_slug);await openStore(sharedStore.id)}});setAuthMode("login");
