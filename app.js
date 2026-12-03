@@ -30,19 +30,8 @@ async function loadMallDestinations(){
   const selected=mallSelect.value;
   mallSelect.innerHTML=malls.map(m=>'<option value="'+escapeHtml(m.id)+'">'+escapeHtml(m.name)+'</option>').join("");
   if(malls.some(m=>m.id===selected))mallSelect.value=selected;
-  syncStoreCommunityOptions();
  }
  renderMalls();
-}
-function syncStoreCommunityOptions(){
- const mallSelect=$("#storeMall"),communitySelect=$("#storeCommunity");
- if(!mallSelect||!communitySelect)return;
- const mall=malls.find(m=>m.id===mallSelect.value);
- const communities=mall?.communities||[];
- communitySelect.innerHTML='<option value="">Choose your community</option>'+communities.map(name=>'<option value="'+escapeHtml(name)+'">'+escapeHtml(name)+'</option>').join("");
- communitySelect.disabled=!communities.length;
- communitySelect.required=communities.length>0;
- if(!communities.length)communitySelect.innerHTML='<option value="">Community options coming soon</option>';
 }
 let activeNearbySearch=null;
 function normalizeNearbyPlace(value){return String(value||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("en-ZA").replace(/\\s+/g," ").trim()}
@@ -156,7 +145,6 @@ function setFooterAdPlacement(placement){
  const host=placement==="footer2"?$("#footer2AdvertisingBoard"):$("#globalAdvertisingBoard");
  loadFooterAdvertisingBoard(placement,host);
 }
-
 async function openMall(id){
  const mall=malls.find(m=>m.id===id);if(!mall)return;
  currentMallId=id;
@@ -166,12 +154,11 @@ async function openMall(id){
  $("#mallDetailPage").hidden=false;
  window.scrollTo({top:0,left:0,behavior:"instant"});
  const page=$("#mallDetailContent");
- page.innerHTML='<button type="button" class="mall-page-back" id="backToMallList">← All malls</button><div class="mall-page-hero"><section class="mall-advertising-section mall-advertising-hero" aria-label="Mall advertising"><div class="mall-ad-display" id="mallAdvertisingBoard"><div class="mall-ad-empty"><span>✦</span><b>Advertising space</b><small>Featured promotions will appear here.</small></div></div></section><div class="mall-page-title"><img src="'+mall.logo+'" alt=""><div><p class="eyebrow">'+escapeHtml(mall.city.toUpperCase())+' · '+escapeHtml(mall.province.toUpperCase())+'</p><h1>'+escapeHtml(mall.name)+'</h1><p>'+escapeHtml(mall.description)+'</p>((mall.communities||[]).length?'<div class="mall-community-area"><strong>Serving '+escapeHtml(mall.name.replace(/\s+on Mall$/i,""))+' and nearby communities</strong><div class="mall-community-chips">'+mall.communities.map(name=>'<span>'+escapeHtml(name)+'</span>').join("")+'</div></div>':'')</div></div><div class="mall-page-directory"><div class="mall-store-list" id="liveStoreGrid"><p class="directory-loading">Loading stores…</p></div></div>';
+  page.innerHTML='<button type="button" class="mall-page-back" id="backToMallList">← All malls</button><div class="mall-page-hero"><section class="mall-advertising-section mall-advertising-hero" aria-label="Mall advertising"><div class="mall-ad-display" id="mallAdvertisingBoard"><div class="mall-ad-empty"><span>✦</span><b>Advertising space</b><small>Featured promotions will appear here.</small></div></div></section><div class="mall-page-title"><img src="'+mall.logo+'" alt=""><div><p class="eyebrow">'+escapeHtml(mall.city.toUpperCase())+' · '+escapeHtml(mall.province.toUpperCase())+'</p><h1>'+escapeHtml(mall.name)+'</h1><p>'+escapeHtml(mall.description)+'</p></div></div><div class="mall-page-directory"><div class="mall-store-list" id="liveStoreGrid"><p class="directory-loading">Loading stores…</p></div></div>';
  $("#backToMallList").addEventListener("click",showMallListing);
  loadMallAdvertisingBoard(id,$("#mallAdvertisingBoard"));
-
  if(!db){$("#liveStoreGrid").innerHTML='<p class="directory-loading">The store directory is reconnecting. Please try again shortly.</p>';return}
- const {data:stores,error}=await db.from("stores").select("id,name,slug,description,logo_url,community_name").eq("mall_slug",id).eq("status","approved").order("created_at",{ascending:false});
+ const {data:stores,error}=await db.from("stores").select("id,name,slug,description,logo_url").eq("mall_slug",id).eq("status","approved").order("created_at",{ascending:false});
  if(currentMallId!==id||$("#mallDetailPage").hidden)return;
  const grid=$("#liveStoreGrid");
  if(error){grid.innerHTML='<p class="directory-loading">Store directory is temporarily unavailable. Please try again.</p>';$("#storeCount").textContent="";return}
@@ -182,7 +169,7 @@ async function openMall(id){
  if(mallProductsError)console.warn("Mall product previews could not be loaded:",mallProductsError.message);
  const productsByStore={};
  (mallProducts||[]).forEach(p=>{(productsByStore[p.store_id] ||= []).push(p)});
- grid.innerHTML=stores.map(s=>'<button class="mall-store-card" type="button" data-store="'+s.id+'" aria-label="Open '+escapeHtml(s.name)+' storefront"><span class="mall-store-picture-tile">'+(s.logo_url?'<img loading="lazy" src="'+escapeHtml(s.logo_url)+'" alt="">':'<span class="mall-store-picture-fallback" aria-hidden="true"></span>')+'</span><span class="mall-store-name">'+escapeHtml(s.name)+' store'+'</span>'+(s.community_name?'<span class="mall-store-community">'+escapeHtml(s.community_name)+'</span>':'')+'<span class="mall-store-description">'+escapeHtml((s.description||"").trim().split(/\s+/).slice(0,25).join(" "))+'</span></button>').join("");
+ grid.innerHTML=stores.map(s=>'<button class="mall-store-card" type="button" data-store="'+s.id+'" aria-label="Open '+escapeHtml(s.name)+' storefront"><span class="mall-store-picture-tile">'+(s.logo_url?'<img loading="lazy" src="'+escapeHtml(s.logo_url)+'" alt="">':'<span class="mall-store-picture-fallback" aria-hidden="true"></span>')+'</span><span class="mall-store-name">'+escapeHtml(s.name)+' store'+'</span>'+'<span class="mall-store-description">'+escapeHtml((s.description||"").trim().split(/\s+/).slice(0,25).join(" "))+'</span></button>').join("");
  grid.querySelectorAll("[data-store]").forEach(btn=>btn.addEventListener("click",()=>openStore(btn.dataset.store)));
 }
 async function openStore(storeId){
@@ -351,10 +338,9 @@ $("#mallSearch")?.addEventListener("input",()=>renderMalls(search.value.trim()))
 // Guard those optional elements so their absence cannot stop seller auth setup.
 const nearbyToggle=$("#mallNearbyToggle"),nearbyPanel=$("#mallNearbyPanel"),nearbyCity=$("#mallNearbyCity"),nearbyProvince=$("#mallNearbyProvince"),nearbySearch=$("#mallNearbySearch"),nearbyClear=$("#mallNearbyClear"),nearbyStatus=$("#mallNearbyStatus");
 nearbyToggle?.addEventListener("click",()=>{const open=nearbyPanel.hidden;nearbyPanel.hidden=!open;nearbyToggle.setAttribute("aria-expanded",String(open));if(open)nearbyCity.focus()});
-nearbySearch?.addEventListener("click",()=>{const city=normalizeNearbyPlace(nearbyCity.value),province=normalizeNearbyPlace(nearbyProvince.value);if(!city){nearbyStatus.textContent="Enter a town or city first. Nearby search needs a city to match mall destinations.";return}activeNearbySearch={city,province};renderMalls(search.value.trim());const matches=malls.filter(m=>(normalizeNearbyPlace(m.city)===city||(m.communities||[]).some(name=>normalizeNearbyPlace(name)===city))&&(!province||normalizeNearbyPlace(m.province)===province));const count=matches.length;nearbyStatus.textContent=count?matches.map(m=>m.name).join(", ")+" serves "+nearbyCity.value.trim()+".":"No mall destination currently lists "+nearbyCity.value.trim()+". Try another community or town.";});
+nearbySearch?.addEventListener("click",()=>{const city=normalizeNearbyPlace(nearbyCity.value),province=normalizeNearbyPlace(nearbyProvince.value);if(!city){nearbyStatus.textContent="Enter a town or city first. Nearby search needs a city to match mall destinations.";return}activeNearbySearch={city,province};renderMalls(search.value.trim());const matches=malls.filter(m=>(normalizeNearbyPlace(m.city)===city||(m.communities||[]).some(name=>normalizeNearbyPlace(name)===city))&&(!province||normalizeNearbyPlace(m.province)===province));const count=matches.length;nearbyStatus.textContent=count?matches.map(m=>m.name).join(", ")+" serves your area.":"No mall destination currently serves that area. Try another town or city.";});
 nearbyClear?.addEventListener("click",()=>{activeNearbySearch=null;nearbyCity.value="";nearbyProvince.value="";nearbyStatus.textContent="Nearby filter cleared. Showing all mall destinations.";renderMalls(search.value.trim())});
 nearbyCity?.addEventListener("keydown",e=>{if(e.key==="Enter")nearbySearch.click()});
-if($("#storeCommunity"))syncStoreCommunityOptions();
 nearbyProvince?.addEventListener("change",()=>{if(activeNearbySearch)nearbySearch.click()});
 mallGrid.addEventListener("click",e=>{const card=e.target.closest("[data-mall]");if(card)openMall(card.dataset.mall)});
 mallGrid.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-mall]")){e.preventDefault();openMall(e.target.dataset.mall)}});
@@ -409,7 +395,7 @@ $("#createStoreForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!currentUser)return;setFeedback("storeFeedback","Submitting storefront…");
  try{
   const logo_url=await uploadAsset($("#storeLogo").files[0]);
-  const payload={mall_slug:$("#storeMall").value,community_name:$("#storeCommunity").value||null,owner_id:currentUser.id,name:$("#storeName").value.trim(),slug:slugify($("#storeSlug").value),description:$("#storeDescription").value.trim().split(/\s+/).slice(0,25).join(" "),logo_url,phone_number:$("#newStorePhone").value.trim()||null,whatsapp_number:$("#newStoreWhatsapp").value.trim()||null,store_background_color:$("#newStoreBackgroundColor").value||"#ffffff",status:"pending"};
+  const payload={mall_slug:$("#storeMall").value,owner_id:currentUser.id,name:$("#storeName").value.trim(),slug:slugify($("#storeSlug").value),description:$("#storeDescription").value.trim().split(/\s+/).slice(0,25).join(" "),logo_url,phone_number:$("#newStorePhone").value.trim()||null,whatsapp_number:$("#newStoreWhatsapp").value.trim()||null,store_background_color:$("#newStoreBackgroundColor").value||"#ffffff",status:"pending"};
   const {error}=await db.from("stores").insert(payload);if(error)throw error;
   e.target.reset();$("#storeSlug").dataset.edited="";setFeedback("storeFeedback","Storefront submitted for review. It will appear in the mall after approval.");await loadSellerDashboard();
  }catch(err){setFeedback("storeFeedback",err.message||"Could not submit storefront.",true)}
@@ -424,12 +410,9 @@ $("#createStoreForm").addEventListener("submit",async e=>{
   store.phone_number=phone_number;store.whatsapp_number=whatsapp_number;store.store_background_color=store_background_color;
   setFeedback("contactStoreFeedback","Store appearance and contact details saved.");
  });
-
 $("#productCategory").addEventListener("change",()=>{$("#clothingSizeFields").hidden=!isClothingCategory($("#productCategory").value)});
 $("#productImage").addEventListener("change",()=>{const files=Array.from($("#productImage").files||[]),preview=$("#productImagePreview");preview.innerHTML="";if(files.length>5){setFeedback("productFeedback","Choose no more than 5 product photos.",true);$("#productImage").value="";return;}files.forEach((file,index)=>{const url=URL.createObjectURL(file),img=document.createElement("img");img.src=url;img.alt="Selected product photo "+(index+1);img.onload=()=>URL.revokeObjectURL(url);preview.appendChild(img);});setFeedback("productFeedback",files.length?files.length+" photo(s) selected.": "");});
-
 $("#createProductForm").addEventListener("submit",async e=>{
-
  e.preventDefault();if(!currentUser)return;setFeedback("productFeedback","Submitting product…");
  try{
   const store=ownedStores.find(s=>s.id===$("#productStore").value);if(!store)throw new Error("Create a storefront first.");
