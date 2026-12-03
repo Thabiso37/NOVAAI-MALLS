@@ -1286,3 +1286,32 @@ body.mall-photo-lightbox-open{overflow:hidden}
 #mallApp:has(#mallDetailPage:not([hidden]) .market-style-store) #footer2AdBoardSection .global-ad-media{
  width:100%!important;height:100%!important;object-fit:contain!important;background:#071a35!important;
 }
+
+
+/* Mall destination page: remove the white side gutters after entering a mall. */
+#mallApp:has(#mallDetailPage:not([hidden])) main,
+#mallApp:has(#mallDetailPage:not([hidden])) #mallDetailPage,
+#mallApp:has(#mallDetailPage:not([hidden])) #mallDetailContent{
+ width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;
+}
+#mallApp:has(#mallDetailPage:not([hidden])) #mallDetailPage{
+ padding-left:0!important;padding-right:0!important;background:#f4f7fb!important;
+}
+#mallApp:has(#mallDetailPage:not([hidden])) #mallDetailContent{
+ padding-left:0!important;padding-right:0!important;
+}
+#mallApp:has(#mallDetailPage:not([hidden])) #mallDetailContent>.mall-page-hero{
+ width:100%!important;max-width:none!important;margin:0!important;border-left:0!important;border-right:0!important;border-radius:0!important;
+}
+#mallApp:has(#mallDetailPage:not([hidden])) #mallDetailContent .mall-page-title{
+ padding-left:clamp(16px,4vw,42px)!important;padding-right:clamp(16px,4vw,42px)!important;
+}
+#mallApp:has(#mallDetailPage:not([hidden])) #mallDetailContent .mall-page-directory{
+ width:100%!important;max-width:none!important;margin:0!important;padding-left:clamp(12px,3vw,30px)!important;padding-right:clamp(12px,3vw,30px)!important;
+}
+#mallApp:has(#mallDetailPage:not([hidden])) #mallDetailContent .mall-store-list{
+ width:100%!important;max-width:none!important;margin:0!important;
+}
+#mallApp:has(#mallDetailPage:not([hidden])) #mallDetailContent>.mall-page-back{
+ margin-left:clamp(12px,3vw,28px)!important;
+}
