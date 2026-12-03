@@ -387,7 +387,6 @@ $("#sellerAuthForm").addEventListener("submit",async e=>{
  }
 });
 $("#sellerSignOut").addEventListener("click",async()=>{await db.auth.signOut();currentUser=null;await refreshAuth();setAuthMode("login")});
-$("#storeMall")?.addEventListener("change",syncStoreCommunityOptions);
 $("#storeName").addEventListener("input",()=>{if(!$("#storeSlug").dataset.edited)$("#storeSlug").value=slugify($("#storeName").value)});
 $("#storeSlug").addEventListener("input",()=>{$("#storeSlug").dataset.edited="1";$("#storeSlug").value=slugify($("#storeSlug").value)});
 $("#storeDescription").addEventListener("input",e=>{const words=e.target.value.trim().split(/\s+/).filter(Boolean);if(words.length>25)e.target.value=words.slice(0,25).join(" ")});
