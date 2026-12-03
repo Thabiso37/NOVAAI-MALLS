@@ -25,12 +25,13 @@ async function loadStats(){
  db.from("stores").select("id",{count:"exact",head:true}),
  db.from("stores").select("id",{count:"exact",head:true}).eq("status","pending"),
  db.from("products").select("id",{count:"exact",head:true}),
- db.from("products").select("id",{count:"exact",head:true}).eq("status","pending")
+ db.from("products").select("id",{count:"exact",head:true}).eq("status","pending"),
+ db.from("skill_service_listings").select("id",{count:"exact",head:true}).eq("status","pending")
  ]);
- const ids=["#statMalls","#statSellers","#statStores","#statPendingStores","#statProducts","#statPendingProducts"];
+ const ids=["#statMalls","#statSellers","#statStores","#statPendingStores","#statProducts","#statPendingProducts","#statPendingSkills"];
  queries.forEach((q,i)=>$(ids[i]).textContent=q.error?"—":String(q.count??0));
 }
-function setTab(tab){activeTab=tab;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));const meta={sellers:["SELLER MANAGEMENT","Seller accounts"],stores:["SELLER MANAGEMENT","Storefronts"],products:["LISTING MANAGEMENT","Products"],malls:["DESTINATION MANAGEMENT","Mall destinations"],advertising:["PROMOTION MANAGEMENT","Advertising board"]}[tab];$("#panelEyebrow").textContent=meta[0];$("#panelTitle").textContent=meta[1];message("#actionMessage","");loadTab(tab)}
+function setTab(tab){activeTab=tab;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));const meta={sellers:["SELLER MANAGEMENT","Seller accounts"],stores:["SELLER MANAGEMENT","Storefronts"],products:["LISTING MANAGEMENT","Products"],malls:["DESTINATION MANAGEMENT","Mall destinations"],advertising:["PROMOTION MANAGEMENT","Advertising board"],skills:["SKILLS DIRECTORY","Skills & Services"]}[tab];$("#panelEyebrow").textContent=meta[0];$("#panelTitle").textContent=meta[1];message("#actionMessage","");loadTab(tab)}
 async function loadTab(tab){
  $("#adminContent").innerHTML='<div class="loading">Loading…</div>';
  if(tab==="sellers"){
@@ -49,6 +50,10 @@ async function loadTab(tab){
  const {data,error}=await db.from("products").select("id,name,description,category,price,currency,image_url,status,store_id,stores(name,mall_slug)").order("created_at",{ascending:false});
  if(error)return fail(error);
  $("#adminContent").innerHTML=data?.length?'<div class="record-list">'+data.map(p=>'<article class="record"><div class="record-main">'+(p.image_url?'<img class="record-avatar" src="'+esc(p.image_url)+'" alt="">':'<span class="record-avatar">P</span>')+'<div class="record-copy"><strong>'+esc(p.name)+'</strong><small>'+esc(p.stores?.name||"Store")+' · '+esc(p.category||"General")+' · R '+Number(p.price).toFixed(2)+'</small></div></div><div class="record-controls"><span class="status status-'+esc(p.status)+'">'+esc(p.status)+'</span><select aria-label="Product status" id="product-status-'+p.id+'">'+["pending","approved","rejected","archived"].map(v=>'<option '+(p.status===v?'selected':'')+' value="'+v+'">'+v+'</option>').join("")+'</select><button class="save-btn" data-save-product="'+p.id+'">Save</button></div></article>').join("")+'</div>':'<div class="empty">No product listings have been submitted yet.</div>';
+ }else if(tab==="skills"){
+ const {data,error}=await db.from("skill_service_listings").select("id,display_name,service_title,category,description,suburb,city,province,phone_number,whatsapp_number,photo_urls,status,created_at").order("created_at",{ascending:false});
+ if(error)return fail(error);
+ $("#adminContent").innerHTML=data?.length?'<div class="record-list">'+data.map(s=>'<article class="record"><div class="record-main">'+(s.photo_urls?.[0]?'<img class="record-avatar" src="'+esc(s.photo_urls[0])+'" alt="">':'<span class="record-avatar">S</span>')+'<div class="record-copy"><strong>'+esc(s.service_title)+'</strong><small>'+esc(s.display_name)+' · '+esc(s.category)+'</small><small>'+esc(s.suburb)+', '+esc(s.city)+', '+esc(s.province)+'</small><small>'+esc(s.description||"No description")+'</small>'+(s.photo_urls?.length?'<small>'+s.photo_urls.length+' work photo(s) attached</small>':'<small>No work photos attached</small>')+'</div></div><div class="record-controls"><span class="status status-'+esc(s.status)+'">'+esc(s.status)+'</span><select aria-label="Skill profile status" id="skill-status-'+s.id+'">'+["pending","approved","rejected","suspended"].map(v=>'<option '+(s.status===v?'selected':'')+' value="'+v+'">'+v+'</option>').join("")+'</select><button class="save-btn" data-save-skill="'+s.id+'">Save</button></div></article>').join("")+'</div>':'<div class="empty">No skill and service profiles have been submitted yet.</div>';
  }else if(tab==="advertising"){
  const {data,error}=await db.from("mall_advertisements").select("*").order("sort_order").order("created_at",{ascending:false});
  if(error)return fail(error);
@@ -92,6 +97,7 @@ document.addEventListener("click",async e=>{
  const toggle=e.target.closest("[data-ad-active]");if(toggle){const {error}=await db.from("mall_advertisements").update({is_active:toggle.checked,updated_at:new Date().toISOString()}).eq("id",toggle.dataset.adActive);if(error){message("#actionMessage",error.message,true);toggle.checked=!toggle.checked}else message("#actionMessage","Advertising board updated.");return}
  const s=e.target.closest("[data-save-store]");if(s){s.disabled=true;await saveStatus("stores",s.dataset.saveStore,$("#store-status-"+s.dataset.saveStore).value);return}
  const p=e.target.closest("[data-save-product]");if(p){p.disabled=true;await saveStatus("products",p.dataset.saveProduct,$("#product-status-"+p.dataset.saveProduct).value);return}
+ const sk=e.target.closest("[data-save-skill]");if(sk){sk.disabled=true;await saveStatus("skill_service_listings",sk.dataset.saveSkill,$("#skill-status-"+sk.dataset.saveSkill).value);return}
  const t=e.target.closest("[data-tab]");if(t)setTab(t.dataset.tab);
 });
 document.addEventListener("submit",async e=>{
