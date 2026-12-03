@@ -1387,3 +1387,94 @@ body.mall-photo-lightbox-open{overflow:hidden}
 .mall-header-back[hidden]{display:none}
 .mall-header-back:focus-visible{outline:3px solid #55a8ff;outline-offset:2px}
 .mall-page-back{font-size:12px}
+
+
+/* Premium Footer 1 and Footer 2 advertising boards: 1% white inner spacing. */
+#mallApp #globalAdBoardSection,
+#mallApp #footer2AdBoardSection{
+ box-sizing:border-box!important;
+ width:100%!important;max-width:none!important;
+ margin:0!important;
+ padding:14px 1% 16px!important;
+ background:#fff!important;
+}
+#mallApp #globalAdBoardSection .global-ad-board,
+#mallApp #footer2AdBoardSection .global-ad-board{
+ box-sizing:border-box!important;
+ width:100%!important;max-width:none!important;
+ height:auto!important;min-height:0!important;
+ margin:0!important;
+ padding:1%!important;
+ border:1px solid #dce5ef!important;
+ border-radius:18px!important;
+ background:linear-gradient(145deg,#fff 0%,#f4f8fc 100%)!important;
+ box-shadow:0 10px 28px rgba(12,39,72,.10),inset 0 1px 0 #fff!important;
+ overflow:hidden!important;
+}
+#mallApp #globalAdBoardSection .global-ad-link,
+#mallApp #footer2AdBoardSection .global-ad-link{
+ display:block!important;
+ width:100%!important;height:auto!important;min-height:0!important;
+ border-radius:12px!important;overflow:hidden!important;
+ background:#f5f8fc!important;
+}
+#mallApp #globalAdBoardSection .global-ad-frame,
+#mallApp #footer2AdBoardSection .global-ad-frame{
+ position:relative!important;display:block!important;
+ box-sizing:border-box!important;
+ width:100%!important;height:clamp(150px,25vw,240px)!important;
+ min-height:0!important;max-height:none!important;
+ border-radius:12px!important;overflow:hidden!important;
+ background:#f5f8fc!important;
+}
+#mallApp #globalAdBoardSection .global-ad-frame>.global-ad-media,
+#mallApp #footer2AdBoardSection .global-ad-frame>.global-ad-media{
+ position:absolute!important;inset:0!important;
+ display:block!important;width:100%!important;height:100%!important;
+ min-height:0!important;max-height:none!important;
+ object-fit:contain!important;object-position:center!important;
+ background:#fff!important;
+}
+#mallApp #globalAdBoardSection .global-ad-tag,
+#mallApp #footer2AdBoardSection .global-ad-tag{
+ top:10px!important;left:10px!important;
+ padding:6px 10px!important;border:1px solid rgba(255,255,255,.28)!important;
+ border-radius:999px!important;background:rgba(8,27,52,.78)!important;
+ color:#fff!important;font-size:8px!important;letter-spacing:.13em!important;
+ backdrop-filter:blur(8px);
+}
+#mallApp #globalAdBoardSection .global-ad-pagination,
+#mallApp #footer2AdBoardSection .global-ad-pagination{
+ top:10px!important;right:10px!important;
+ padding:6px 10px!important;border:1px solid rgba(255,255,255,.22)!important;
+ border-radius:999px!important;background:rgba(8,27,52,.78)!important;
+ color:#fff!important;
+}
+#mallApp #globalAdBoardSection .global-ad-empty,
+#mallApp #footer2AdBoardSection .global-ad-empty{
+ box-sizing:border-box!important;width:100%!important;
+ min-height:clamp(150px,25vw,240px)!important;
+ border-radius:12px!important;
+ background:linear-gradient(135deg,#f7faff,#edf4fc)!important;
+ color:#315477!important;
+}
+#mallApp #globalAdBoardSection .global-ad-empty b,
+#mallApp #footer2AdBoardSection .global-ad-empty b{color:#17385f!important;font-size:14px!important}
+#mallApp #globalAdBoardSection .global-ad-empty small,
+#mallApp #footer2AdBoardSection .global-ad-empty small{color:#71849b!important;font-size:11px!important}
+@media(max-width:560px){
+ #mallApp #globalAdBoardSection,
+ #mallApp #footer2AdBoardSection{padding:10px 1% 12px!important}
+ #mallApp #globalAdBoardSection .global-ad-board,
+ #mallApp #footer2AdBoardSection .global-ad-board{padding:1%!important;border-radius:14px!important}
+ #mallApp #globalAdBoardSection .global-ad-link,
+ #mallApp #footer2AdBoardSection .global-ad-link,
+ #mallApp #globalAdBoardSection .global-ad-frame,
+ #mallApp #footer2AdBoardSection .global-ad-frame,
+ #mallApp #globalAdBoardSection .global-ad-empty,
+ #mallApp #footer2AdBoardSection .global-ad-empty{border-radius:10px!important}
+ #mallApp #globalAdBoardSection .global-ad-frame,
+ #mallApp #footer2AdBoardSection .global-ad-frame{height:clamp(135px,39vw,205px)!important}
+ #mallApp #globalAdBoardSection .global-ad-empty,
+ #mallApp #footer2AdBoardSection .global-ad-empty{min-height:clamp(135px,39vw,205px)!important}
+}
