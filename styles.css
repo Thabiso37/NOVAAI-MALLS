@@ -1712,3 +1712,61 @@ body.mall-photo-lightbox-open{overflow:hidden}
     width:76px!important;height:76px!important;flex-basis:76px!important;
   }
 }
+
+
+/* Correct target: store cards shown in the mall directory before a storefront is opened. */
+#liveStoreGrid .mall-store-card{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  min-height:0!important;
+}
+#liveStoreGrid .mall-store-card-content{
+  display:flex!important;
+  box-sizing:border-box!important;
+  flex:1 0 275px!important;
+  flex-direction:column!important;
+  gap:17px!important;
+  min-height:275px!important;
+  padding:0 20px 30px!important;
+}
+#liveStoreGrid .mall-store-card-identity{gap:13px!important}
+#liveStoreGrid .mall-store-card-copy{gap:6px!important;padding-top:25px!important}
+#liveStoreGrid .mall-store-name{font-size:clamp(15px,1.6vw,19px)!important}
+#liveStoreGrid .mall-store-approved{font-size:11px!important}
+#liveStoreGrid .mall-store-description{
+  min-height:54px!important;
+  font-size:12px!important;
+  line-height:1.55!important;
+  -webkit-line-clamp:3!important;
+}
+#liveStoreGrid .mall-store-card-bottom{
+  gap:10px!important;
+  padding-top:16px!important;
+}
+#liveStoreGrid .mall-store-product-count{font-size:11px!important}
+#liveStoreGrid .mall-store-card-visit{padding:11px 17px!important;font-size:12px!important}
+@media(max-width:650px){
+  #liveStoreGrid .mall-store-card-content{
+    flex:1 0 238px!important;
+    min-height:238px!important;
+    gap:13px!important;
+    padding:0 11px 20px!important;
+  }
+  #liveStoreGrid .mall-store-card-identity{gap:8px!important}
+  #liveStoreGrid .mall-store-card-copy{gap:5px!important;padding-top:20px!important}
+  #liveStoreGrid .mall-store-name{font-size:12.5px!important}
+  #liveStoreGrid .mall-store-approved{font-size:8.5px!important}
+  #liveStoreGrid .mall-store-description{
+    min-height:43px!important;
+    font-size:9.5px!important;
+    line-height:1.55!important;
+    -webkit-line-clamp:3!important;
+  }
+  #liveStoreGrid .mall-store-card-bottom{
+    gap:8px!important;
+    padding-top:12px!important;
+  }
+  #liveStoreGrid .mall-store-product-count{font-size:9.5px!important}
+  #liveStoreGrid .mall-store-card-visit{padding:9px 9px!important;font-size:10.5px!important}
+}
