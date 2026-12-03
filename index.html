@@ -144,6 +144,7 @@ let touchY=null;document.addEventListener("touchstart",function(e){touchY=e.chan
  document.getElementById('sellerNavButton').addEventListener('click',function(){window.location.href='seller.html';});
  document.addEventListener('click',function(e){const a=e.target.closest('a[href="#tv"],a[href="#malls"]');if(!a)return;e.preventDefault();if(a.getAttribute('href')==='#malls')showMalls();else showTV();});
  window.addEventListener('hashchange',function(){if(location.hash==='#tv')showTV();});
+ if(location.hash==='#malls')showMalls();
 })();
 </script>
 </body></html>
