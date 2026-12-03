@@ -18,7 +18,12 @@ async function loadMallDestinations(){
  const {data,error}=await db.from("mall_destinations").select("slug,name,city,province,image_url").eq("is_active",true).order("name");
  if(error){console.warn("Could not load mall destinations:",error);renderMalls();return}
  const logos={"vaal-on-mall":"assets/vaal-on-mall.svg","botshabelo-on-mall":"assets/botshabelo-on-mall.svg"};
- malls=(data||[]).map(m=>({id:m.slug,name:m.name,city:m.city,province:m.province,image_url:m.image_url||null,logo:logos[m.slug]||"assets/favicon.svg",description:"A NOVAAI digital shopping destination for independent sellers."}));
+ // Keep the built-in mall destinations visible if the public Data API returns
+ // an empty result (for example, when an anonymous SELECT policy is missing).
+ // Only replace the defaults when the database actually returns active rows.
+ if(Array.isArray(data)&&data.length){
+  malls=data.map(m=>({id:m.slug,name:m.name,city:m.city,province:m.province,image_url:m.image_url||null,logo:logos[m.slug]||"assets/favicon.svg",description:"A NOVAAI digital shopping destination for independent sellers."}));
+ }
  renderMalls();
 }
 function renderMalls(query=""){
