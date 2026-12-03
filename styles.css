@@ -836,3 +836,10 @@ body.seller-standalone{height:auto;min-height:100vh;overflow:visible!important;o
  .global-ad-board{min-height:260px;background:#fff;border-color:#e7eaf0;box-shadow:0 5px 18px rgba(16,40,75,.06)}
  .global-ad-frame{height:clamp(92px,30vw,140px)}
 }
+
+
+/* Keep mall-detail scrolling tight: no forced empty viewport after a short store list. */
+.mall-detail-page{min-height:0;padding-bottom:24px}
+@media(max-width:650px){.mall-detail-page{min-height:0;padding-bottom:22px}}
+/* The app already reserves space for the floating dock; avoid adding a second blank tail to the document. */
+body:not(.tv-home){padding-bottom:0}
