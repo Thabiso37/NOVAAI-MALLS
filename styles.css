@@ -889,10 +889,7 @@ body:not(.seller-standalone):not(.tv-home){overflow-y:auto;overscroll-behavior-y
 footer{position:relative;display:grid;visibility:visible;opacity:1}
 
 
-/* Restore the public directory and bottom advertising board visibility. */
-#malls.malls-page-section{display:block!important;visibility:visible!important;opacity:1!important}
-#malls .malls-directory-wrap{display:block!important;visibility:visible!important}
-#malls #mallGrid{display:grid!important;visibility:visible!important;opacity:1!important}
+/* Keep the mall directory hidden when a mall, storefront, or product view is active. */
 .global-ad-board-section{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;float:none!important;clear:both!important;width:100%!important;height:auto!important;min-height:0!important;transform:none!important;margin:0 auto!important;background:#fff!important;z-index:1}
 .global-ad-board-heading{display:flex!important;visibility:visible!important}
 .global-ad-board{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;width:100%!important;max-width:none!important;height:380px!important;min-height:380px!important;overflow:hidden!important}
