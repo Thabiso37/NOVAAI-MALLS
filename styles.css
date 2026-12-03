@@ -1690,3 +1690,25 @@ body.mall-photo-lightbox-open{overflow:hidden}
     padding-bottom:42px!important;
   }
 }
+
+
+/* Final storefront identity-panel expansion: target the opened store page directly. */
+#mallDetailContent .market-style-store > .market-style-identity{
+  box-sizing:border-box!important;
+  min-height:160px!important;
+  padding:26px 24px 34px!important;
+  align-items:center!important;
+}
+#mallDetailContent .market-style-store > .market-style-identity .market-style-store-logo{
+  width:98px!important;height:98px!important;flex-basis:98px!important;
+}
+@media(max-width:560px){
+  #mallDetailContent .market-style-store > .market-style-identity{
+    min-height:132px!important;
+    padding:20px 16px 28px!important;
+    gap:13px!important;
+  }
+  #mallDetailContent .market-style-store > .market-style-identity .market-style-store-logo{
+    width:76px!important;height:76px!important;flex-basis:76px!important;
+  }
+}
