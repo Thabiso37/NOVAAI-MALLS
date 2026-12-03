@@ -441,4 +441,5 @@ $("#createProductForm").addEventListener("submit",async e=>{
 // Seller auth refreshes explicitly on page load, sign-in and sign-out to prevent duplicate layout updates during scrolling.
 $("#year").textContent=new Date().getFullYear();
 setFooterAdPlacement("footer1");
+ document.addEventListener("novaaimalls:show-directory",()=>{if(!mallGrid.children.length)renderMalls(search?.value||"");});
  loadMallDestinations().then(async()=>{const sharedStoreId=new URLSearchParams(window.location.search).get("store");if(!sharedStoreId||!db)return;const {data:sharedStore}=await db.from("stores").select("id,mall_slug").eq("id",sharedStoreId).eq("status","approved").maybeSingle();if(sharedStore&&malls.some(m=>m.id===sharedStore.mall_slug)){await openMall(sharedStore.mall_slug);await openStore(sharedStore.id)}});setAuthMode("login");
