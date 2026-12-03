@@ -3,8 +3,8 @@ const SUPABASE_PUBLISHABLE_KEY="sb_publishable__p7FH1vEdQH8SYKczGO4Xg_sqQ2eO0A";
 let db=null;
 try{if(window.supabase?.createClient){const sellerAuthPage=document.body.classList.contains("seller-standalone");db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,sellerAuthPage?{auth:{storageKey:"novaai_malls_seller_auth"}}:{auth:{storageKey:"novaai_malls_public_auth"}})}}catch(error){console.warn("NOVAAI MALLS connection is unavailable:",error)}
 let malls=[
- {id:"vaal-on-mall",name:"Vaal on Mall",city:"Vanderbijlpark",province:"Gauteng",logo:"assets/vaal-on-mall.svg",description:"A digital shopping destination for independent businesses across the Vaal."},
- {id:"botshabelo-on-mall",name:"Botshabelo on Mall",city:"Botshabelo",province:"Free State",logo:"assets/botshabelo-on-mall.svg",description:"A digital shopping destination connecting shoppers with independent local sellers."}
+ {id:"vaal-on-mall",name:"Vaal on Mall",city:"Vanderbijlpark",province:"Gauteng",communities:["Vanderbijlpark","Vereeniging","Sebokeng","Evaton","Sharpeville","Boipatong","Bophelong","Meyerton","Sasolburg","Zamdela","Three Rivers","Deneysville","Walkerville","De Deur","Henley on Klip","Vaal Oewer"],logo:"assets/vaal-on-mall.svg",description:"A digital shopping destination for independent businesses across the Vaal."},
+ {id:"botshabelo-on-mall",name:"Botshabelo on Mall",city:"Botshabelo",province:"Free State",communities:[],logo:"assets/botshabelo-on-mall.svg",description:"A digital shopping destination connecting shoppers with independent local sellers."}
 ];
 const $=s=>document.querySelector(s);
 function isClothingCategory(category){return /fashion|clothing|apparel/i.test(String(category||""))}
@@ -16,27 +16,44 @@ const slugify=value=>value.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").repla
 function setFeedback(id,msg,isError=false){const el=$("#"+id);el.textContent=msg;el.classList.toggle("error",isError)}
 async function loadMallDestinations(){
  if(!db){renderMalls();return}
- const {data,error}=await db.from("mall_destinations").select("slug,name,city,province,image_url").eq("is_active",true).order("name");
+ const {data,error}=await db.from("mall_destinations").select("slug,name,city,province,image_url,communities").eq("is_active",true).order("name");
  if(error){console.warn("Could not load mall destinations:",error);renderMalls();return}
  const logos={"vaal-on-mall":"assets/vaal-on-mall.svg","botshabelo-on-mall":"assets/botshabelo-on-mall.svg"};
  // Keep the built-in mall destinations visible if the public Data API returns
  // an empty result (for example, when an anonymous SELECT policy is missing).
  // Only replace the defaults when the database actually returns active rows.
  if(Array.isArray(data)&&data.length){
-  malls=data.map(m=>({id:m.slug,name:m.name,city:m.city,province:m.province,image_url:m.image_url||null,logo:logos[m.slug]||"assets/favicon.svg",description:"A NOVAAI digital shopping destination for independent sellers."}));
+  malls=data.map(m=>({id:m.slug,name:m.name,city:m.city,province:m.province,communities:Array.isArray(m.communities)?m.communities:[],image_url:m.image_url||null,logo:logos[m.slug]||"assets/favicon.svg",description:m.slug==="vaal-on-mall"?"A digital shopping destination for independent businesses across the Vaal.":"A NOVAAI digital shopping destination for independent sellers."}));
+ }
+ const mallSelect=$("#storeMall");
+ if(mallSelect){
+  const selected=mallSelect.value;
+  mallSelect.innerHTML=malls.map(m=>'<option value="'+escapeHtml(m.id)+'">'+escapeHtml(m.name)+'</option>').join("");
+  if(malls.some(m=>m.id===selected))mallSelect.value=selected;
+  syncStoreCommunityOptions();
  }
  renderMalls();
+}
+function syncStoreCommunityOptions(){
+ const mallSelect=$("#storeMall"),communitySelect=$("#storeCommunity");
+ if(!mallSelect||!communitySelect)return;
+ const mall=malls.find(m=>m.id===mallSelect.value);
+ const communities=mall?.communities||[];
+ communitySelect.innerHTML='<option value="">Choose your community</option>'+communities.map(name=>'<option value="'+escapeHtml(name)+'">'+escapeHtml(name)+'</option>').join("");
+ communitySelect.disabled=!communities.length;
+ if(!communities.length)communitySelect.innerHTML='<option value="">Community options coming soon</option>';
 }
 let activeNearbySearch=null;
 function normalizeNearbyPlace(value){return String(value||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("en-ZA").replace(/\\s+/g," ").trim()}
 function renderMalls(query=""){
  const filtered=malls.filter(m=>{
-  const textMatch=(m.name+" "+m.city+" "+m.province).toLowerCase().includes(query.toLowerCase());
+  const textMatch=(m.name+" "+m.city+" "+m.province+" "+(m.communities||[]).join(" ")).toLowerCase().includes(query.toLowerCase());
   if(!textMatch)return false;
   if(!activeNearbySearch)return true;
   const cityMatch=normalizeNearbyPlace(m.city)===activeNearbySearch.city;
+  const communityMatch=(m.communities||[]).some(name=>normalizeNearbyPlace(name)===activeNearbySearch.city);
   const provinceMatch=!activeNearbySearch.province||normalizeNearbyPlace(m.province)===activeNearbySearch.province;
-  return cityMatch&&provinceMatch;
+  return (cityMatch||communityMatch)&&provinceMatch;
  });
  $("#mallCount").textContent=filtered.length+" destination"+(filtered.length===1?"":"s");
  mallGrid.innerHTML=filtered.length?filtered.map((m,i)=>`<article class="mall-card" data-mall="${m.id}" tabindex="0" role="button" aria-label="Enter ${m.name}">${m.image_url?`<div class="mall-card-art mall-art-${i+1}"><img class="mall-front-photo" src="${escapeHtml(m.image_url)}" alt="${escapeHtml(m.name)} mall front photo" loading="lazy"></div>`:`<div class="mall-card-art mall-art-${i+1}" aria-hidden="true"><div class="mall-card-sky"></div><div class="mall-card-building"><div class="mall-card-roof"></div><div class="mall-card-glass"></div><div class="mall-card-entrance"></div><div class="mall-card-light"></div></div><div class="mall-card-palms"><i></i><i></i></div><span class="mall-card-art-label">NOVAAI DIGITAL DESTINATION</span></div>`}<div class="mall-card-footer"><span class="mall-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.4 13H5.4L4 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></span><div class="mall-card-info"><h3>${escapeHtml(m.name)}</h3><span>${escapeHtml(m.city)} · ${escapeHtml(m.province)}</span><p>${i===0?"Shop local. Shop smart.":"More choice. Better shopping."}</p></div></div></article>`).join(""):'<div class="empty-state">No destinations match your search.</div>';
@@ -148,12 +165,12 @@ async function openMall(id){
  $("#mallDetailPage").hidden=false;
  window.scrollTo({top:0,left:0,behavior:"instant"});
  const page=$("#mallDetailContent");
- page.innerHTML='<button type="button" class="mall-page-back" id="backToMallList">← All malls</button><div class="mall-page-hero"><section class="mall-advertising-section mall-advertising-hero" aria-label="Mall advertising"><div class="mall-ad-display" id="mallAdvertisingBoard"><div class="mall-ad-empty"><span>✦</span><b>Advertising space</b><small>Featured promotions will appear here.</small></div></div></section><div class="mall-page-title"><img src="'+mall.logo+'" alt=""><div><p class="eyebrow">'+escapeHtml(mall.city.toUpperCase())+' · '+escapeHtml(mall.province.toUpperCase())+'</p><h1>'+escapeHtml(mall.name)+'</h1><p>'+escapeHtml(mall.description)+'</p></div></div></div><div class="mall-page-directory"><div class="mall-store-list" id="liveStoreGrid"><p class="directory-loading">Loading stores…</p></div></div>';
+ page.innerHTML='<button type="button" class="mall-page-back" id="backToMallList">← All malls</button><div class="mall-page-hero"><section class="mall-advertising-section mall-advertising-hero" aria-label="Mall advertising"><div class="mall-ad-display" id="mallAdvertisingBoard"><div class="mall-ad-empty"><span>✦</span><b>Advertising space</b><small>Featured promotions will appear here.</small></div></div></section><div class="mall-page-title"><img src="'+mall.logo+'" alt=""><div><p class="eyebrow">'+escapeHtml(mall.city.toUpperCase())+' · '+escapeHtml(mall.province.toUpperCase())+'</p><h1>'+escapeHtml(mall.name)+'</h1><p>'+escapeHtml(mall.description)+'</p><div class="mall-community-area"><strong>Serving the Vaal region</strong><div class="mall-community-chips">'+(mall.communities||[]).map(name=>'<span>'+escapeHtml(name)+'</span>').join("")+'</div></div></div></div><div class="mall-page-directory"><div class="mall-store-list" id="liveStoreGrid"><p class="directory-loading">Loading stores…</p></div></div>';
  $("#backToMallList").addEventListener("click",showMallListing);
  loadMallAdvertisingBoard(id,$("#mallAdvertisingBoard"));
 
  if(!db){$("#liveStoreGrid").innerHTML='<p class="directory-loading">The store directory is reconnecting. Please try again shortly.</p>';return}
- const {data:stores,error}=await db.from("stores").select("id,name,slug,description,logo_url").eq("mall_slug",id).eq("status","approved").order("created_at",{ascending:false});
+ const {data:stores,error}=await db.from("stores").select("id,name,slug,description,logo_url,community_name").eq("mall_slug",id).eq("status","approved").order("created_at",{ascending:false});
  if(currentMallId!==id||$("#mallDetailPage").hidden)return;
  const grid=$("#liveStoreGrid");
  if(error){grid.innerHTML='<p class="directory-loading">Store directory is temporarily unavailable. Please try again.</p>';$("#storeCount").textContent="";return}
@@ -164,7 +181,7 @@ async function openMall(id){
  if(mallProductsError)console.warn("Mall product previews could not be loaded:",mallProductsError.message);
  const productsByStore={};
  (mallProducts||[]).forEach(p=>{(productsByStore[p.store_id] ||= []).push(p)});
- grid.innerHTML=stores.map(s=>'<button class="mall-store-card" type="button" data-store="'+s.id+'" aria-label="Open '+escapeHtml(s.name)+' storefront"><span class="mall-store-picture-tile">'+(s.logo_url?'<img loading="lazy" src="'+escapeHtml(s.logo_url)+'" alt="">':'<span class="mall-store-picture-fallback" aria-hidden="true"></span>')+'</span><span class="mall-store-name">'+escapeHtml(s.name)+' store'+'</span><span class="mall-store-description">'+escapeHtml((s.description||"").trim().split(/\s+/).slice(0,25).join(" "))+'</span></button>').join("");
+ grid.innerHTML=stores.map(s=>'<button class="mall-store-card" type="button" data-store="'+s.id+'" aria-label="Open '+escapeHtml(s.name)+' storefront"><span class="mall-store-picture-tile">'+(s.logo_url?'<img loading="lazy" src="'+escapeHtml(s.logo_url)+'" alt="">':'<span class="mall-store-picture-fallback" aria-hidden="true"></span>')+'</span><span class="mall-store-name">'+escapeHtml(s.name)+' store'+'</span>'+(s.community_name?'<span class="mall-store-community">'+escapeHtml(s.community_name)+'</span>':'')+'<span class="mall-store-description">'+escapeHtml((s.description||"").trim().split(/\s+/).slice(0,25).join(" "))+'</span></button>').join("");
  grid.querySelectorAll("[data-store]").forEach(btn=>btn.addEventListener("click",()=>openStore(btn.dataset.store)));
 }
 async function openStore(storeId){
@@ -333,9 +350,10 @@ $("#mallSearch")?.addEventListener("input",()=>renderMalls(search.value.trim()))
 // Guard those optional elements so their absence cannot stop seller auth setup.
 const nearbyToggle=$("#mallNearbyToggle"),nearbyPanel=$("#mallNearbyPanel"),nearbyCity=$("#mallNearbyCity"),nearbyProvince=$("#mallNearbyProvince"),nearbySearch=$("#mallNearbySearch"),nearbyClear=$("#mallNearbyClear"),nearbyStatus=$("#mallNearbyStatus");
 nearbyToggle?.addEventListener("click",()=>{const open=nearbyPanel.hidden;nearbyPanel.hidden=!open;nearbyToggle.setAttribute("aria-expanded",String(open));if(open)nearbyCity.focus()});
-nearbySearch?.addEventListener("click",()=>{const city=normalizeNearbyPlace(nearbyCity.value),province=normalizeNearbyPlace(nearbyProvince.value);if(!city){nearbyStatus.textContent="Enter a town or city first. Nearby search needs a city to match mall destinations.";return}activeNearbySearch={city,province};renderMalls(search.value.trim());const count=malls.filter(m=>normalizeNearbyPlace(m.city)===city&&(!province||normalizeNearbyPlace(m.province)===province)).length;nearbyStatus.textContent=count?count+" mall destination(s) found in "+nearbyCity.value.trim()+". Only exact city matches are shown.":"No mall destinations are listed in that city. Try another town or city.";});
+nearbySearch?.addEventListener("click",()=>{const city=normalizeNearbyPlace(nearbyCity.value),province=normalizeNearbyPlace(nearbyProvince.value);if(!city){nearbyStatus.textContent="Enter a town or city first. Nearby search needs a city to match mall destinations.";return}activeNearbySearch={city,province};renderMalls(search.value.trim());const matches=malls.filter(m=>(normalizeNearbyPlace(m.city)===city||(m.communities||[]).some(name=>normalizeNearbyPlace(name)===city))&&(!province||normalizeNearbyPlace(m.province)===province));const count=matches.length;nearbyStatus.textContent=count?matches.map(m=>m.name).join(", ")+" serves "+nearbyCity.value.trim()+".":"No mall destination currently lists "+nearbyCity.value.trim()+". Try another community or town.";});
 nearbyClear?.addEventListener("click",()=>{activeNearbySearch=null;nearbyCity.value="";nearbyProvince.value="";nearbyStatus.textContent="Nearby filter cleared. Showing all mall destinations.";renderMalls(search.value.trim())});
 nearbyCity?.addEventListener("keydown",e=>{if(e.key==="Enter")nearbySearch.click()});
+if($("#storeCommunity"))syncStoreCommunityOptions();
 nearbyProvince?.addEventListener("change",()=>{if(activeNearbySearch)nearbySearch.click()});
 mallGrid.addEventListener("click",e=>{const card=e.target.closest("[data-mall]");if(card)openMall(card.dataset.mall)});
 mallGrid.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-mall]")){e.preventDefault();openMall(e.target.dataset.mall)}});
@@ -382,6 +400,7 @@ $("#sellerAuthForm").addEventListener("submit",async e=>{
  }
 });
 $("#sellerSignOut").addEventListener("click",async()=>{await db.auth.signOut();currentUser=null;await refreshAuth();setAuthMode("login")});
+$("#storeMall")?.addEventListener("change",syncStoreCommunityOptions);
 $("#storeName").addEventListener("input",()=>{if(!$("#storeSlug").dataset.edited)$("#storeSlug").value=slugify($("#storeName").value)});
 $("#storeSlug").addEventListener("input",()=>{$("#storeSlug").dataset.edited="1";$("#storeSlug").value=slugify($("#storeSlug").value)});
 $("#storeDescription").addEventListener("input",e=>{const words=e.target.value.trim().split(/\s+/).filter(Boolean);if(words.length>25)e.target.value=words.slice(0,25).join(" ")});
@@ -389,7 +408,7 @@ $("#createStoreForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!currentUser)return;setFeedback("storeFeedback","Submitting storefront…");
  try{
   const logo_url=await uploadAsset($("#storeLogo").files[0]);
-  const payload={mall_slug:$("#storeMall").value,owner_id:currentUser.id,name:$("#storeName").value.trim(),slug:slugify($("#storeSlug").value),description:$("#storeDescription").value.trim().split(/\s+/).slice(0,25).join(" "),logo_url,phone_number:$("#newStorePhone").value.trim()||null,whatsapp_number:$("#newStoreWhatsapp").value.trim()||null,store_background_color:$("#newStoreBackgroundColor").value||"#ffffff",status:"pending"};
+  const payload={mall_slug:$("#storeMall").value,community_name:$("#storeCommunity").value||null,owner_id:currentUser.id,name:$("#storeName").value.trim(),slug:slugify($("#storeSlug").value),description:$("#storeDescription").value.trim().split(/\s+/).slice(0,25).join(" "),logo_url,phone_number:$("#newStorePhone").value.trim()||null,whatsapp_number:$("#newStoreWhatsapp").value.trim()||null,store_background_color:$("#newStoreBackgroundColor").value||"#ffffff",status:"pending"};
   const {error}=await db.from("stores").insert(payload);if(error)throw error;
   e.target.reset();$("#storeSlug").dataset.edited="";setFeedback("storeFeedback","Storefront submitted for review. It will appear in the mall after approval.");await loadSellerDashboard();
  }catch(err){setFeedback("storeFeedback",err.message||"Could not submit storefront.",true)}
