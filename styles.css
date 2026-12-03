@@ -979,3 +979,16 @@ body.mall-photo-lightbox-open{overflow:hidden}
  .seller-standalone .seller-panel h3,.seller-standalone .seller-records h3{font-size:18px}
  .seller-standalone .seller-contact-panel,.seller-standalone .seller-records{margin-top:15px}
 }
+
+
+/* Click-through seller home tiles and focused detail panels */
+.seller-dashboard-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+.seller-menu-card{position:relative;display:grid;grid-template-columns:54px 1fr 20px;grid-template-rows:auto auto;align-items:center;column-gap:14px;min-height:112px;padding:20px;text-align:left;border:1px solid #d7e5f2;border-radius:16px;background:linear-gradient(135deg,#fff,#f5f9ff);box-shadow:0 9px 24px #12395b0d;color:#163957;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+.seller-menu-card:hover,.seller-menu-card:focus-visible{transform:translateY(-2px);border-color:#8db9e5;box-shadow:0 13px 28px #12395b16;outline:none}
+.seller-menu-icon{grid-row:1/3;width:50px;height:50px;display:grid;place-items:center;border-radius:13px;background:#eaf4ff;color:#1769d2;font-size:25px;font-weight:700}
+.seller-menu-card b{align-self:end;font:800 14px Manrope;color:#123451}
+.seller-menu-card small{align-self:start;margin-top:5px;color:#75889d;font:500 11px/1.45 Manrope}
+.seller-menu-arrow{grid-column:3;grid-row:1/3;color:#2877c8;font-size:28px}
+.seller-view-back{margin:0 0 16px;padding:11px 15px;border:1px solid #d4e2ef;border-radius:9px;background:#fff;color:#31536f;font:700 12px Manrope;cursor:pointer}
+.seller-view[hidden],.seller-dashboard-menu[hidden]{display:none!important}
+@media(max-width:560px){.seller-dashboard-menu{grid-template-columns:1fr;gap:12px;margin:18px 0}.seller-menu-card{min-height:94px;padding:16px;grid-template-columns:48px 1fr 18px}.seller-menu-icon{width:44px;height:44px}}
