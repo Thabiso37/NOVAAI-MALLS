@@ -317,7 +317,7 @@ $("#sellerAuthForm").addEventListener("submit",async e=>{
    if(!display_name){setFeedback("sellerAuthFeedback","Enter your contact name.",true);return}
    result=await db.auth.signUp({email,password,options:{data:{display_name,account_type:"seller"},emailRedirectTo:window.location.origin+window.location.pathname}});
    if(result.error)throw result.error;
-   if(!result.data.session){setFeedback("sellerAuthFeedback","Account created. Check your email to confirm your address, then sign in.");return}
+   if(!result?.data?.session){setFeedback("sellerAuthFeedback","Account created. Check your email to confirm your address, then sign in.");return}
   }else{
    result=await db.auth.signInWithPassword({email,password});
    if(result.error)throw result.error;
@@ -325,8 +325,13 @@ $("#sellerAuthForm").addEventListener("submit",async e=>{
   // A successful login made on this dedicated seller page is an explicit
   // request to use the account as a seller. Provision legacy accounts too,
   // so accounts created before seller/public auth separation can enter.
-  const signedInUser=result.data.user;
-  if(!signedInUser)throw new Error("Sign-in succeeded but no user session was returned. Please try again.");
+  let signedInUser=result?.data?.user||result?.data?.session?.user||null;
+  if(!signedInUser){
+   const sessionResult=await db.auth.getSession();
+   if(sessionResult?.error)throw sessionResult.error;
+   signedInUser=sessionResult?.data?.session?.user||null;
+  }
+  if(!signedInUser)throw new Error("Authentication returned no user session. Please check your email confirmation and try signing in again.");
   const displayName=String(signedInUser.user_metadata?.display_name||email.split("@")[0]).slice(0,80);
   const {error:profileError}=await db.from("seller_profiles").upsert({id:signedInUser.id,display_name:displayName},{onConflict:"id"});
   if(profileError)throw profileError;
