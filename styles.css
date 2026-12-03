@@ -1577,3 +1577,9 @@ body.mall-photo-lightbox-open{overflow:hidden}
  #mallDetailContent .mall-store-description{min-height:38.88px}
  #mallDetailContent .mall-store-card-bottom{padding-top:11.52px}
 }
+
+
+/* Recovery storefront product cards remain tappable and open full product details */
+.market-style-product-card{display:block;width:100%;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer;appearance:none;-webkit-appearance:none}
+.market-style-product-card:focus-visible{outline:3px solid #2478e8;outline-offset:3px}
+.market-style-product-info em{margin-top:5px;color:#1769d2;font-size:11px;font-style:normal;font-weight:800}
