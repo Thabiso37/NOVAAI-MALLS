@@ -87,41 +87,37 @@ function enterProduct(product,store,mall){
  else if(digits.length===9&&/^[678]/.test(digits))digits="27"+digits;
  const wa=digits?"https://wa.me/"+digits+"?text="+encodeURIComponent("Hi, I am interested in "+(product.name||"your product")+" on NOVAAI MALLS."):"";
  const photos=Array.isArray(product.image_urls)&&product.image_urls.length?product.image_urls.slice(0,5):(product.image_url?[product.image_url]:[]);
- content.innerHTML='<button type="button" class="mall-page-back" id="fallbackProductBack">← Back to store</button>'+
+ content.innerHTML=
  '<section class="mall-product-detail"><div class="mall-product-detail-photo">'+(photos[0]?'<img class="mall-main-product-photo" src="'+safe(photos[0])+'" alt="'+safe(product.name||"Product photo")+'">':'<div class="market-style-product-placeholder">N</div>')+'</div>'+
  '<div class="mall-product-detail-content"><p class="mall-product-category">'+safe(product.category||"GENERAL")+'</p><h1>'+safe(product.name||"Product")+'</h1><div class="mall-product-price-row"><div class="mall-product-detail-price">'+money+'</div><span class="mall-product-availability">Ask seller</span></div>'+
  '<section class="mall-product-description"><h2>Product information</h2><p>'+safe(product.description||"The seller has not supplied a product description.")+'</p></section>'+
  '<section class="mall-product-seller"><div class="mall-seller-identity"><span class="mall-seller-avatar">'+safe((store.name||"S").trim().charAt(0).toUpperCase())+'</span><div><h2>'+safe(store.name)+'</h2><p class="mall-approved-label">APPROVED SELLER</p></div></div><p class="mall-product-seller-note">Contact the seller directly about this product.</p><div class="mall-product-contact">'+(phone?'<a class="mall-product-contact-button mall-call-button" href="tel:'+safe(phone.replace(/[^+\\d]/g,""))+'">Call Seller</a>':'')+(wa?'<a class="mall-product-contact-button mall-whatsapp-button" href="'+wa+'" target="_blank" rel="noopener noreferrer">WhatsApp Seller</a>':'')+((!phone&&!wa)?'<p class="mall-no-contact">Seller contact details have not been added yet.</p>':'')+'</div></section></div></section>'+
  (photos.length>1?'<div class="mall-product-gallery">'+photos.map((url,i)=>'<button type="button" class="mall-product-thumb '+(i===0?'active':'')+'" data-photo="'+i+'"><img src="'+safe(url)+'" alt="'+safe(product.name||"Product")+' photo '+(i+1)+'"></button>').join("")+'</div>':'');
- $("fallbackProductBack")?.addEventListener("click",back);
  content.querySelectorAll("[data-photo]").forEach(button=>button.addEventListener("click",()=>{const main=content.querySelector(".mall-main-product-photo");if(main)main.src=photos[Number(button.dataset.photo)];content.querySelectorAll("[data-photo]").forEach(b=>b.classList.toggle("active",b===button));}));
  window.scrollTo({top:0,left:0,behavior:"instant"});
 }
 async function enterStore(storeId,mall){
  const content=$("mallDetailContent");if(!content)return;
  const back=()=>enterMall(mall);
- content.innerHTML='<button type="button" class="mall-page-back" id="fallbackStoreBack">← Back to stores</button><p class="directory-loading">Opening storefront…</p>';
+ content.innerHTML='<p class="directory-loading">Opening storefront…</p>';
  window.scrollTo({top:0,left:0,behavior:"instant"});
- $("fallbackStoreBack")?.addEventListener("click",back);
  try{
   const list=await rows("stores?select=id,name,slug,description,logo_url,store_banner_url,phone_number,whatsapp_number,store_background_color&id=eq."+encodeURIComponent(storeId)+"&status=eq.approved");
   const store=list[0];
-  if(!store){content.innerHTML='<button type="button" class="mall-page-back" id="fallbackStoreBack">← Back to stores</button><p class="directory-loading">This storefront is unavailable.</p>';$("fallbackStoreBack")?.addEventListener("click",back);return;}
+  if(!store){content.innerHTML='<p class="directory-loading">This storefront is unavailable.</p>';return;}
   const products=await rows("products?select=id,name,description,price,image_url,image_urls,size_variants,category&store_id=eq."+encodeURIComponent(storeId)+"&status=eq.approved&order=created_at.desc");
   const background=/^#[0-9a-f]{6}$/i.test(store.store_background_color||"")?store.store_background_color:"#ffffff";
   const banner=store.store_banner_url||store.logo_url;
-  content.innerHTML='<button type="button" class="mall-page-back" id="fallbackStoreBack">← Back to stores</button>'+
+  content.innerHTML=
    '<section class="market-style-store" style="--store-background:'+background+';--store-text:#172b49;--store-muted:#64748b;">'+
    '<div class="market-style-banner">'+(banner?'<img src="'+safe(banner)+'" alt="'+safe(store.name)+' storefront banner">':'<span class="market-style-monogram">'+safe((store.name||"S").slice(0,1).toUpperCase())+'</span>')+'</div>'+
    '<div class="market-style-identity"><div class="market-style-store-logo">'+(store.logo_url?'<img src="'+safe(store.logo_url)+'" alt="">':'<span>'+safe((store.name||"S").slice(0,1).toUpperCase())+'</span>')+'</div><div class="market-style-store-info"><p class="eyebrow">INDEPENDENT STOREFRONT</p><h1>'+safe(store.name)+'</h1><p>'+safe(store.description||"Browse products from this independent seller.")+'</p><div class="market-style-store-meta"><span>✦ Approved store</span><span>'+products.length+' product'+(products.length===1?"":"s")+'</span></div></div></div>'+
    '<div class="market-style-products-head"><div><p class="eyebrow">SHOP THE COLLECTION</p><h2>Products from this Store</h2></div><span>'+products.length+' available</span></div>'+
    '<div class="market-style-product-grid">'+(products.length?products.map(p=>'<button type="button" class="market-style-product-card mall-product-open" data-product="'+safe(p.id)+'" aria-label="View '+safe(p.name||"product")+'">'+(p.image_url?'<img loading="lazy" src="'+safe(p.image_url)+'" alt="'+safe(p.name)+'">':'<div class="market-style-product-placeholder">N</div>')+'<span class="market-style-product-info"><small>'+safe(p.category||"General")+'</small><b>'+safe(p.name||"Product")+'</b><span class="mall-product-short-description">'+safe(p.description||"")+'</span><strong>R '+Number(p.price||0).toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2})+'</strong><em>View product →</em></span></button>').join(""):'<div class="market-style-empty"><b>No products available yet</b><p>This store has not published approved products. Check back soon.</p></div>')+'</div></section>';
-  $("fallbackStoreBack")?.addEventListener("click",back);
   content.querySelectorAll("[data-product]").forEach(button=>button.addEventListener("click",()=>{const selected=products.find(p=>String(p.id)===button.dataset.product);if(selected)enterProduct(selected,store,mall);}));
  }catch(err){
   console.error("Storefront recovery:",err);
-  content.innerHTML='<button type="button" class="mall-page-back" id="fallbackStoreBack">← Back to stores</button><p class="directory-loading">The storefront could not load right now. Please try again.</p>';
-  $("fallbackStoreBack")?.addEventListener("click",back);
+  content.innerHTML='<p class="directory-loading">The storefront could not load right now. Please try again.</p>';
  }
 }
 async function enterMall(mall){
