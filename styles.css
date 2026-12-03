@@ -1333,3 +1333,34 @@ body.mall-photo-lightbox-open{overflow:hidden}
  margin:0!important;padding:28px clamp(16px,4vw,40px) calc(88px + env(safe-area-inset-bottom,0px))!important;
  border-left:0!important;border-right:0!important;border-radius:0!important;
 }
+
+/* Storefront products: keep each product card comfortably inset from the screen edges. */
+#mallApp:has(#mallDetailPage:not([hidden]) .market-style-store) .market-style-product-grid{
+ box-sizing:border-box!important;
+ width:100%!important;
+ max-width:1180px!important;
+ margin:0 auto!important;
+ padding:0 clamp(12px,3.5vw,28px)!important;
+ gap:12px!important;
+}
+#mallApp:has(#mallDetailPage:not([hidden]) .market-style-store) .market-style-product-card{
+ box-sizing:border-box!important;
+ min-width:0!important;
+ margin:0!important;
+ border:1px solid #e3e8f0!important;
+ border-radius:14px!important;
+ background:#fff!important;
+ box-shadow:0 4px 14px rgba(16,40,75,.08)!important;
+ overflow:hidden!important;
+}
+#mallApp:has(#mallDetailPage:not([hidden]) .market-style-store) .market-style-product-card:active{
+ transform:translateY(1px);
+}
+@media(max-width:560px){
+ #mallApp:has(#mallDetailPage:not([hidden]) .market-style-store) .market-style-product-grid{
+  padding-left:12px!important;padding-right:12px!important;gap:10px!important;
+ }
+ #mallApp:has(#mallDetailPage:not([hidden]) .market-style-store) .market-style-product-card{
+  border-radius:12px!important;
+ }
+}
