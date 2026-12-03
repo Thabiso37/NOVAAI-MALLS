@@ -1523,7 +1523,7 @@ body.mall-photo-lightbox-open{overflow:hidden}
 #mallDetailContent .mall-store-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1180px;margin:0 auto}
 #mallDetailContent .mall-store-card{display:flex;flex-direction:column;min-width:0;width:100%;padding:0;overflow:hidden;text-align:left;border:1px solid #dce5f2;border-radius:22px;background:linear-gradient(180deg,#fff 0%,#f8faff 100%);box-shadow:0 8px 24px rgba(13,39,82,.10);color:#10264b;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
 #mallDetailContent .mall-store-card:hover{transform:translateY(-4px);border-color:#9bbcf3;box-shadow:0 16px 34px rgba(13,39,82,.16)}
-#mallDetailContent .mall-store-card .mall-store-picture-tile{display:block;position:relative;width:100%;height:clamp(189px,24.7vw,286px);aspect-ratio:auto;overflow:hidden;border:0;border-radius:0;background:linear-gradient(135deg,#10264b,#2464c5);box-shadow:none}
+#mallDetailContent .mall-store-card .mall-store-picture-tile{display:block;position:relative;width:100%;height:clamp(246px,32.1vw,372px)!important;min-height:246px;aspect-ratio:auto;overflow:hidden;border:0;border-radius:0;background:linear-gradient(135deg,#10264b,#2464c5);box-shadow:none}
 #mallDetailContent .mall-store-card .mall-store-picture-tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
 #mallDetailContent .mall-store-card:hover .mall-store-picture-tile img{transform:scale(1.035)}
 #mallDetailContent .mall-store-card-content{display:flex;flex:1;flex-direction:column;gap:10px;padding:0 15px 15px}
@@ -1543,7 +1543,7 @@ body.mall-photo-lightbox-open{overflow:hidden}
 @media(max-width:650px){
  #mallDetailContent .mall-store-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  #mallDetailContent .mall-store-card{border-radius:15px}
- #mallDetailContent .mall-store-card .mall-store-picture-tile{height:clamp(137px,44vw,202px)}
+ #mallDetailContent .mall-store-card .mall-store-picture-tile{height:clamp(178px,57.2vw,263px)!important;min-height:178px}
  #mallDetailContent .mall-store-card-content{gap:8px;padding:0 9px 10px}
  #mallDetailContent .mall-store-card-identity{gap:7px;margin-top:-23px}
  #mallDetailContent .mall-store-card-logo{flex-basis:50px;width:50px;height:50px;border-width:3px}
