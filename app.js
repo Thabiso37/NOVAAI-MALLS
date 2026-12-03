@@ -79,6 +79,7 @@ async function openMall(id){
  $("#malls").hidden=true;
  $("#sellerArea").hidden=true;
  $("#mallDetailPage").hidden=false;
+ window.scrollTo({top:0,left:0,behavior:"instant"});
  const page=$("#mallDetailContent");
  page.innerHTML='<button type="button" class="mall-page-back" id="backToMallList">← All malls</button><div class="mall-page-hero"><section class="mall-advertising-section mall-advertising-hero" aria-label="Mall advertising"><div class="mall-ad-display" id="mallAdvertisingBoard"><div class="mall-ad-empty"><span>✦</span><b>Advertising space</b><small>Featured promotions will appear here.</small></div></div></section><div class="mall-page-title"><img src="'+mall.logo+'" alt=""><div><p class="eyebrow">'+escapeHtml(mall.city.toUpperCase())+' · '+escapeHtml(mall.province.toUpperCase())+'</p><h1>'+escapeHtml(mall.name)+'</h1><p>'+escapeHtml(mall.description)+'</p></div></div></div><div class="mall-page-directory"><div class="store-section-heading"><span class="directory-count" id="storeCount">Loading…</span></div><div class="mall-store-list" id="liveStoreGrid"><p class="directory-loading">Loading stores…</p></div></div>';
  $("#backToMallList").addEventListener("click",showMallListing);
