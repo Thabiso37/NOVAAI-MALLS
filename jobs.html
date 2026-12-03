@@ -39,6 +39,12 @@ body.gh-page{background:#f3f7fc;color:var(--gh-ink)}
 .gh-footnote{margin:18px 0;padding:14px 16px;border-left:4px solid #3277df;border-radius:10px;background:#eaf2ff;color:#31527e;font-size:12px;line-height:1.55}
 @media(max-width:850px){.gh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gh-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.gh-top{padding:12px 15px}.gh-links{gap:12px;font-size:11px}.gh-hero{margin:14px 12px 0;border-radius:20px}.gh-main{padding:0 12px}.gh-tools{grid-template-columns:1fr 1fr}.gh-tools input:first-child{grid-column:1/-1}.gh-grid{grid-template-columns:1fr}.gh-photo,.gh-photo img{height:210px}.gh-form{grid-template-columns:1fr}.gh-field.full,.gh-submit,.gh-status{grid-column:1}.gh-head{align-items:start;flex-direction:column}}
+
+.gh-detail-backdrop{position:fixed;inset:0;z-index:80;background:#071a3580;opacity:0;visibility:hidden;transition:.22s}.gh-detail-backdrop.open{opacity:1;visibility:visible}
+.gh-detail{position:fixed;z-index:81;inset:0 0 0 auto;width:min(520px,100%);height:100dvh;overflow:auto;background:#fff;box-shadow:-18px 0 55px #071a3530;transform:translateX(105%);transition:transform .26s ease;padding:0 0 28px}.gh-detail.open{transform:translateX(0)}
+.gh-detail-top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#fff;border-bottom:1px solid #e8eef6}.gh-detail-top strong{font:800 14px Manrope;color:#10264b}.gh-detail-close{width:38px;height:38px;border:0;border-radius:50%;background:#edf2f8;color:#17345d;font-size:24px;cursor:pointer}
+.gh-detail-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#eaf1fa}.gh-detail-gallery img{width:100%;height:300px;flex:0 0 100%;object-fit:cover;scroll-snap-align:start}.gh-detail-content{padding:22px}.gh-detail-content h2{font:900 28px/1.15 Manrope;margin:12px 0 5px;color:#10264b}.gh-detail-owner{font-weight:700;color:#60728a}.gh-detail-place{margin:14px 0;padding:12px;border-radius:12px;background:#eef5ff;color:#24558f;font-size:13px;font-weight:800}.gh-detail-description{white-space:pre-wrap;line-height:1.7;color:#53657d;font-size:14px}.gh-detail-actions{display:flex;gap:10px;margin-top:20px}.gh-detail-actions a{flex:1;text-align:center;padding:13px;border-radius:11px;background:#1769df;color:#fff;font-size:13px;font-weight:900}.gh-detail-actions a.alt{background:#eaf2ff;color:#1760bf}.gh-card{cursor:pointer;transition:transform .18s,box-shadow .18s}.gh-card:hover,.gh-card:focus-visible{transform:translateY(-3px);box-shadow:0 14px 30px #102b5018;outline:2px solid #8bbaff;outline-offset:2px}
+@media(max-width:560px){.gh-detail-gallery img{height:250px}}
 </style></head>
 <body class="gh-page">
 <div class="gh-shell">
@@ -63,7 +69,9 @@ body.gh-page{background:#f3f7fc;color:var(--gh-ink)}
 <button class="gh-submit" id="ghSubmit" type="submit">Sign in to publish your skills</button><p class="gh-status" id="ghStatus" role="status"></p></form>
 <div class="gh-my-list" id="ghMyList" hidden><h3>Your submitted profiles</h3><div id="ghMine"></div></div></section>
 <p class="gh-footnote"><strong>Stay safe:</strong> Agree on the work and payment directly with the service provider. Do not post identity documents or private information in profile photos. NOVAAI MALLS reviews profiles before they appear publicly.</p>
-</main></div>
+</main>
+<div class="gh-detail-backdrop" id="ghDetailBackdrop"></div><aside class="gh-detail" id="ghDetail" role="dialog" aria-modal="true" aria-labelledby="ghDetailTitle" aria-hidden="true"><div class="gh-detail-top"><strong>Service provider details</strong><button class="gh-detail-close" id="ghDetailClose" type="button" aria-label="Close details">×</button></div><div id="ghDetailBody"></div></aside>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script>
 <script>
 (function(){
@@ -83,9 +91,17 @@ function render(){
  $("ghGrid").innerHTML=rows.map(x=>{
   const photos=(x.photo_urls||[]).map(u=>'<img src="'+esc(u)+'" alt="Completed work by '+esc(x.display_name)+'" loading="lazy">').join("");
   const phone=(x.phone_number||"").replace(/[^+\d]/g,""),wa=(x.whatsapp_number||"").replace(/\D/g,"");
-  return '<article class="gh-card"><div class="gh-photo">'+(photos||'<div style="min-width:100%;display:grid;place-items:center;color:#6f84a2;font-weight:800">Skills showcase</div>')+'</div><div class="gh-card-body"><span class="gh-category">'+esc(x.category)+'</span><h3>'+esc(x.service_title)+'</h3><div class="gh-person">'+esc(x.display_name)+'</div><div class="gh-location">⌖ '+esc(x.suburb)+', '+esc(x.city)+', '+esc(x.province)+'</div><p class="gh-desc">'+esc(x.description||"Contact this professional to learn more about their services.")+'</p><div class="gh-card-actions">'+(phone?'<a class="alt" href="tel:'+esc(phone)+'">Call</a>':"")+(wa?'<a href="https://wa.me/'+esc(wa)+'" target="_blank" rel="noopener">WhatsApp</a>':"")+'</div></div></article>';
+  return '<article class="gh-card" data-skill-id="'+esc(x.id)+'" tabindex="0" role="button" aria-label="View details for '+esc(x.service_title)+' by '+esc(x.display_name)+'"><div class="gh-photo">'+(photos||'<div style="min-width:100%;display:grid;place-items:center;color:#6f84a2;font-weight:800">Skills showcase</div>')+'</div><div class="gh-card-body"><span class="gh-category">'+esc(x.category)+'</span><h3>'+esc(x.service_title)+'</h3><div class="gh-person">'+esc(x.display_name)+'</div><div class="gh-location">⌖ '+esc(x.suburb)+', '+esc(x.city)+', '+esc(x.province)+'</div><p class="gh-desc">'+esc(x.description||"Contact this professional to learn more about their services.")+'</p><div class="gh-card-actions">'+(phone?'<a class="alt" href="tel:'+esc(phone)+'">Call</a>':"")+(wa?'<a href="https://wa.me/'+esc(wa)+'" target="_blank" rel="noopener">WhatsApp</a>':"")+'</div><div class="gh-hint" style="margin-top:12px">Tap to view full details →</div></div></article>';
  }).join("");
 }
+function openSkillDetails(id){
+ const x=listings.find(item=>item.id===id);if(!x)return;
+ const phone=(x.phone_number||"").replace(/[^+\\d]/g,""),wa=(x.whatsapp_number||"").replace(/\\D/g,"");
+ const gallery=(x.photo_urls||[]).map((url,i)=>'<img src="'+esc(url)+'" alt="Work photo '+(i+1)+' by '+esc(x.display_name)+'">').join("");
+ $("ghDetailBody").innerHTML=(gallery?'<div class="gh-detail-gallery">'+gallery+'</div>':'<div class="gh-detail-gallery" style="height:150px;display:grid;place-items:center;color:#6f84a2;font-weight:800">Skills showcase</div>')+'<div class="gh-detail-content"><span class="gh-category">'+esc(x.category)+'</span><h2 id="ghDetailTitle">'+esc(x.service_title)+'</h2><div class="gh-detail-owner">Offered by '+esc(x.display_name)+'</div><div class="gh-detail-place">⌖ '+esc(x.suburb)+', '+esc(x.city)+', '+esc(x.province)+'</div><h3>About this service</h3><p class="gh-detail-description">'+esc(x.description||"Contact this professional to learn more about their services.")+'</p><div class="gh-detail-actions">'+(phone?'<a class="alt" href="tel:'+esc(phone)+'">Call provider</a>':"")+(wa?'<a href="https://wa.me/'+esc(wa)+'" target="_blank" rel="noopener">Chat on WhatsApp</a>':"")+'</div></div>';
+ $("ghDetail").classList.add("open");$("ghDetail").setAttribute("aria-hidden","false");$("ghDetailBackdrop").classList.add("open");document.body.style.overflow="hidden";
+}
+function closeSkillDetails(){ $("ghDetail").classList.remove("open");$("ghDetail").setAttribute("aria-hidden","true");$("ghDetailBackdrop").classList.remove("open");document.body.style.overflow=""; }
 async function loadPublic(){
  if(!initClient())return;
  const {data,error}=await db.from("skill_service_listings").select("id,display_name,service_title,category,description,suburb,city,province,phone_number,whatsapp_number,photo_urls,created_at").eq("status","approved").order("created_at",{ascending:false});
@@ -107,6 +123,9 @@ async function checkSession(){
  db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;$("ghSubmit").textContent=user?"Publish my skills":"Sign in / create account to publish";if(user)refreshMine();});
 }
 $("ghCloseForm").addEventListener("click",()=>panel(false));
+$("ghGrid").addEventListener("click",e=>{if(e.target.closest("a"))return;const card=e.target.closest("[data-skill-id]");if(card)openSkillDetails(card.dataset.skillId);});
+$("ghGrid").addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const card=e.target.closest("[data-skill-id]");if(card){e.preventDefault();openSkillDetails(card.dataset.skillId);}});
+$("ghDetailClose").addEventListener("click",closeSkillDetails);$("ghDetailBackdrop").addEventListener("click",closeSkillDetails);document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSkillDetails();});
 ["ghSearch","ghCategory","ghProvince","ghSuburb"].forEach(id=>$(id).addEventListener(id==="ghSearch"||id==="ghSuburb"?"input":"change",render));
 $("ghForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!initClient())return;
