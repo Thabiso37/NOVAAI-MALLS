@@ -1208,3 +1208,37 @@ body.mall-photo-lightbox-open{overflow:hidden}
 
 /* Regional mall community coverage */
 .mall-community-area{margin-top:18px;max-width:760px}.mall-community-area>strong{display:block;margin-bottom:10px;color:var(--ink,#10284b);font-size:13px;letter-spacing:.04em}.mall-community-chips{display:flex;flex-wrap:wrap;gap:8px}.mall-community-chips span,.mall-store-community{display:inline-flex;align-items:center;border:1px solid #cce7f4;background:#effaff;color:#125b7a;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700}.mall-store-community{margin:5px 0 2px;width:max-content}
+
+
+/* Storefront view: show only the storefront followed immediately by its ad board.
+   Remove the generic brand footer and all oversized ad-board spacer heights. */
+#mallApp:has(#mallDetailPage:not([hidden]) .market-style-store)>footer{display:none!important}
+#mallApp:has(#mallDetailPage:not([hidden]) .market-style-store) #mallDetailPage{
+ min-height:0!important;height:auto!important;padding-bottom:0!important;margin-bottom:0!important
+}
+#mallApp:has(#mallDetailPage:not([hidden]) .market-style-store) #mallDetailContent{
+ padding-bottom:0!important;margin-bottom:0!important
+}
+#mallApp:has(#mallDetailPage:not([hidden]) .market-style-store) .market-style-store{
+ max-width:none!important;margin:0!important;padding-bottom:8px!important
+}
+#mallApp:has(#mallDetailPage:not([hidden]) .market-style-store) .market-style-product-grid{
+ padding-bottom:0!important;margin-bottom:0!important
+}
+#mallApp:has(#mallDetailPage:not([hidden]) .market-style-store) #footer2AdBoardSection{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:100%!important;margin:0!important;padding:0 0 calc(78px + env(safe-area-inset-bottom,0px))!important;
+ background:transparent!important
+}
+#mallApp:has(#mallDetailPage:not([hidden]) .market-style-store) #footer2AdBoardSection .global-ad-board{
+ width:100%!important;max-width:none!important;height:clamp(115px,24vw,190px)!important;
+ min-height:0!important;margin:0!important;border-radius:0!important;box-shadow:none!important
+}
+#mallApp:has(#mallDetailPage:not([hidden]) .market-style-store) #footer2AdBoardSection .global-ad-frame,
+#mallApp:has(#mallDetailPage:not([hidden]) .market-style-store) #footer2AdBoardSection .global-ad-link,
+#mallApp:has(#mallDetailPage:not([hidden]) .market-style-store) #footer2AdBoardSection .global-ad-empty{
+ width:100%!important;height:100%!important;min-height:0!important
+}
+#mallApp:has(#mallDetailPage:not([hidden]) .market-style-store) #footer2AdBoardSection .global-ad-media{
+ object-fit:contain!important;background:transparent!important
+}
