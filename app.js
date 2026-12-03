@@ -52,7 +52,15 @@ function renderMalls(query=""){
  mallGrid.innerHTML=filtered.length?filtered.map((m,i)=>`<article class="mall-card" data-mall="${m.id}" tabindex="0" role="button" aria-label="Enter ${m.name}">${m.image_url?`<div class="mall-card-art mall-art-${i+1}"><img class="mall-front-photo" src="${escapeHtml(m.image_url)}" alt="${escapeHtml(m.name)} mall front photo" loading="lazy"></div>`:`<div class="mall-card-art mall-art-${i+1}" aria-hidden="true"><div class="mall-card-sky"></div><div class="mall-card-building"><div class="mall-card-roof"></div><div class="mall-card-glass"></div><div class="mall-card-entrance"></div><div class="mall-card-light"></div></div><div class="mall-card-palms"><i></i><i></i></div><span class="mall-card-art-label">NOVAAI DIGITAL DESTINATION</span></div>`}<div class="mall-card-footer"><span class="mall-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.4 13H5.4L4 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></span><div class="mall-card-info"><h3>${escapeHtml(m.name)}</h3><span>${escapeHtml(m.city)} · ${escapeHtml(m.province)}</span><p>${i===0?"Shop local. Shop smart.":"More choice. Better shopping."}</p></div></div></article>`).join(""):'<div class="empty-state">No destinations match your search.</div>';
 }
 let currentMallId=null;
+function setTopMallTitle(name){
+ const title=$("#mallBrandName"),suffix=$("#mallBrandSuffix"),tagline=$("#mallBrandTagline");
+ if(!title)return;
+ title.textContent=name||"NOVAAI";
+ if(suffix)suffix.hidden=!!name;
+ if(tagline)tagline.hidden=!!name;
+}
 function showMallListing(){
+ setTopMallTitle("");
  setFooterAdPlacement("footer1");
  $("#mallDetailPage").hidden=true;
  $("#malls").hidden=false;
@@ -151,6 +159,7 @@ function setFooterAdPlacement(placement){
 async function openMall(id){
  const mall=malls.find(m=>m.id===id);if(!mall)return;
  currentMallId=id;
+ setTopMallTitle(mall.name);
  setFooterAdPlacement("footer2");
  $("#malls").hidden=true;
  $("#sellerArea").hidden=true;
