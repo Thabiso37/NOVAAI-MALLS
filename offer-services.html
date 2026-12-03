@@ -46,6 +46,19 @@ body.gh-page{background:#f3f7fc;color:var(--gh-ink)}
 <section class="gh-hero"><div class="gh-kicker">NOVAAI MALLS · SKILLS & SERVICES</div><h1>Offer your services.</h1><p>Create your professional profile, add photos of completed work, and help customers in your suburb and province discover what you do.</p><div class="gh-hero-actions"><a class="gh-btn primary" href="jobs.html">Back to services directory</a></div></section>
 <main class="gh-main">
 <section class="gh-panel" id="ghFormPanel"><div class="gh-panel-head"><div><h2>Showcase your skills</h2><p>Share your service details and a few examples of work you have completed.</p></div><button class="gh-btn" id="ghCloseForm" type="button" style="background:#edf2f8;color:#40536e">Close</button></div>
+<div class="gh-panel" style="margin:0 0 18px;padding:16px;background:#f8fbff">
+<h3 style="margin:0 0 6px;font:800 17px Manrope">Choose how to continue</h3>
+<p class="gh-hint" style="margin:0 0 12px">New to NOVAAI MALLS? Create an account. Already registered? Sign in.</p>
+<div class="gh-form" style="margin-bottom:10px">
+<label class="gh-field">Email address<input id="ghAuthEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+<label class="gh-field">Password<input id="ghAuthPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></label>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button class="gh-btn" id="ghSignIn" type="button" style="background:#1769df;color:#fff">Sign in</button>
+<button class="gh-btn" id="ghSignUp" type="button" style="background:#eaf2ff;color:#1760bf">Sign up</button>
+</div>
+<p class="gh-status" id="ghAuthStatus" role="status" style="margin-top:10px"></p>
+</div>
 <form class="gh-form" id="ghForm">
 <label class="gh-field">Your public name<input id="ghName" required maxlength="80" placeholder="Name or business name"></label>
 <label class="gh-field">Service / skill title<input id="ghTitle" required maxlength="100" placeholder="e.g. Residential electrician"></label>
@@ -58,7 +71,7 @@ body.gh-page{background:#f3f7fc;color:var(--gh-ink)}
 <label class="gh-field full">Describe your services and experience<textarea id="ghDescription" maxlength="1200" placeholder="Tell customers what you do, the type of work you take on and your experience."></textarea></label>
 <label class="gh-field full">Photos of completed work<input id="ghPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple><span class="gh-hint">Upload up to 6 photos (JPG, PNG or WebP; max 5 MB each). Only upload photos you have permission to share.</span></label>
 <p class="gh-hint full">Your suburb, town/city and province, public name and any contact number you provide will be visible on an approved profile. Your account email is not displayed. New profiles are reviewed before publication.</p>
-<button class="gh-submit" id="ghSubmit" type="submit">Sign up / sign in to publish your skills</button><p class="gh-status" id="ghStatus" role="status"></p></form>
+<button class="gh-submit" id="ghSubmit" type="submit">Publish my skills</button><p class="gh-status" id="ghStatus" role="status"></p></form>
 <div class="gh-my-list" id="ghMyList" hidden><h3>Your submitted profiles</h3><div id="ghMine"></div></div></section>
 <p class="gh-footnote"><strong>Stay safe:</strong> Agree on the work and payment directly with the service provider. Do not post identity documents or private information in profile photos. NOVAAI MALLS reviews profiles before they appear publicly.</p>
 </main></div>
@@ -83,19 +96,34 @@ async function refreshMine(){
 async function checkSession(){
  if(!initClient())return;
  const {data}=await db.auth.getSession();user=data.session?.user||null;
- $("ghSubmit").textContent=user?"Publish my skills":"Sign up / sign in to publish";
- if(user)refreshMine();
- db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;$("ghSubmit").textContent=user?"Publish my skills":"Sign in / create account to publish";if(user)refreshMine();});
+ $("ghSubmit").textContent="Publish my skills";
+ if(user){$("ghAuthStatus").textContent="You are signed in.";refreshMine();}
+ db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;$("ghSubmit").textContent="Publish my skills";if(user){$("ghAuthStatus").textContent="You are signed in.";refreshMine();}});
 }
 
 $("ghCloseForm").addEventListener("click",()=>panel(false));
+async function authenticate(mode){
+ if(!initClient())return;
+ const email=$("ghAuthEmail").value.trim(),password=$("ghAuthPassword").value;
+ if(!email||!password){$("ghAuthStatus").textContent="Enter your email address and password first.";return;}
+ if(password.length<8){$("ghAuthStatus").textContent="Your password must be at least 8 characters.";return;}
+ $("ghSignIn").disabled=$("ghSignUp").disabled=true;
+ $("ghAuthStatus").textContent=mode==="signup"?"Creating your account…":"Signing you in…";
+ try{
+  const result=mode==="signup"?await db.auth.signUp({email,password}):await db.auth.signInWithPassword({email,password});
+  if(result.error)throw result.error;
+  user=result.data.session?.user||null;
+  if(user){$("ghAuthStatus").textContent="You are signed in. Complete your service profile below.";refreshMine();}
+  else $("ghAuthStatus").textContent="Account created. Check your email to confirm your account, then return here and choose Sign in.";
+ }catch(err){$("ghAuthStatus").textContent=err.message||"Could not complete account access. Please try again.";}
+ finally{$("ghSignIn").disabled=$("ghSignUp").disabled=false;}
+}
+$("ghSignIn").addEventListener("click",()=>authenticate("signin"));
+$("ghSignUp").addEventListener("click",()=>authenticate("signup"));
+
 $("ghForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!initClient())return;
- if(!user){const email=prompt("Enter your email address to sign in or create a free account:");if(!email)return;const password=prompt("Enter your password (at least 8 characters):");if(!password)return;
-  let result=await db.auth.signInWithPassword({email,password});
-  if(result.error){const create=confirm("Sign-in did not work. Would you like to create a free account with this email?");if(!create)return;result=await db.auth.signUp({email,password});}
-  if(result.error){status(result.error.message);return;}user=result.data.session?.user||null;if(!user){status("Check your email to confirm your account, then sign in and submit your profile. Your profile has not been submitted yet.");return;}
- }
+ if(!user){status("Please choose Sign in or Sign up above before publishing your profile.");$("ghAuthEmail").focus();return;}
  const files=Array.from($("ghPhotos").files||[]);if(files.length>6){status("Please choose no more than 6 photos.");return;}
  for(const f of files){if(!["image/jpeg","image/png","image/webp"].includes(f.type)||f.size>5*1024*1024){status("Each photo must be JPG, PNG or WebP and no larger than 5 MB.");return;}}
  $("ghSubmit").disabled=true;status("Uploading photos and submitting your profile…");
