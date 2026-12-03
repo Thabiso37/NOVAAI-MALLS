@@ -1315,3 +1315,21 @@ body.mall-photo-lightbox-open{overflow:hidden}
 #mallApp:has(#mallDetailPage:not([hidden])) #mallDetailContent>.mall-page-back{
  margin-left:clamp(12px,3vw,28px)!important;
 }
+
+
+/* Mall-detail footer and footer ad boards span the full viewport width. */
+#mallApp:has(#mallDetailPage:not([hidden])) #globalAdBoardSection,
+#mallApp:has(#mallDetailPage:not([hidden])) #footer2AdBoardSection{
+ box-sizing:border-box!important;width:100%!important;max-width:none!important;
+ margin:0!important;padding:0!important;border-left:0!important;border-right:0!important;
+}
+#mallApp:has(#mallDetailPage:not([hidden])) #globalAdBoardSection .global-ad-board,
+#mallApp:has(#mallDetailPage:not([hidden])) #footer2AdBoardSection .global-ad-board{
+ box-sizing:border-box!important;width:100%!important;max-width:none!important;
+ margin:0!important;border-left:0!important;border-right:0!important;border-radius:0!important;
+}
+#mallApp:has(#mallDetailPage:not([hidden]))>footer{
+ box-sizing:border-box!important;display:grid!important;width:100%!important;max-width:none!important;
+ margin:0!important;padding:28px clamp(16px,4vw,40px) calc(88px + env(safe-area-inset-bottom,0px))!important;
+ border-left:0!important;border-right:0!important;border-radius:0!important;
+}
