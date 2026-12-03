@@ -62,12 +62,50 @@ async function loadGlobalAdvertisingBoard(){
  const ads=(data||[]).filter(ad=>(ad.media_type==="video"?ad.video_url:ad.image_url)&&/^https:\/\//i.test(ad.media_type==="video"?ad.video_url:ad.image_url));
  if(error||!ads.length){host.innerHTML='<div class="global-ad-empty"><span>✦</span><b>Advertising board</b><small>Featured promotions and announcements will appear here.</small></div>';return}
  let index=0;
+ // Build the display shell once. Rotations update media/text only, never replace
+ // the board or its frame, so the page layout and the reader's scroll position stay put.
+ const link=document.createElement("a");
+ link.className="global-ad-link";
+ link.target="_blank";
+ link.rel="noopener noreferrer";
+ const frame=document.createElement("div");
+ frame.className="global-ad-frame";
+ const tag=document.createElement("span");
+ tag.className="global-ad-tag";
+ tag.textContent="ADVERTISEMENT";
+ const title=document.createElement("span");
+ title.className="global-ad-title";
+ const pagination=document.createElement("span");
+ pagination.className="global-ad-pagination";
+ frame.append(tag,title,pagination);
+ link.append(frame);
+ host.replaceChildren(link);
  const show=()=>{
   if(!host.isConnected)return;
   const ad=ads[index];
-  const media=ad.media_type==="video"?'<video class="global-ad-media" src="'+escapeHtml(ad.video_url)+'" autoplay muted playsinline loop></video>':'<img class="global-ad-media" src="'+escapeHtml(ad.image_url)+'" alt="'+escapeHtml(ad.title||"Featured promotion")+'" loading="eager">';
-  const card='<div class="global-ad-frame">'+media+'<span class="global-ad-tag">ADVERTISEMENT</span>'+(ad.title?'<span class="global-ad-title">'+escapeHtml(ad.title)+'</span>':'')+(ads.length>1?'<span class="global-ad-pagination">'+(index+1)+' / '+ads.length+'</span>':'')+'</div>';
-  host.innerHTML=ad.click_url&&/^https:\/\//i.test(ad.click_url)?'<a class="global-ad-link" href="'+escapeHtml(ad.click_url)+'" target="_blank" rel="noopener noreferrer" aria-label="Open '+escapeHtml(ad.title||"featured promotion")+'">'+card+'</a>':card;
+  const isVideo=ad.media_type==="video";
+  let media=frame.querySelector(".global-ad-media");
+  if(!media||media.tagName!==(isVideo?"VIDEO":"IMG")){
+   const next=document.createElement(isVideo?"video":"img");
+   next.className="global-ad-media";
+   if(isVideo){next.autoplay=true;next.muted=true;next.playsInline=true;next.loop=true;next.setAttribute("playsinline","");}
+   frame.insertBefore(next,tag);
+   if(media)media.remove();
+   media=next;
+  }
+  const src=isVideo?ad.video_url:ad.image_url;
+  if(media.getAttribute("src")!==src)media.setAttribute("src",src);
+  if(isVideo){media.play?.().catch(()=>{});}
+  else media.alt=ad.title||"Featured promotion";
+  if(ad.click_url&&/^https:\/\//i.test(ad.click_url)){
+   link.href=ad.click_url;link.setAttribute("aria-label","Open "+(ad.title||"featured promotion"));
+  }else{
+   link.removeAttribute("href");link.removeAttribute("aria-label");
+  }
+  title.textContent=ad.title||"";
+  title.hidden=!ad.title;
+  pagination.textContent=ads.length>1?(index+1)+" / "+ads.length:"";
+  pagination.hidden=ads.length<=1;
  };
  show();
  if(globalAdRotationTimer)clearInterval(globalAdRotationTimer);
