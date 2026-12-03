@@ -148,6 +148,8 @@ async function openStore(storeId){
  const page=$("#mallDetailContent");
  page.innerHTML='<button type="button" class="mall-page-back" id="backToMall">← Back to stores</button><p class="directory-loading">Opening storefront…</p>';
  $("#backToMall").addEventListener("click",()=>openMall(currentMallId));
+ // Reset scroll once when navigation starts, not after the asynchronous database requests.
+ window.scrollTo({top:0,left:0,behavior:"instant"});
  const {data:store,error}=await db.from("stores").select("id,name,description,logo_url,phone_number,whatsapp_number").eq("id",storeId).eq("status","approved").single();
  if(error||!store){page.innerHTML='<button type="button" class="mall-page-back" id="backToMall">← Back to stores</button><p class="directory-loading">This storefront is unavailable.</p>';$("#backToMall").addEventListener("click",()=>openMall(currentMallId));return}
  const {data:products,error:productsError}=await db.from("products").select("id,name,description,price,image_url,category,size_variants").eq("store_id",storeId).eq("status","approved").order("created_at",{ascending:false});
@@ -166,7 +168,6 @@ async function openStore(storeId){
   const shareData={title:store.name+" | NOVAAI MALLS",text:"Visit "+store.name+" on NOVAAI MALLS.",url:shareUrl.toString()};
   try{if(navigator.share){await navigator.share(shareData)}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareData.url);const b=$("#shareStoreButton");b.setAttribute("aria-label","Store link copied");b.title="Store link copied";setTimeout(()=>{if(b.isConnected){b.setAttribute("aria-label","Share this store");b.title="Share this store"}},2200)}else{window.prompt("Copy this store link:",shareData.url)}}catch(err){if(err.name!=="AbortError")window.prompt("Copy this store link:",shareData.url)}
  });
- window.scrollTo({top:0,left:0,behavior:"instant"});
 }
 async function openMallProduct(product,store){
  const page=$("#mallDetailContent");if(!product||!store)return;
