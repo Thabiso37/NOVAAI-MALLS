@@ -274,7 +274,7 @@ async function refreshAuth(){
  $("#sellerAuthCard").hidden=!!currentUser;$("#sellerDashboard").hidden=!currentUser;
  if(currentUser)await loadSellerDashboard();
 }
-function syncStoreContactFields(){const s=ownedStores.find(x=>x.id===$("#contactStore").value);$("#contactPhone").value=s?.phone_number||"";$("#contactWhatsapp").value=s?.whatsapp_number||"";$("#contactStoreBackgroundColor").value=s?.store_background_color||"#ffffff";const preview=$("#contactStoreBannerPreview");if(preview){preview.src=s?.store_banner_url||"";preview.hidden=!s?.store_banner_url;}$("#contactStoreBanner").value="";$("#contactStoreFeedback").textContent="";}
+function syncStoreContactFields(){const s=ownedStores.find(x=>x.id===$("#contactStore").value);$("#contactPhone").value=s?.phone_number||"";$("#contactWhatsapp").value=s?.whatsapp_number||"";$("#contactStoreBackgroundColor").value=s?.store_background_color||"#ffffff";const preview=$("#contactStoreBannerPreview");if(preview){preview.src=s?.store_banner_url||"";preview.hidden=!s?.store_banner_url;}if($("#contactStoreBanner"))$("#contactStoreBanner").value="";$("#contactStoreFeedback").textContent="";}
 function showSellerView(view="home"){
  const dashboard=$("#sellerDashboard");
  const menu=$("#sellerDashboardMenu");
