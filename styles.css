@@ -1478,3 +1478,42 @@ body.mall-photo-lightbox-open{overflow:hidden}
  #mallApp #globalAdBoardSection .global-ad-empty,
  #mallApp #footer2AdBoardSection .global-ad-empty{min-height:clamp(135px,39vw,205px)!important}
 }
+
+
+/* Restore generous advertising-board dimensions while keeping the premium frame. */
+#mallApp #globalAdBoardSection .global-ad-frame,
+#mallApp #footer2AdBoardSection .global-ad-frame{
+ height:clamp(260px,34vw,380px)!important;
+}
+#mallApp #globalAdBoardSection .global-ad-empty,
+#mallApp #footer2AdBoardSection .global-ad-empty{
+ min-height:clamp(260px,34vw,380px)!important;
+}
+#mallApp:has(#mallDetailPage:not([hidden])) .mall-page-hero .mall-advertising-hero .mall-ad-display{
+ height:clamp(280px,36vw,400px)!important;min-height:280px!important;max-height:400px!important;
+}
+#mallApp:has(#mallDetailPage:not([hidden])) .mall-page-hero .mall-advertising-hero .mall-ad-empty{
+ min-height:280px!important;
+}
+#mallApp:has(#mallDetailPage:not([hidden]) .market-style-store) #footer2AdBoardSection .global-ad-board{
+ height:clamp(250px,34vw,360px)!important;
+}
+@media(max-width:650px){
+ #mallApp #globalAdBoardSection .global-ad-frame,
+ #mallApp #footer2AdBoardSection .global-ad-frame{
+  height:clamp(230px,68vw,300px)!important;
+ }
+ #mallApp #globalAdBoardSection .global-ad-empty,
+ #mallApp #footer2AdBoardSection .global-ad-empty{
+  min-height:clamp(230px,68vw,300px)!important;
+ }
+ #mallApp:has(#mallDetailPage:not([hidden])) .mall-page-hero .mall-advertising-hero .mall-ad-display{
+  height:clamp(230px,68vw,300px)!important;min-height:230px!important;max-height:300px!important;
+ }
+ #mallApp:has(#mallDetailPage:not([hidden])) .mall-page-hero .mall-advertising-hero .mall-ad-empty{
+  min-height:230px!important;
+ }
+ #mallApp:has(#mallDetailPage:not([hidden]) .market-style-store) #footer2AdBoardSection .global-ad-board{
+  height:clamp(220px,64vw,280px)!important;
+ }
+}
