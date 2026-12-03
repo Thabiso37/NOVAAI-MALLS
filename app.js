@@ -188,8 +188,7 @@ async function openMall(id){
 async function openStore(storeId){
  if(!db)return;
  const page=$("#mallDetailContent");
- page.innerHTML='<button type="button" class="mall-page-back" id="backToMall">← Back to stores</button><p class="directory-loading">Opening storefront…</p>';
- $("#backToMall").addEventListener("click",()=>openMall(currentMallId));
+ page.innerHTML='<p class="directory-loading">Opening storefront…</p>';
  // Reset scroll once when navigation starts, not after the asynchronous database requests.
  window.scrollTo({top:0,left:0,behavior:"instant"});
  const {data:store,error}=await db.from("stores").select("id,name,description,logo_url,store_banner_url,phone_number,whatsapp_number,store_background_color").eq("id",storeId).eq("status","approved").single();
@@ -198,13 +197,12 @@ async function openStore(storeId){
  if(productsError){page.innerHTML='<p class="directory-loading">Products could not be loaded. Please try again.</p>';return}
  const rows=products||[];
  const storeTheme=storeColorTheme(store.store_background_color);
- page.innerHTML='<button type="button" class="mall-page-back" id="backToMall">← Back to stores</button>'+
+ page.innerHTML=
  '<section class="market-style-store" style="--store-background:'+storeTheme.background+';--store-text:'+storeTheme.text+';--store-muted:'+storeTheme.muted+';">'+
  '<div class="market-style-banner">'+((store.store_banner_url||store.logo_url)?'<img src="'+escapeHtml(store.store_banner_url||store.logo_url)+'" alt="'+escapeHtml(store.name)+' storefront banner">':'<span class="market-style-monogram">'+escapeHtml(store.name.slice(0,1).toUpperCase())+'</span>')+'<button type="button" class="store-photo-share" id="shareStoreButton" aria-label="Share this store" title="Share this store"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"></path></svg></button></div>'+
  '<div class="market-style-identity"><div class="market-style-store-logo">'+(store.logo_url?'<img src="'+escapeHtml(store.logo_url)+'" alt="">':'<span>'+escapeHtml(store.name.slice(0,1).toUpperCase())+'</span>')+'</div><div class="market-style-store-info"><p class="eyebrow">INDEPENDENT STOREFRONT</p><h1>'+escapeHtml(store.name)+'</h1><p>'+escapeHtml(store.description||"Browse products from this independent seller.")+'</p><div class="market-style-store-meta"><span>✦ Approved store</span><span>'+rows.length+' product'+(rows.length===1?"":"s")+'</span></div></div></div>'+
  '<div class="market-style-products-head"><div><p class="eyebrow">SHOP THE COLLECTION</p><h2>Products from this Store</h2></div><span>'+rows.length+' available</span></div>'+
   '<div class="market-style-product-grid">'+(rows.length?rows.map(p=>'<button type="button" class="market-style-product-card mall-product-open" data-product="'+p.id+'" aria-label="View '+escapeHtml(p.name||"product")+'">'+(p.image_url?'<img loading="lazy" src="'+escapeHtml(p.image_url)+'" alt="'+escapeHtml(p.name)+'">':'<div class="market-style-product-placeholder">N</div>')+'<span class="market-style-product-info"><small>'+escapeHtml(p.category||"General")+'</small><b>'+escapeHtml(p.name||"Product")+'</b><span class="mall-product-short-description">'+escapeHtml(p.description||"")+'</span><strong>R '+Number(p.price||0).toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2})+'</strong><em>View product <span>→</span></em></span></button>').join(""):'<div class="market-style-empty"><b>No products available yet</b><p>This store has not published approved products. Check back soon.</p></div>')+'</div></section>';
- $("#backToMall").addEventListener("click",()=>openMall(currentMallId));
   page.querySelectorAll("[data-product]").forEach(button=>button.addEventListener("click",()=>{const selected=rows.find(p=>String(p.id)===button.dataset.product);if(selected)openMallProduct(selected,store)}));
  $("#shareStoreButton").addEventListener("click",async()=>{
   const shareUrl=new URL(window.location.href);shareUrl.searchParams.set("store",store.id);
@@ -219,7 +217,7 @@ async function openMallProduct(product,store){
  const callHref=phone?"tel:"+phone.replace(/[^+\d]/g,""):"";
  const waDigits=digits(whatsapp),waHref=waDigits?"https://wa.me/"+waDigits+"?text="+encodeURIComponent("Hi, I am interested in "+(product.name||"your product")+" on NOVAAI MALLS."):"";
  const money="R "+Number(product.price||0).toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2});
- page.innerHTML='<button type="button" class="mall-page-back" id="backToProductStore">← Back to store</button>'+
+ page.innerHTML=
  '<section class="mall-product-detail">'+
  '<div class="mall-product-detail-photo">'+(product.image_url?'<img id="mallMainProductPhoto" class="mall-main-product-photo" src="'+escapeHtml(product.image_url)+'" alt="'+escapeHtml(product.name||"Product photo")+'" tabindex="0" role="button" aria-label="View product photo full screen">':'<div class="market-style-product-placeholder">N</div>')+'<span class="mall-photo-hint">Tap photo to view full screen</span><span class="mall-photo-pagination">'+(Array.isArray(product.image_urls)&&product.image_urls.length>1?escapeHtml("1 / "+Math.min(product.image_urls.length,5)):"")+'</span><button type="button" class="mall-product-share" id="shareMallProduct" aria-label="Share product" title="Share product"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"></path></svg></button></div>'+
  '<div class="mall-product-detail-content"><p class="mall-product-category">'+escapeHtml(product.category||"GENERAL")+'</p><h1>'+escapeHtml(product.name||"Product")+'</h1><div class="mall-product-price-row"><div class="mall-product-detail-price">'+money+'</div><span class="mall-product-availability">Ask seller</span></div>'+
@@ -257,7 +255,6 @@ async function openMallProduct(product,store){
  if(lightbox){lightbox.querySelector(".mall-photo-lightbox-close").addEventListener("click",closeLightbox);lightbox.addEventListener("click",e=>{if(e.target===lightbox)closeLightbox();});}
  const lightboxEsc=e=>{if(e.key==="Escape"&&lightbox&&!lightbox.hidden){closeLightbox();document.removeEventListener("keydown",lightboxEsc);}};
  document.addEventListener("keydown",lightboxEsc);
- $("#backToProductStore").addEventListener("click",()=>openStore(store.id));
  $("#shareMallProduct").addEventListener("click",async()=>{
   const shareUrl=new URL(window.location.href);shareUrl.searchParams.set("store",store.id);
   const data={title:(product.name||"Product")+" | NOVAAI MALLS",text:"View "+(product.name||"this product")+" from "+store.name+" on NOVAAI MALLS.",url:shareUrl.toString()};
