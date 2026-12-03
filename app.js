@@ -26,8 +26,17 @@ async function loadMallDestinations(){
  }
  renderMalls();
 }
+let activeNearbySearch=null;
+function normalizeNearbyPlace(value){return String(value||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("en-ZA").replace(/\\s+/g," ").trim()}
 function renderMalls(query=""){
- const filtered=malls.filter(m=>(m.name+" "+m.city+" "+m.province).toLowerCase().includes(query.toLowerCase()));
+ const filtered=malls.filter(m=>{
+  const textMatch=(m.name+" "+m.city+" "+m.province).toLowerCase().includes(query.toLowerCase());
+  if(!textMatch)return false;
+  if(!activeNearbySearch)return true;
+  const cityMatch=normalizeNearbyPlace(m.city)===activeNearbySearch.city;
+  const provinceMatch=!activeNearbySearch.province||normalizeNearbyPlace(m.province)===activeNearbySearch.province;
+  return cityMatch&&provinceMatch;
+ });
  $("#mallCount").textContent=filtered.length+" destination"+(filtered.length===1?"":"s");
  mallGrid.innerHTML=filtered.length?filtered.map((m,i)=>`<article class="mall-card" data-mall="${m.id}" tabindex="0" role="button" aria-label="Enter ${m.name}">${m.image_url?`<div class="mall-card-art mall-art-${i+1}"><img class="mall-front-photo" src="${escapeHtml(m.image_url)}" alt="${escapeHtml(m.name)} mall front photo" loading="lazy"></div>`:`<div class="mall-card-art mall-art-${i+1}" aria-hidden="true"><div class="mall-card-sky"></div><div class="mall-card-building"><div class="mall-card-roof"></div><div class="mall-card-glass"></div><div class="mall-card-entrance"></div><div class="mall-card-light"></div></div><div class="mall-card-palms"><i></i><i></i></div><span class="mall-card-art-label">NOVAAI DIGITAL DESTINATION</span></div>`}<div class="mall-card-footer"><span class="mall-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.4 13H5.4L4 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></span><div class="mall-card-info"><h3>${escapeHtml(m.name)}</h3><span>${escapeHtml(m.city)} · ${escapeHtml(m.province)}</span><p>${i===0?"Shop local. Shop smart.":"More choice. Better shopping."}</p></div><span class="mall-enter-button">Enter Mall <b>›</b></span></div></article>`).join(""):'<div class="empty-state">No destinations match your search.</div>';
 }
@@ -263,6 +272,11 @@ async function uploadAsset(file){
  return db.storage.from("mall-store-assets").getPublicUrl(path).data.publicUrl;
 }
 $("#mallSearch").addEventListener("input",()=>renderMalls(search.value.trim()));
+$("#mallNearbyToggle").addEventListener("click",()=>{const panel=$("#mallNearbyPanel"),open=panel.hidden;panel.hidden=!open;$("#mallNearbyToggle").setAttribute("aria-expanded",String(open));if(open)$("#mallNearbyCity").focus()});
+$("#mallNearbySearch").addEventListener("click",()=>{const city=normalizeNearbyPlace($("#mallNearbyCity").value),province=normalizeNearbyPlace($("#mallNearbyProvince").value);if(!city){$("#mallNearbyStatus").textContent="Enter a town or city first. Nearby search needs a city to match mall destinations.";return}activeNearbySearch={city,province};renderMalls(search.value.trim());const count=malls.filter(m=>normalizeNearbyPlace(m.city)===city&&(!province||normalizeNearbyPlace(m.province)===province)).length;$("#mallNearbyStatus").textContent=count?count+" mall destination(s) found in "+$("#mallNearbyCity").value.trim()+". Only exact city matches are shown.":"No mall destinations are listed in that city. Try another town or city.";});
+$("#mallNearbyClear").addEventListener("click",()=>{activeNearbySearch=null;$("#mallNearbyCity").value="";$("#mallNearbyProvince").value="";$("#mallNearbyStatus").textContent="Nearby filter cleared. Showing all mall destinations.";renderMalls(search.value.trim())});
+$("#mallNearbyCity").addEventListener("keydown",e=>{if(e.key==="Enter")$("#mallNearbySearch").click()});
+$("#mallNearbyProvince").addEventListener("change",()=>{if(activeNearbySearch)$("#mallNearbySearch").click()});
 mallGrid.addEventListener("click",e=>{const card=e.target.closest("[data-mall]");if(card)openMall(card.dataset.mall)});
 mallGrid.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-mall]")){e.preventDefault();openMall(e.target.dataset.mall)}});
 $("#closeDialog").addEventListener("click",()=>dialog.close());
