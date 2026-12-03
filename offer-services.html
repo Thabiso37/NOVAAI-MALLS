@@ -45,8 +45,6 @@ body.gh-page{background:#f3f7fc;color:var(--gh-ink)}
 <header class="gh-top"><a class="gh-brand" href="index.html">NOVAAI <b>MALLS</b></a><nav class="gh-links"><a href="index.html#tv">Mall TV</a><a href="index.html#malls">Malls</a><a href="jobs.html">Get Hired</a><a href="seller.html">Seller</a></nav></header>
 <section class="gh-hero"><div class="gh-kicker">NOVAAI MALLS · SKILLS & SERVICES</div><h1>Offer your services.</h1><p>Create your professional profile, add photos of completed work, and help customers in your suburb and province discover what you do.</p><div class="gh-hero-actions"><a class="gh-btn primary" href="jobs.html">Back to services directory</a></div></section>
 <main class="gh-main">
-<div class="gh-tools" id="ghDirectory"><input id="ghSearch" type="search" placeholder="What service do you need? Search by skill or suburb" aria-label="Search skills and suburbs"><select id="ghCategory" aria-label="Filter by skill category"><option value="">All skill categories</option><option>Electrician</option><option>Plumber</option><option>Builder</option><option>Painter</option><option>Carpenter</option><option>Tiler</option><option>Welder</option><option>Mechanic</option><option>Gardener</option><option>Cleaner</option><option>Hair & Beauty</option><option>Computer Technician</option><option>Appliance Repair</option><option>Other Services</option></select><select id="ghProvince" aria-label="Filter by province"><option value="">All provinces</option><option>Eastern Cape</option><option>Free State</option><option>Gauteng</option><option>KwaZulu-Natal</option><option>Limpopo</option><option>Mpumalanga</option><option>Northern Cape</option><option>North West</option><option>Western Cape</option></select><input id="ghSuburb" type="search" placeholder="Filter by suburb" aria-label="Filter by suburb"></div>
-<section><div class="gh-head"><div><h2>Services near you</h2><p>Find local electricians, plumbers, builders and other service providers by suburb and province.</p></div><span class="gh-count" id="ghCount">Loading listings…</span></div><div class="gh-grid" id="ghGrid" aria-live="polite"><div class="gh-empty"><strong>Loading local skills…</strong><p>Please wait while we fetch approved profiles.</p></div></div></section>
 <section class="gh-panel" id="ghFormPanel"><div class="gh-panel-head"><div><h2>Showcase your skills</h2><p>Share your service details and a few examples of work you have completed.</p></div><button class="gh-btn" id="ghCloseForm" type="button" style="background:#edf2f8;color:#40536e">Close</button></div>
 <form class="gh-form" id="ghForm">
 <label class="gh-field">Your public name<input id="ghName" required maxlength="80" placeholder="Name or business name"></label>
@@ -70,28 +68,11 @@ body.gh-page{background:#f3f7fc;color:var(--gh-ink)}
 "use strict";
 const URL="https://naeaddqpkhedqwmgqqme.supabase.co",KEY="sb_publishable__p7FH1vEdQH8SYKczGO4Xg_sqQ2eO0A";
 const $=id=>document.getElementById(id), provinces=["Eastern Cape","Free State","Gauteng","KwaZulu-Natal","Limpopo","Mpumalanga","Northern Cape","North West","Western Cape"];
-let db=null,user=null,listings=[];
+let db=null,user=null;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function status(msg){$("ghStatus").textContent=msg;}
 function panel(open){$("ghFormPanel").hidden=!open;if(open){$("ghFormPanel").scrollIntoView({behavior:"smooth",block:"start"});refreshMine();}}
 function initClient(){if(!window.supabase){status("The account service is still loading. Please try again.");return false;}if(!db)db=window.supabase.createClient(URL,KEY);return true;}
-function render(){
- const q=$("ghSearch").value.trim().toLowerCase(),cat=$("ghCategory").value,prov=$("ghProvince").value,sub=$("ghSuburb").value.trim().toLowerCase();
- const rows=listings.filter(x=>(!cat||x.category===cat)&&(!prov||x.province===prov)&&(!sub||x.suburb.toLowerCase().includes(sub))&&(!q||[x.service_title,x.category,x.display_name,x.description,x.suburb,x.city,x.province].join(" ").toLowerCase().includes(q)));
- $("ghCount").textContent=rows.length+" professional"+(rows.length===1?"":"s");
- if(!rows.length){$("ghGrid").innerHTML='<div class="gh-empty"><strong>No services listed in this area yet</strong><p>Try another suburb or province, or check back as more local service providers join.</p></div>';return;}
- $("ghGrid").innerHTML=rows.map(x=>{
-  const photos=(x.photo_urls||[]).map(u=>'<img src="'+esc(u)+'" alt="Completed work by '+esc(x.display_name)+'" loading="lazy">').join("");
-  const phone=(x.phone_number||"").replace(/[^+\d]/g,""),wa=(x.whatsapp_number||"").replace(/\D/g,"");
-  return '<article class="gh-card"><div class="gh-photo">'+(photos||'<div style="min-width:100%;display:grid;place-items:center;color:#6f84a2;font-weight:800">Skills showcase</div>')+'</div><div class="gh-card-body"><span class="gh-category">'+esc(x.category)+'</span><h3>'+esc(x.service_title)+'</h3><div class="gh-person">'+esc(x.display_name)+'</div><div class="gh-location">⌖ '+esc(x.suburb)+', '+esc(x.city)+', '+esc(x.province)+'</div><p class="gh-desc">'+esc(x.description||"Contact this professional to learn more about their services.")+'</p><div class="gh-card-actions">'+(phone?'<a class="alt" href="tel:'+esc(phone)+'">Call</a>':"")+(wa?'<a href="https://wa.me/'+esc(wa)+'" target="_blank" rel="noopener">WhatsApp</a>':"")+'</div></div></article>';
- }).join("");
-}
-async function loadPublic(){
- if(!initClient())return;
- const {data,error}=await db.from("skill_service_listings").select("id,display_name,service_title,category,description,suburb,city,province,phone_number,whatsapp_number,photo_urls,created_at").eq("status","approved").order("created_at",{ascending:false});
- if(error){$("ghGrid").innerHTML='<div class="gh-empty"><strong>Skills directory is being prepared</strong><p>We could not load profiles right now. Please refresh shortly.</p></div>';$("ghCount").textContent="";console.error(error);return;}
- listings=data||[];render();
-}
 async function refreshMine(){
  if(!db||!user)return;
  const {data,error}=await db.from("skill_service_listings").select("id,service_title,suburb,province,status,created_at").eq("owner_id",user.id).order("created_at",{ascending:false});
@@ -108,7 +89,6 @@ async function checkSession(){
 }
 
 $("ghCloseForm").addEventListener("click",()=>panel(false));
-["ghSearch","ghCategory","ghProvince","ghSuburb"].forEach(id=>$(id).addEventListener(id==="ghSearch"||id==="ghSuburb"?"input":"change",render));
 $("ghForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!initClient())return;
  if(!user){const email=prompt("Enter your email address to sign in or create a free account:");if(!email)return;const password=prompt("Enter your password (at least 8 characters):");if(!password)return;
@@ -132,7 +112,7 @@ $("ghForm").addEventListener("submit",async e=>{
  }catch(err){console.error(err);status("Could not submit your profile: "+(err.message||"Please try again."));}
  finally{$("ghSubmit").disabled=false;}
 });
-loadPublic();checkSession();
+checkSession();
 })();
 </script>
 </body></html>
