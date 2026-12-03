@@ -171,7 +171,7 @@ async function openMall(id){
 
  loadMallAdvertisingBoard(id,$("#mallAdvertisingBoard"));
  if(!db){$("#liveStoreGrid").innerHTML='<p class="directory-loading">The store directory is reconnecting. Please try again shortly.</p>';return}
- const {data:stores,error}=await db.from("stores").select("id,name,slug,description,logo_url").eq("mall_slug",id).eq("status","approved").order("created_at",{ascending:false});
+ const {data:stores,error}=await db.from("stores").select("id,name,slug,description,logo_url,store_banner_url").eq("mall_slug",id).eq("status","approved").order("created_at",{ascending:false});
  if(currentMallId!==id||$("#mallDetailPage").hidden)return;
  const grid=$("#liveStoreGrid");
  if(error){grid.innerHTML='<p class="directory-loading">Store directory is temporarily unavailable. Please try again.</p>';$("#storeCount").textContent="";return}
@@ -182,7 +182,7 @@ async function openMall(id){
  if(mallProductsError)console.warn("Mall product previews could not be loaded:",mallProductsError.message);
  const productsByStore={};
  (mallProducts||[]).forEach(p=>{(productsByStore[p.store_id] ||= []).push(p)});
- grid.innerHTML=stores.map(s=>'<button class="mall-store-card" type="button" data-store="'+s.id+'" aria-label="Open '+escapeHtml(s.name)+' storefront"><span class="mall-store-picture-tile">'+(s.logo_url?'<img loading="lazy" src="'+escapeHtml(s.logo_url)+'" alt="">':'<span class="mall-store-picture-fallback" aria-hidden="true"></span>')+'</span><span class="mall-store-name">'+escapeHtml(s.name)+' store'+'</span>'+'<span class="mall-store-description">'+escapeHtml((s.description||"").trim().split(/\s+/).slice(0,25).join(" "))+'</span></button>').join("");
+ grid.innerHTML=stores.map(s=>{const items=productsByStore[s.id]||[];const banner=s.store_banner_url||s.logo_url;return '<button class="mall-store-card" type="button" data-store="'+s.id+'" aria-label="Open '+escapeHtml(s.name)+' storefront"><span class="mall-store-picture-tile">'+(banner?'<img loading="lazy" src="'+escapeHtml(banner)+'" alt="'+escapeHtml(s.name)+' storefront">':'<span class="mall-store-picture-fallback" aria-hidden="true"></span>')+'</span><span class="mall-store-card-content"><span class="mall-store-card-identity"><span class="mall-store-card-logo">'+(s.logo_url?'<img loading="lazy" src="'+escapeHtml(s.logo_url)+'" alt="">':'<b>'+escapeHtml(s.name.slice(0,1).toUpperCase())+'</b>')+'</span><span class="mall-store-card-copy"><strong class="mall-store-name">'+escapeHtml(s.name)+'</strong><small class="mall-store-approved">✓ Approved store</small></span></span><span class="mall-store-description">'+escapeHtml((s.description||"").trim().split(/\\s+/).slice(0,25).join(" "))+'</span><span class="mall-store-card-bottom"><span class="mall-store-product-count">'+items.length+' product'+(items.length===1?'':'s')+'</span><span class="mall-store-card-visit">Visit Store <b aria-hidden="true">›</b></span></span></span></button>'}).join("");
  grid.querySelectorAll("[data-store]").forEach(btn=>btn.addEventListener("click",()=>openStore(btn.dataset.store)));
 }
 async function openStore(storeId){
