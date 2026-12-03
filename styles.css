@@ -1583,3 +1583,51 @@ body.mall-photo-lightbox-open{overflow:hidden}
 .market-style-product-card{display:block;width:100%;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer;appearance:none;-webkit-appearance:none}
 .market-style-product-card:focus-visible{outline:3px solid #2478e8;outline-offset:3px}
 .market-style-product-info em{margin-top:5px;color:#1769d2;font-size:11px;font-style:normal;font-weight:800}
+
+
+/* Store directory information panel: enforce a visibly larger front-card section */
+#mallDetailContent .mall-store-card-content{
+  box-sizing:border-box!important;
+  min-height:220px!important;
+  gap:17px!important;
+  padding:0 20px 24px!important;
+}
+#mallDetailContent .mall-store-card-identity{gap:13px!important}
+#mallDetailContent .mall-store-card-copy{gap:6px!important}
+#mallDetailContent .mall-store-name{font-size:clamp(15px,1.6vw,19px)!important}
+#mallDetailContent .mall-store-approved{font-size:11px!important}
+#mallDetailContent .mall-store-description{
+  min-height:54px!important;
+  -webkit-line-clamp:3!important;
+  font-size:12px!important;
+  line-height:1.55!important;
+}
+#mallDetailContent .mall-store-card-bottom{
+  gap:10px!important;
+  padding-top:16px!important;
+}
+#mallDetailContent .mall-store-product-count{font-size:11px!important}
+#mallDetailContent .mall-store-card-visit{padding:11px 17px!important;font-size:12px!important}
+@media(max-width:650px){
+  #mallDetailContent .mall-store-card-content{
+    min-height:190px!important;
+    gap:13px!important;
+    padding:0 11px 16px!important;
+  }
+  #mallDetailContent .mall-store-card-identity{gap:8px!important}
+  #mallDetailContent .mall-store-card-copy{gap:5px!important;padding-top:20px!important}
+  #mallDetailContent .mall-store-name{font-size:12.5px!important}
+  #mallDetailContent .mall-store-approved{font-size:8.5px!important}
+  #mallDetailContent .mall-store-description{
+    min-height:43px!important;
+    font-size:9.5px!important;
+    line-height:1.55!important;
+    -webkit-line-clamp:3!important;
+  }
+  #mallDetailContent .mall-store-card-bottom{
+    gap:8px!important;
+    padding-top:12px!important;
+  }
+  #mallDetailContent .mall-store-product-count{font-size:9.5px!important}
+  #mallDetailContent .mall-store-card-visit{padding:9px 9px!important;font-size:10.5px!important}
+}
