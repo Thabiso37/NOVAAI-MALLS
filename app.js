@@ -317,7 +317,7 @@ async function loadSellerDashboard(){
  showSellerView("home");
  $("#sellerWelcome").textContent="Welcome"+(currentUser.user_metadata?.display_name?" "+currentUser.user_metadata.display_name:"");
  $("#sellerAccountEmail").textContent=currentUser.email||"";
- const {data:stores,error}=await db.from("stores").select("id,name,slug,mall_slug,status,created_at,phone_number,whatsapp_number,store_background_color").eq("owner_id",currentUser.id).order("created_at",{ascending:false});
+ const {data:stores,error}=await db.from("stores").select("id,name,slug,mall_slug,status,created_at,phone_number,whatsapp_number,store_background_color,store_banner_url").eq("owner_id",currentUser.id).order("created_at",{ascending:false});
  if(error){setFeedback("storeFeedback",error.message,true);return}
  ownedStores=stores||[];
  $("#productStore").innerHTML=ownedStores.length?ownedStores.map(s=>'<option value="'+s.id+'">'+escapeHtml(s.name)+' · '+escapeHtml(s.status)+'</option>').join(""):'<option value="">Create a store first</option>';
