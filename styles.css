@@ -843,3 +843,16 @@ body.seller-standalone{height:auto;min-height:100vh;overflow:visible!important;o
 @media(max-width:650px){.mall-detail-page{min-height:0;padding-bottom:22px}}
 /* The app already reserves space for the floating dock; avoid adding a second blank tail to the document. */
 body:not(.tv-home){padding-bottom:0}
+
+
+/* Mall detail and sponsor board must remain in one natural document scroll flow. */
+#mallApp{height:auto;min-height:100vh;overflow:visible}
+.mall-detail-page{height:auto;min-height:0!important;padding-bottom:24px!important;overflow:visible}
+#mallDetailContent,.mall-page-hero,.mall-page-directory{position:relative;transform:none}
+.global-ad-board-section{position:relative!important;inset:auto!important;float:none;clear:both;width:100%;height:auto;min-height:0;transform:none!important}
+.global-ad-board{position:relative;height:auto;min-height:260px;overflow:hidden}
+.global-ad-frame{height:clamp(92px,30vw,140px)}
+@media(max-width:560px){
+ .global-ad-board-section{padding-left:12px;padding-right:12px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+ .global-ad-board{min-height:260px}
+}
