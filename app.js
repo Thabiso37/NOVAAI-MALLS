@@ -183,9 +183,9 @@ async function openStore(storeId){
  // Reset scroll once when navigation starts, not after the asynchronous database requests.
  window.scrollTo({top:0,left:0,behavior:"instant"});
  const {data:store,error}=await db.from("stores").select("id,name,description,logo_url,phone_number,whatsapp_number,store_background_color").eq("id",storeId).eq("status","approved").single();
- if(error||!store){page.innerHTML='<button type="button" class="mall-page-back" id="backToMall">← Back to stores</button><p class="directory-loading">This storefront is unavailable.</p>';$("#backToMall").addEventListener("click",()=>openMall(currentMallId));return}
+ if(error||!store){page.innerHTML='<p class="directory-loading">This storefront is unavailable.</p>';return}
  const {data:products,error:productsError}=await db.from("products").select("id,name,description,price,image_url,image_urls,category,size_variants").eq("store_id",storeId).eq("status","approved").order("created_at",{ascending:false});
- if(productsError){page.innerHTML='<button type="button" class="mall-page-back" id="backToMall">← Back to stores</button><p class="directory-loading">Products could not be loaded. Please try again.</p>';$("#backToMall").addEventListener("click",()=>openMall(currentMallId));return}
+ if(productsError){page.innerHTML='<p class="directory-loading">Products could not be loaded. Please try again.</p>';return}
  const rows=products||[];
  const storeTheme=storeColorTheme(store.store_background_color);
  page.innerHTML='<button type="button" class="mall-page-back" id="backToMall">← Back to stores</button>'+
