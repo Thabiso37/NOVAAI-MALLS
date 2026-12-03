@@ -209,7 +209,7 @@ mallGrid.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.tar
 $("#closeDialog").addEventListener("click",()=>dialog.close());
 dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
 $("#sellerOpenButton").addEventListener("click",()=>{if(!document.body.classList.contains("seller-standalone"))window.location.href="seller.html";else showSeller()});
-$("#backToMalls").addEventListener("click",showMalls);
+$("#backToMalls").addEventListener("click",()=>{if(document.body.classList.contains("seller-standalone"))window.location.href="index.html#malls";else showMalls();});
 $("#showLogin").addEventListener("click",()=>setAuthMode("login"));
 $("#showSignup").addEventListener("click",()=>setAuthMode("signup"));
 $("#sellerRegisterLink").addEventListener("click",()=>setAuthMode("signup"));
