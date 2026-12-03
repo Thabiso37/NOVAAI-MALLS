@@ -1631,3 +1631,16 @@ body.mall-photo-lightbox-open{overflow:hidden}
   #mallDetailContent .mall-store-product-count{font-size:9.5px!important}
   #mallDetailContent .mall-store-card-visit{padding:9px 9px!important;font-size:10.5px!important}
 }
+
+
+/* Storefront directory: enlarge the store photo area by an additional 20%. */
+#mallDetailContent .mall-store-card .mall-store-picture-tile{
+  height:clamp(295px,38.52vw,447px)!important;
+  min-height:295px!important;
+}
+@media(max-width:650px){
+  #mallDetailContent .mall-store-card .mall-store-picture-tile{
+    height:clamp(214px,68.64vw,316px)!important;
+    min-height:214px!important;
+  }
+}
