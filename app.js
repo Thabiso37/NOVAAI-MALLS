@@ -289,12 +289,15 @@ async function uploadAsset(file){
  if(error)throw error;
  return db.storage.from("mall-store-assets").getPublicUrl(path).data.publicUrl;
 }
-$("#mallSearch").addEventListener("input",()=>renderMalls(search.value.trim()));
-$("#mallNearbyToggle").addEventListener("click",()=>{const panel=$("#mallNearbyPanel"),open=panel.hidden;panel.hidden=!open;$("#mallNearbyToggle").setAttribute("aria-expanded",String(open));if(open)$("#mallNearbyCity").focus()});
-$("#mallNearbySearch").addEventListener("click",()=>{const city=normalizeNearbyPlace($("#mallNearbyCity").value),province=normalizeNearbyPlace($("#mallNearbyProvince").value);if(!city){$("#mallNearbyStatus").textContent="Enter a town or city first. Nearby search needs a city to match mall destinations.";return}activeNearbySearch={city,province};renderMalls(search.value.trim());const count=malls.filter(m=>normalizeNearbyPlace(m.city)===city&&(!province||normalizeNearbyPlace(m.province)===province)).length;$("#mallNearbyStatus").textContent=count?count+" mall destination(s) found in "+$("#mallNearbyCity").value.trim()+". Only exact city matches are shown.":"No mall destinations are listed in that city. Try another town or city.";});
-$("#mallNearbyClear").addEventListener("click",()=>{activeNearbySearch=null;$("#mallNearbyCity").value="";$("#mallNearbyProvince").value="";$("#mallNearbyStatus").textContent="Nearby filter cleared. Showing all mall destinations.";renderMalls(search.value.trim())});
-$("#mallNearbyCity").addEventListener("keydown",e=>{if(e.key==="Enter")$("#mallNearbySearch").click()});
-$("#mallNearbyProvince").addEventListener("change",()=>{if(activeNearbySearch)$("#mallNearbySearch").click()});
+$("#mallSearch")?.addEventListener("input",()=>renderMalls(search.value.trim()));
+// The standalone seller portal does not render the mall nearby-search controls.
+// Guard those optional elements so their absence cannot stop seller auth setup.
+const nearbyToggle=$("#mallNearbyToggle"),nearbyPanel=$("#mallNearbyPanel"),nearbyCity=$("#mallNearbyCity"),nearbyProvince=$("#mallNearbyProvince"),nearbySearch=$("#mallNearbySearch"),nearbyClear=$("#mallNearbyClear"),nearbyStatus=$("#mallNearbyStatus");
+nearbyToggle?.addEventListener("click",()=>{const open=nearbyPanel.hidden;nearbyPanel.hidden=!open;nearbyToggle.setAttribute("aria-expanded",String(open));if(open)nearbyCity.focus()});
+nearbySearch?.addEventListener("click",()=>{const city=normalizeNearbyPlace(nearbyCity.value),province=normalizeNearbyPlace(nearbyProvince.value);if(!city){nearbyStatus.textContent="Enter a town or city first. Nearby search needs a city to match mall destinations.";return}activeNearbySearch={city,province};renderMalls(search.value.trim());const count=malls.filter(m=>normalizeNearbyPlace(m.city)===city&&(!province||normalizeNearbyPlace(m.province)===province)).length;nearbyStatus.textContent=count?count+" mall destination(s) found in "+nearbyCity.value.trim()+". Only exact city matches are shown.":"No mall destinations are listed in that city. Try another town or city.";});
+nearbyClear?.addEventListener("click",()=>{activeNearbySearch=null;nearbyCity.value="";nearbyProvince.value="";nearbyStatus.textContent="Nearby filter cleared. Showing all mall destinations.";renderMalls(search.value.trim())});
+nearbyCity?.addEventListener("keydown",e=>{if(e.key==="Enter")nearbySearch.click()});
+nearbyProvince?.addEventListener("change",()=>{if(activeNearbySearch)nearbySearch.click()});
 mallGrid.addEventListener("click",e=>{const card=e.target.closest("[data-mall]");if(card)openMall(card.dataset.mall)});
 mallGrid.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-mall]")){e.preventDefault();openMall(e.target.dataset.mall)}});
 $("#closeDialog").addEventListener("click",()=>dialog.close());
