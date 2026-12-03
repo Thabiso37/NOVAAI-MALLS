@@ -1364,3 +1364,10 @@ body.mall-photo-lightbox-open{overflow:hidden}
   border-radius:12px!important;
  }
 }
+
+
+/* Seller-uploaded storefront banner, matching the wide NOVAAI MARKET store cover. */
+.market-style-banner{width:100%;height:clamp(180px,32vw,280px);margin:0!important;border-radius:0!important;overflow:hidden;background:linear-gradient(135deg,#10284b,#1769e0)}
+.market-style-banner img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center}
+.seller-banner-preview{display:block;width:100%;max-height:190px;object-fit:cover;border:1px solid #dce6f0;border-radius:12px;margin:8px 0;background:#eef3f8}
+@media(max-width:560px){.market-style-banner{height:clamp(150px,42vw,210px)}}
