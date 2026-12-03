@@ -15,7 +15,10 @@ function storeColorTheme(value){const background=/^#[0-9a-f]{6}$/i.test(String(v
 const slugify=value=>value.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function setFeedback(id,msg,isError=false){const el=$("#"+id);el.textContent=msg;el.classList.toggle("error",isError)}
 async function loadMallDestinations(){
- if(!db){renderMalls();return}
+ // Render built-in destinations immediately so the Malls page is never blank
+ // while the public database request is loading or temporarily unavailable.
+ renderMalls();
+ if(!db){return}
  const {data,error}=await db.from("mall_destinations").select("slug,name,city,province,image_url,communities").eq("is_active",true).order("name");
  if(error){console.warn("Could not load mall destinations:",error);renderMalls();return}
  const logos={"vaal-on-mall":"assets/vaal-on-mall.svg","botshabelo-on-mall":"assets/botshabelo-on-mall.svg"};
