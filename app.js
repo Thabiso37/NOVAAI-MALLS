@@ -53,11 +53,12 @@ function renderMalls(query=""){
 }
 let currentMallId=null;
 function setTopMallTitle(name){
- const title=$("#mallBrandName"),suffix=$("#mallBrandSuffix"),tagline=$("#mallBrandTagline");
+ const title=$("#mallBrandName"),suffix=$("#mallBrandSuffix"),tagline=$("#mallBrandTagline"),back=$("#mallHeaderBack");
  if(!title)return;
  title.textContent=name||"NOVAAI";
  if(suffix)suffix.hidden=!!name;
  if(tagline)tagline.hidden=!!name;
+ if(back){back.hidden=!name;back.onclick=showMallListing;}
 }
 function showMallListing(){
  setTopMallTitle("");
@@ -166,7 +167,7 @@ async function openMall(id){
  $("#mallDetailPage").hidden=false;
  window.scrollTo({top:0,left:0,behavior:"instant"});
  const page=$("#mallDetailContent");
-  page.innerHTML='<button type="button" class="mall-page-back" id="backToMallList">← All malls</button><div class="mall-page-hero"><section class="mall-advertising-section mall-advertising-hero" aria-label="Mall advertising"><div class="mall-ad-display" id="mallAdvertisingBoard"><div class="mall-ad-empty"><span>✦</span><b>Advertising space</b><small>Featured promotions will appear here.</small></div></div></section><div class="mall-page-directory"><div class="mall-store-list" id="liveStoreGrid"><p class="directory-loading">Loading stores…</p></div></div>';
+  page.innerHTML='<button type="button" class="mall-page-back" id="backToMallList">All malls</button><div class="mall-page-hero"><section class="mall-advertising-section mall-advertising-hero" aria-label="Mall advertising"><div class="mall-ad-display" id="mallAdvertisingBoard"><div class="mall-ad-empty"><span>✦</span><b>Advertising space</b><small>Featured promotions will appear here.</small></div></div></section><div class="mall-page-directory"><div class="mall-store-list" id="liveStoreGrid"><p class="directory-loading">Loading stores…</p></div></div>';
  $("#backToMallList").addEventListener("click",showMallListing);
  loadMallAdvertisingBoard(id,$("#mallAdvertisingBoard"));
  if(!db){$("#liveStoreGrid").innerHTML='<p class="directory-loading">The store directory is reconnecting. Please try again shortly.</p>';return}
