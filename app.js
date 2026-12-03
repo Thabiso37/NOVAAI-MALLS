@@ -175,7 +175,7 @@ async function openStore(storeId){
  window.scrollTo({top:0,left:0,behavior:"instant"});
  const {data:store,error}=await db.from("stores").select("id,name,description,logo_url,phone_number,whatsapp_number").eq("id",storeId).eq("status","approved").single();
  if(error||!store){page.innerHTML='<button type="button" class="mall-page-back" id="backToMall">← Back to stores</button><p class="directory-loading">This storefront is unavailable.</p>';$("#backToMall").addEventListener("click",()=>openMall(currentMallId));return}
- const {data:products,error:productsError}=await db.from("products").select("id,name,description,price,image_url,category,size_variants").eq("store_id",storeId).eq("status","approved").order("created_at",{ascending:false});
+ const {data:products,error:productsError}=await db.from("products").select("id,name,description,price,image_url,image_urls,category,size_variants").eq("store_id",storeId).eq("status","approved").order("created_at",{ascending:false});
  if(productsError){page.innerHTML='<button type="button" class="mall-page-back" id="backToMall">← Back to stores</button><p class="directory-loading">Products could not be loaded. Please try again.</p>';$("#backToMall").addEventListener("click",()=>openMall(currentMallId));return}
  const rows=products||[];
  page.innerHTML='<button type="button" class="mall-page-back" id="backToMall">← Back to stores</button>'+
@@ -201,14 +201,14 @@ async function openMallProduct(product,store){
  const money="R "+Number(product.price||0).toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2});
  page.innerHTML='<button type="button" class="mall-page-back" id="backToProductStore">← Back to store</button>'+
  '<section class="mall-product-detail">'+
- '<div class="mall-product-detail-photo">'+(product.image_url?'<img src="'+escapeHtml(product.image_url)+'" alt="'+escapeHtml(product.name||"Product photo")+'">':'<div class="market-style-product-placeholder">N</div>')+'<span class="mall-photo-hint">Product photo · Tap to view</span><span class="mall-photo-pagination"><i></i></span><button type="button" class="mall-product-share" id="shareMallProduct" aria-label="Share product" title="Share product"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"></path></svg></button></div>'+
+ '<div class="mall-product-detail-photo">'+(product.image_url?'<img id="mallMainProductPhoto" class="mall-main-product-photo" src="'+escapeHtml(product.image_url)+'" alt="'+escapeHtml(product.name||"Product photo")+'" tabindex="0" role="button" aria-label="View product photo full screen">':'<div class="market-style-product-placeholder">N</div>')+'<span class="mall-photo-hint">Tap photo to view full screen</span><span class="mall-photo-pagination">'+(Array.isArray(product.image_urls)&&product.image_urls.length>1?escapeHtml("1 / "+Math.min(product.image_urls.length,5)):"")+'</span><button type="button" class="mall-product-share" id="shareMallProduct" aria-label="Share product" title="Share product"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"></path></svg></button></div>'+
  '<div class="mall-product-detail-content"><p class="mall-product-category">'+escapeHtml(product.category||"GENERAL")+'</p><h1>'+escapeHtml(product.name||"Product")+'</h1><div class="mall-product-price-row"><div class="mall-product-detail-price">'+money+'</div><span class="mall-product-availability">Ask seller</span></div>'+
  '<section class="mall-product-description"><h2>Product information</h2><p>'+escapeHtml(product.description||"The seller has not supplied a product description.")+'</p></section>'+'<section class="mall-clothing-sizes" id="mallClothingSizes" hidden><div class="mall-clothing-size-heading"><div><p class="eyebrow">FIND YOUR FIT</p><h2>Select a size</h2></div><span class="mall-clothing-selected-label" id="clothingSelectedLabel">Select size</span></div><div class="mall-clothing-size-chips" id="clothingSizeChips"></div><div class="mall-clothing-measurements" id="clothingMeasurements" aria-live="polite"><b>Garment measurements</b><p>Select a size to view its measurements.</p></div></section>'+
  '<section class="mall-product-seller"><div class="mall-seller-identity"><span class="mall-seller-avatar">'+escapeHtml((store.name||"S").trim().charAt(0).toUpperCase())+'</span><div><h2>'+escapeHtml(store.name)+'</h2><p class="mall-approved-label">APPROVED SELLER <svg viewBox="0 0 20 20" aria-label="Approved seller" role="img"><path d="M10 1.5 12.4 3l3-.1.9 2.8 2.2 2-1 2.8.5 2.9-2.5 1.7-1.2 2.7-3-.4-2.7 1.3-2.2-2-3-.5-.5-2.9-2.1-2 1-2.8-.5-2.9 2.5-1.7 1.2-2.7 3 .4z" fill="currentColor"/><path d="m6.2 10.1 2.4 2.3 5.1-5" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></p></div></div><p class="mall-product-seller-note">Contact the seller directly about this product.</p><div class="mall-product-contact">'+
  (phone?'<a class="mall-product-contact-button mall-call-button" href="'+escapeHtml(callHref)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2Z"/></svg>Call Seller</a>':'')+
  (waHref?'<a class="mall-product-contact-button mall-whatsapp-button" href="'+escapeHtml(waHref)+'" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5Z"/><path d="M8.2 7.8c.3-.5.6-.5.9-.5h.5l1.1 2.4-.8.9c.7 1.3 1.7 2.2 3 2.8l.8-.9 2.4 1.1v.5c0 .4-.2.8-.6 1-1 .5-2.5.1-4.2-.8-1.7-.9-3.3-2.5-4-4.1-.5-1.2-.2-2 .9-2.4Z"/></svg>WhatsApp Seller</a>':'')+
  ((!phone&&!waHref)?'<p class="mall-no-contact">Seller contact details have not been added yet.</p>':'')+
- '</div></section></div></section>';
+ '</div></section></div></section>'+(Array.isArray(product.image_urls)&&product.image_urls.length>1?'<div class="mall-product-gallery" aria-label="Product photos">'+product.image_urls.slice(0,5).map((url,index)=>'<button type="button" class="mall-product-thumb '+(index===0?'active':'')+'" data-photo-index="'+index+'" aria-label="View photo '+(index+1)+'"><img src="'+escapeHtml(url)+'" alt="'+escapeHtml((product.name||"Product")+' photo '+(index+1))+'"></button>').join("")+'</div>':'')+'<div id="mallPhotoLightbox" class="mall-photo-lightbox" hidden role="dialog" aria-modal="true" aria-label="Product photo full screen"><button type="button" class="mall-photo-lightbox-close" aria-label="Close full screen photo">×</button><img id="mallLightboxImage" alt="'+escapeHtml(product.name||"Product photo")+'"></div>';
  if(isClothingCategory(product.category)){
   const variants=Array.isArray(product.size_variants)?product.size_variants:[];
   if(variants.length){
@@ -227,6 +227,16 @@ async function openMallProduct(product,store){
    if(selected&&Number(selected.stock)>0)showVariant(selected);else if(selected){label.textContent="Out of stock";measure.innerHTML='<b>'+escapeHtml(selected.size)+'</b><p>This size is currently out of stock.</p>'}
   }
  }
+ const gallery=Array.isArray(product.image_urls)&&product.image_urls.length?product.image_urls.slice(0,5):(product.image_url?[product.image_url]:[]);
+ const mainPhoto=$("#mallMainProductPhoto"),lightbox=$("#mallPhotoLightbox"),lightboxImage=$("#mallLightboxImage");
+ const showPhoto=index=>{if(!mainPhoto||!gallery[index])return;mainPhoto.src=gallery[index];const pager=page.querySelector(".mall-photo-pagination");if(pager)pager.textContent=(index+1)+" / "+gallery.length;page.querySelectorAll(".mall-product-thumb").forEach((b,i)=>b.classList.toggle("active",i===index));};
+ const openLightbox=()=>{if(!mainPhoto||!lightbox)return;lightboxImage.src=mainPhoto.src;lightbox.hidden=false;document.body.classList.add("mall-photo-lightbox-open");};
+ const closeLightbox=()=>{if(!lightbox)return;lightbox.hidden=true;lightboxImage.removeAttribute("src");document.body.classList.remove("mall-photo-lightbox-open");};
+ if(mainPhoto){mainPhoto.addEventListener("click",openLightbox);mainPhoto.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openLightbox();}});}
+ page.querySelectorAll(".mall-product-thumb").forEach(button=>button.addEventListener("click",()=>showPhoto(Number(button.dataset.photoIndex))));
+ if(lightbox){lightbox.querySelector(".mall-photo-lightbox-close").addEventListener("click",closeLightbox);lightbox.addEventListener("click",e=>{if(e.target===lightbox)closeLightbox();});}
+ const lightboxEsc=e=>{if(e.key==="Escape"&&lightbox&&!lightbox.hidden){closeLightbox();document.removeEventListener("keydown",lightboxEsc);}};
+ document.addEventListener("keydown",lightboxEsc);
  $("#backToProductStore").addEventListener("click",()=>openStore(store.id));
  $("#shareMallProduct").addEventListener("click",async()=>{
   const shareUrl=new URL(window.location.href);shareUrl.searchParams.set("store",store.id);
@@ -324,17 +334,19 @@ $("#createStoreForm").addEventListener("submit",async e=>{
  });
 
 $("#productCategory").addEventListener("change",()=>{$("#clothingSizeFields").hidden=!isClothingCategory($("#productCategory").value)});
+$("#productImage").addEventListener("change",()=>{const files=Array.from($("#productImage").files||[]),preview=$("#productImagePreview");preview.innerHTML="";if(files.length>5){setFeedback("productFeedback","Choose no more than 5 product photos.",true);$("#productImage").value="";return;}files.forEach((file,index)=>{const url=URL.createObjectURL(file),img=document.createElement("img");img.src=url;img.alt="Selected product photo "+(index+1);img.onload=()=>URL.revokeObjectURL(url);preview.appendChild(img);});setFeedback("productFeedback",files.length?files.length+" photo(s) selected.": "");});
+
 $("#createProductForm").addEventListener("submit",async e=>{
 
  e.preventDefault();if(!currentUser)return;setFeedback("productFeedback","Submitting product…");
  try{
   const store=ownedStores.find(s=>s.id===$("#productStore").value);if(!store)throw new Error("Create a storefront first.");
-  const image_url=await uploadAsset($("#productImage").files[0]);
+  const selectedFiles=Array.from($("#productImage").files||[]);if(selectedFiles.length>5)throw new Error("Choose no more than 5 product photos.");const image_urls=await Promise.all(selectedFiles.map(file=>uploadAsset(file)));const image_url=image_urls[0]||null;
   const category=$("#productCategory").value.trim()||"General";
   const size_variants=isClothingCategory(category)?Array.from(document.querySelectorAll("[data-size-row]")).map(row=>{const v={size:row.dataset.sizeRow};row.querySelectorAll("[data-size-field]").forEach(input=>{v[input.dataset.sizeField]=Number(input.value||0)});return v}).filter(v=>v.stock>0||v.shoulder_cm>0||v.bust_cm>0||v.length_cm>0||v.sleeve_length_cm>0):[];
-  const payload={store_id:store.id,owner_id:currentUser.id,name:$("#productName").value.trim(),description:$("#productDescription").value.trim(),category,price:Number($("#productPrice").value),image_url,size_variants,status:"pending"};
+  const payload={store_id:store.id,owner_id:currentUser.id,name:$("#productName").value.trim(),description:$("#productDescription").value.trim(),category,price:Number($("#productPrice").value),image_url,image_urls,size_variants,status:"pending"};
   const {error}=await db.from("products").insert(payload);if(error)throw error;
-  e.target.reset();$("#clothingSizeFields").hidden=true;setFeedback("productFeedback","Product submitted for review.");await loadSellerDashboard();
+  e.target.reset();$("#clothingSizeFields").hidden=true;$("#productImagePreview").innerHTML="";setFeedback("productFeedback","Product submitted for review.");await loadSellerDashboard();
  }catch(err){setFeedback("productFeedback",err.message||"Could not submit product.",true)}
 });
 // Seller auth refreshes explicitly on page load, sign-in and sign-out to prevent duplicate layout updates during scrolling.
