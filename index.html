@@ -133,7 +133,7 @@ overlay.addEventListener("click",function(event){if(event.target===video||event.
 refreshAds();setInterval(refreshAds,15000);
 const scenes=["scene-one","scene-two","scene-three","scene-four","scene-five"],durations=[8,5,10,7,10];let current=0,started=Date.now();const scene=document.getElementById("visualScene");
 setInterval(function(){if(scene&&Date.now()-started>=durations[current]*1000){current=(current+1)%scenes.length;scene.className="visual-scene "+scenes[current];started=Date.now();}},250);
-let touchY=null;document.addEventListener("touchstart",function(e){touchY=e.changedTouches[0].clientY;},{passive:true});document.addEventListener("touchend",function(e){if(touchY===null)return;if(touchY-e.changedTouches[0].clientY>70)document.dispatchEvent(new Event("showMalls"));touchY=null;},{passive:true});document.addEventListener("keydown",function(e){if(e.key==="ArrowUp")document.dispatchEvent(new Event("showMalls"));});
+let touchY=null,touchStartedOnTv=false;document.addEventListener("touchstart",function(e){touchStartedOnTv=document.body.classList.contains("tv-home")&&!!e.target.closest("#tvHome");touchY=e.changedTouches[0].clientY;},{passive:true});document.addEventListener("touchend",function(e){if(touchY===null)return;const swipeUp=touchY-e.changedTouches[0].clientY>70;if(touchStartedOnTv&&document.body.classList.contains("tv-home")&&swipeUp)document.dispatchEvent(new Event("showMalls"));touchY=null;touchStartedOnTv=false;},{passive:true});document.addEventListener("keydown",function(e){if(e.key==="ArrowUp"&&document.body.classList.contains("tv-home"))document.dispatchEvent(new Event("showMalls"));});
 })();
 </script>
 <script>
