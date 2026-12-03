@@ -912,3 +912,9 @@ body:not(.tv-home){height:auto!important;min-height:100svh;overflow-x:hidden!imp
 #mallApp{height:auto!important;min-height:100svh!important;overflow:visible!important}
 .malls-page-section{min-height:0!important}
 .mall-detail-page{height:auto!important;min-height:0!important;overflow:visible!important}
+
+
+/* Remove excess blank space after the footer/ad board while retaining room for the floating navigation. */
+#mallApp{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+.global-ad-board-section{padding-bottom:0!important;margin-bottom:0!important}
+@media(max-width:560px){.global-ad-board-section{padding-bottom:0!important}}
