@@ -47,12 +47,25 @@ async function loadMallAdvertisingBoard(mallId,host){
  const ads=(data||[]).filter(ad=>(ad.media_type==="video"?ad.video_url:ad.image_url)&&/^https:\/\//i.test(ad.media_type==="video"?ad.video_url:ad.image_url));
  if(error||!ads.length){host.innerHTML='<div class="mall-ad-empty"><span>✦</span><b>Advertising board</b><small>Featured promotions will appear here.</small></div>';return}
  let index=0;
+ // Create the board and both media nodes once. Rotation only changes sources/text/visibility.
+ const link=document.createElement("a");link.className="mall-ad-link";link.target="_blank";link.rel="noopener noreferrer";
+ const frame=document.createElement("div");frame.className="mall-ad-frame";
+ const img=document.createElement("img");img.className="mall-ad-media";img.alt="Mall advertisement";img.loading="eager";
+ const video=document.createElement("video");video.className="mall-ad-media";video.autoplay=true;video.muted=true;video.playsInline=true;video.loop=true;video.preload="metadata";video.setAttribute("playsinline","");
+ const tag=document.createElement("span");tag.className="mall-ad-label";tag.textContent="ADVERTISEMENT";
+ const title=document.createElement("span");title.className="mall-ad-title";
+ frame.append(img,video,tag,title);link.append(frame);host.replaceChildren(link);
  const show=()=>{
-  if(!host.isConnected)return;
-  const ad=ads[index];
-  const media=ad.media_type==="video"?'<video class="mall-ad-media" src="'+escapeHtml(ad.video_url)+'" autoplay muted playsinline loop></video>':'<img class="mall-ad-media" src="'+escapeHtml(ad.image_url)+'" alt="'+escapeHtml(ad.title||"Advertisement")+'" loading="eager">';
-  const content='<div class="mall-ad-frame">'+media+'<span class="mall-ad-label">ADVERTISEMENT</span>'+(ad.title?'<span class="mall-ad-title">'+escapeHtml(ad.title)+'</span>':'')+'</div>';
-  host.innerHTML=ad.click_url&&/^https:\/\//i.test(ad.click_url)?'<a class="mall-ad-link" href="'+escapeHtml(ad.click_url)+'" target="_blank" rel="noopener noreferrer" aria-label="Open '+escapeHtml(ad.title||"advertisement")+'">'+content+'</a>':content;
+  if(!host.isConnected||currentMallId!==mallId)return;
+  const ad=ads[index],isVideo=ad.media_type==="video";
+  img.hidden=isVideo;video.hidden=!isVideo;
+  const src=isVideo?ad.video_url:ad.image_url;
+  const media=isVideo?video:img;
+  if(media.getAttribute("src")!==src)media.setAttribute("src",src);
+  if(isVideo){video.play().catch(()=>{});}else{video.alt=ad.title||"Mall advertisement";video.decode?.().catch(()=>{});}
+  if(ad.click_url&&/^https:\/\//i.test(ad.click_url)){link.href=ad.click_url;link.setAttribute("aria-label","Open "+(ad.title||"advertisement"));}
+  else{link.removeAttribute("href");link.removeAttribute("aria-label");}
+  title.textContent=ad.title||"";title.hidden=!ad.title;
  };
  show();
  if(ads.length>1)mallAdRotationTimer=setInterval(()=>{index=(index+1)%ads.length;show()},10000);
@@ -60,6 +73,7 @@ async function loadMallAdvertisingBoard(mallId,host){
 let globalAdRotationTimer=null;
 async function loadGlobalAdvertisingBoard(){
  const host=$("#globalAdvertisingBoard");if(!host)return;
+ if(globalAdRotationTimer){clearInterval(globalAdRotationTimer);globalAdRotationTimer=null}
  host.innerHTML='<div class="global-ad-empty"><span>✦</span><b>Advertising board</b><small>Loading featured promotions…</small></div>';
  if(!db)return;
  const {data,error}=await db.from("mall_advertisements").select("id,title,media_type,image_url,video_url,click_url,sort_order,created_at").eq("is_active",true).is("mall_slug",null).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
@@ -67,55 +81,31 @@ async function loadGlobalAdvertisingBoard(){
  const ads=(data||[]).filter(ad=>(ad.media_type==="video"?ad.video_url:ad.image_url)&&/^https:\/\//i.test(ad.media_type==="video"?ad.video_url:ad.image_url));
  if(error||!ads.length){host.innerHTML='<div class="global-ad-empty"><span>✦</span><b>Advertising board</b><small>Featured promotions and announcements will appear here.</small></div>';return}
  let index=0;
- // Build the display shell once. Rotations update media/text only, never replace
- // the board or its frame, so the page layout and the reader's scroll position stay put.
- const link=document.createElement("a");
- link.className="global-ad-link";
- link.target="_blank";
- link.rel="noopener noreferrer";
- const frame=document.createElement("div");
- frame.className="global-ad-frame";
- const tag=document.createElement("span");
- tag.className="global-ad-tag";
- tag.textContent="ADVERTISEMENT";
- const title=document.createElement("span");
- title.className="global-ad-title";
- const pagination=document.createElement("span");
- pagination.className="global-ad-pagination";
- frame.append(tag,title,pagination);
- link.append(frame);
- host.replaceChildren(link);
+ // Keep a fixed DOM tree and fixed media slots for every rotation.
+ const link=document.createElement("a");link.className="global-ad-link";link.target="_blank";link.rel="noopener noreferrer";
+ const frame=document.createElement("div");frame.className="global-ad-frame";
+ const img=document.createElement("img");img.className="global-ad-media";img.alt="Featured promotion";img.loading="eager";
+ const video=document.createElement("video");video.className="global-ad-media";video.autoplay=true;video.muted=true;video.playsInline=true;video.loop=true;video.preload="metadata";video.setAttribute("playsinline","");
+ const tag=document.createElement("span");tag.className="global-ad-tag";tag.textContent="ADVERTISEMENT";
+ const title=document.createElement("span");title.className="global-ad-title";
+ const pagination=document.createElement("span");pagination.className="global-ad-pagination";
+ frame.append(img,video,tag,title,pagination);link.append(frame);host.replaceChildren(link);
  const show=()=>{
   if(!host.isConnected)return;
-  const ad=ads[index];
-  const isVideo=ad.media_type==="video";
-  let media=frame.querySelector(".global-ad-media");
-  if(!media||media.tagName!==(isVideo?"VIDEO":"IMG")){
-   const next=document.createElement(isVideo?"video":"img");
-   next.className="global-ad-media";
-   if(isVideo){next.autoplay=true;next.muted=true;next.playsInline=true;next.loop=true;next.setAttribute("playsinline","");}
-   frame.insertBefore(next,tag);
-   if(media)media.remove();
-   media=next;
-  }
+  const ad=ads[index],isVideo=ad.media_type==="video",media=isVideo?video:img;
+  img.hidden=isVideo;video.hidden=!isVideo;
   const src=isVideo?ad.video_url:ad.image_url;
   if(media.getAttribute("src")!==src)media.setAttribute("src",src);
-  if(isVideo){media.play?.().catch(()=>{});}
-  else media.alt=ad.title||"Featured promotion";
-  if(ad.click_url&&/^https:\/\//i.test(ad.click_url)){
-   link.href=ad.click_url;link.setAttribute("aria-label","Open "+(ad.title||"featured promotion"));
-  }else{
-   link.removeAttribute("href");link.removeAttribute("aria-label");
-  }
-  title.textContent=ad.title||"";
-  title.hidden=!ad.title;
-  pagination.textContent=ads.length>1?(index+1)+" / "+ads.length:"";
-  pagination.hidden=ads.length<=1;
+  if(isVideo){video.play().catch(()=>{});}else{img.alt=ad.title||"Featured promotion";img.decode?.().catch(()=>{});}
+  if(ad.click_url&&/^https:\/\//i.test(ad.click_url)){link.href=ad.click_url;link.setAttribute("aria-label","Open "+(ad.title||"featured promotion"));}
+  else{link.removeAttribute("href");link.removeAttribute("aria-label");}
+  title.textContent=ad.title||"";title.hidden=!ad.title;
+  pagination.textContent=ads.length>1?(index+1)+" / "+ads.length:"";pagination.hidden=ads.length<=1;
  };
  show();
- if(globalAdRotationTimer)clearInterval(globalAdRotationTimer);
  if(ads.length>1)globalAdRotationTimer=setInterval(()=>{index=(index+1)%ads.length;show()},10000);
 }
+
 async function openMall(id){
  const mall=malls.find(m=>m.id===id);if(!mall)return;
  currentMallId=id;
