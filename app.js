@@ -161,7 +161,7 @@ async function openStore(storeId){
   const shareData={title:store.name+" | NOVAAI MALLS",text:"Visit "+store.name+" on NOVAAI MALLS.",url:shareUrl.toString()};
   try{if(navigator.share){await navigator.share(shareData)}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareData.url);const b=$("#shareStoreButton");b.setAttribute("aria-label","Store link copied");b.title="Store link copied";setTimeout(()=>{if(b.isConnected){b.setAttribute("aria-label","Share this store");b.title="Share this store"}},2200)}else{window.prompt("Copy this store link:",shareData.url)}}catch(err){if(err.name!=="AbortError")window.prompt("Copy this store link:",shareData.url)}
  });
- window.scrollTo({top:0,behavior:"smooth"});
+ window.scrollTo({top:0,left:0,behavior:"instant"});
 }
 async function openMallProduct(product,store){
  const page=$("#mallDetailContent");if(!product||!store)return;
@@ -204,7 +204,7 @@ async function openMallProduct(product,store){
   const data={title:(product.name||"Product")+" | NOVAAI MALLS",text:"View "+(product.name||"this product")+" from "+store.name+" on NOVAAI MALLS.",url:shareUrl.toString()};
   try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(data.url);const b=$("#shareMallProduct");b.title="Link copied";b.setAttribute("aria-label","Link copied")}else window.prompt("Copy product link:",data.url)}catch(err){if(err.name!=="AbortError")window.prompt("Copy product link:",data.url)}
  });
- window.scrollTo({top:0,behavior:"smooth"});
+ window.scrollTo({top:0,left:0,behavior:"instant"});
 }
 function showSeller(){ $("#malls").hidden=true;$("#mallDetailPage").hidden=true;$("#sellerArea").hidden=false;refreshAuth();}
 function showMalls(){ $("#sellerArea").hidden=true;$("#mallDetailPage").hidden=true;$("#malls").hidden=false;window.scrollTo(0,0);}
