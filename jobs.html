@@ -114,7 +114,7 @@ $("ghForm").addEventListener("submit",async e=>{
  if(!user){const email=prompt("Enter your email address to sign in or create a free account:");if(!email)return;const password=prompt("Enter your password (at least 8 characters):");if(!password)return;
   let result=await db.auth.signInWithPassword({email,password});
   if(result.error){const create=confirm("Sign-in did not work. Would you like to create a free account with this email?");if(!create)return;result=await db.auth.signUp({email,password});}
-  if(result.error){status(result.error.message);return;}user=result.data.user||result.data.session?.user;if(!user){status("Check your email to confirm your account, then sign in and submit your profile.");return;}
+  if(result.error){status(result.error.message);return;}user=result.data.session?.user||null;if(!user){status("Check your email to confirm your account, then sign in and submit your profile. Your profile has not been submitted yet.");return;}
  }
  const files=Array.from($("ghPhotos").files||[]);if(files.length>6){status("Please choose no more than 6 photos.");return;}
  for(const f of files){if(!["image/jpeg","image/png","image/webp"].includes(f.type)||f.size>5*1024*1024){status("Each photo must be JPG, PNG or WebP and no larger than 5 MB.");return;}}
