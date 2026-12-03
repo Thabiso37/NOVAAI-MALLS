@@ -66,6 +66,48 @@ function loadFooterAds(){
   render();
  }).catch(e=>console.error("Footer advertising recovery:",e));
 }
+async function enterMall(mall){
+ const directory=$("malls"),detail=$("mallDetailPage"),content=$("mallDetailContent");
+ if(!mall||!detail||!content)return;
+ if(directory)directory.hidden=true;
+ if($("sellerArea"))$("sellerArea").hidden=true;
+ if($("mallApp")){$("mallApp").hidden=false;$("mallApp").style.display="block";}
+ detail.hidden=false;
+ document.body.classList.remove("tv-home");
+ const title=$("mallBrandName"),suffix=$("mallBrandSuffix"),tagline=$("mallBrandTagline"),back=$("mallHeaderBack");
+ if(title)title.textContent=mall.name||"NOVAAI";
+ if(suffix)suffix.hidden=true;if(tagline)tagline.hidden=true;
+ if(back){back.hidden=false;back.onclick=showDirectory;}
+ if($("globalAdBoardSection"))$("globalAdBoardSection").hidden=true;
+ if($("footer2AdBoardSection"))$("footer2AdBoardSection").hidden=true;
+ $("mallsNavButton")?.classList.add("active");
+ content.innerHTML='<div class="mall-page-hero"><section class="mall-advertising-section mall-advertising-hero" aria-label="Mall advertising"><div class="mall-ad-display" id="mallAdvertisingBoard"><div class="mall-ad-empty"><span>✦</span><b>Advertising space</b><small>Loading promotions…</small></div></div></section><div class="mall-page-directory"><div class="mall-store-list" id="liveStoreGrid"><p class="directory-loading">Loading approved stores…</p></div></div></div>';
+ window.scrollTo({top:0,left:0,behavior:"instant"});
+ try{
+  const ads=await rows("mall_advertisements?select=id,title,media_type,image_url,video_url,click_url&is_active=eq.true&placement=eq.mall&mall_slug=eq."+encodeURIComponent(mall.slug)+"&order=sort_order.asc");
+  const board=$("mallAdvertisingBoard");
+  if(board&&ads.length){
+   let i=0;
+   const show=()=>{
+    const ad=ads[i%ads.length],src=ad.media_type==="video"?ad.video_url:ad.image_url;
+    if(!src)return;
+    const link=document.createElement("a");link.className="mall-ad-link";
+    if(ad.click_url&&/^https:\/\//i.test(ad.click_url)){link.href=ad.click_url;link.target="_blank";link.rel="noopener noreferrer";}
+    const frame=document.createElement("div");frame.className="mall-ad-frame";
+    const media=document.createElement(ad.media_type==="video"?"video":"img");media.className="mall-ad-media";
+    if(ad.media_type==="video"){media.src=src;media.autoplay=true;media.muted=true;media.loop=true;media.playsInline=true;media.setAttribute("playsinline","");media.play().catch(()=>{});}
+    else{media.src=src;media.alt=ad.title||"Mall advertisement";}
+    frame.append(media);link.append(frame);board.replaceChildren(link);
+   };
+   show();if(ads.length>1){if(adTimer)clearInterval(adTimer);adTimer=setInterval(()=>{i++;show();},10000);}
+  }
+  const stores=await rows("stores?select=id,name,slug,description,logo_url,store_banner_url&mall_slug=eq."+encodeURIComponent(mall.slug)+"&status=eq.approved&order=created_at.desc");
+  const grid=$("liveStoreGrid");if(!grid||detail.hidden)return;
+  if(!stores.length){grid.innerHTML='<div class="no-live-stores"><span>✦</span><b>Be one of the first stores here.</b><p>This destination is ready for independent sellers. Approved stores will appear here automatically.</p></div>';return;}
+  grid.innerHTML=stores.map(st=>'<button class="mall-store-card" type="button" data-fallback-store="'+safe(st.id)+'"><span class="mall-store-picture-tile">'+(st.store_banner_url||st.logo_url?'<img loading="lazy" src="'+safe(st.store_banner_url||st.logo_url)+'" alt="'+safe(st.name)+' storefront">':'<span class="mall-store-picture-fallback"></span>')+'</span><span class="mall-store-card-content"><span class="mall-store-card-identity"><span class="mall-store-card-logo">'+(st.logo_url?'<img loading="lazy" src="'+safe(st.logo_url)+'" alt="">':'<b>'+safe((st.name||"S").slice(0,1).toUpperCase())+'</b>')+'</span><span class="mall-store-card-copy"><strong class="mall-store-name">'+safe(st.name)+'</strong><small class="mall-store-approved">✓ Approved store</small></span></span><span class="mall-store-description">'+safe(st.description||"")+'</span><span class="mall-store-card-bottom"><span class="mall-store-product-count">Visit this store</span><span class="mall-store-card-visit">Visit Store ›</span></span></span></button>').join("");
+  grid.querySelectorAll("[data-fallback-store]").forEach(btn=>btn.addEventListener("click",()=>{if(typeof window.openStore==="function")window.openStore(btn.dataset.fallbackStore);else{const st=stores.find(x=>x.id===btn.dataset.fallbackStore);if(st)grid.innerHTML='<button type="button" class="mall-page-back" id="fallbackBack">← Back to stores</button><h2>'+safe(st.name)+'</h2><p>'+safe(st.description||"")+'</p>';$("fallbackBack")?.addEventListener("click",()=>enterMall(mall));}}));
+ }catch(err){console.error("Could not open mall:",err);const grid=$("liveStoreGrid");if(grid)grid.innerHTML='<p class="directory-loading">This mall is temporarily unavailable. Please try again.</p>';}
+}
 function showDirectory(){
  if($("tvHome"))$("tvHome").hidden=true;
  if($("mallApp")){$("mallApp").hidden=false;$("mallApp").style.display="block";}
@@ -80,6 +122,19 @@ function showDirectory(){
 }
 document.addEventListener("DOMContentLoaded",function(){
  $("mallsNavButton")?.addEventListener("click",e=>{e.preventDefault();showDirectory();},true);
+ $("mallGrid")?.addEventListener("click",e=>{
+  const card=e.target.closest("[data-mall]");if(!card)return;
+  const mall=allMalls.find(m=>m.slug===card.dataset.mall)||allMalls.find(m=>m.id===card.dataset.mall);
+  if(!mall)return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  enterMall(mall);
+ },true);
+ $("mallGrid")?.addEventListener("keydown",e=>{
+  if(e.key!=="Enter"&&e.key!==" ")return;
+  const card=e.target.closest("[data-mall]");if(!card)return;
+  const mall=allMalls.find(m=>m.slug===card.dataset.mall)||allMalls.find(m=>m.id===card.dataset.mall);
+  if(!mall)return;e.preventDefault();e.stopPropagation();enterMall(mall);
+ },true);
  $("mallSearch")?.addEventListener("input",()=>renderCards(allMalls));
  $("mallNearbyToggle")?.addEventListener("click",()=>{
   const panel=$("mallNearbyPanel");if(!panel)return;
