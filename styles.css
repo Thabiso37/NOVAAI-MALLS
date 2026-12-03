@@ -1381,3 +1381,9 @@ body.mall-photo-lightbox-open{overflow:hidden}
 .mall-page-hero .mall-advertising-hero .mall-ad-empty b{font-size:15px;letter-spacing:.01em}
 .mall-page-hero .mall-advertising-hero .mall-ad-empty small{font-size:11px;color:#c0d3ea}
 @media(max-width:650px){.mall-page-hero .mall-advertising-hero{margin:12px 12px 0;width:calc(100% - 24px);padding:7px;border-radius:17px}.mall-page-hero .mall-advertising-hero .mall-ad-display{height:clamp(170px,52vw,230px);min-height:170px;border-radius:11px}.mall-page-hero .mall-advertising-hero .mall-ad-display:before{top:9px;left:9px;font-size:8px}}
+
+/* Back control beside the active mall name in the top header. */
+.mall-header-back{flex:0 0 auto;width:36px;height:36px;display:grid;place-items:center;border:1px solid #d9e5f2;border-radius:11px;background:#f4f8fd;color:#174a80;font-size:22px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(12,43,79,.08)}
+.mall-header-back[hidden]{display:none}
+.mall-header-back:focus-visible{outline:3px solid #55a8ff;outline-offset:2px}
+.mall-page-back{font-size:12px}
