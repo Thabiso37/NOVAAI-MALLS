@@ -1,7 +1,7 @@
 const SUPABASE_URL="https://naeaddqpkhedqwmgqqme.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable__p7FH1vEdQH8SYKczGO4Xg_sqQ2eO0A";
 let db=null;
-try{if(window.supabase?.createClient)db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY)}catch(error){console.warn("NOVAAI MALLS connection is unavailable:",error)}
+try{if(window.supabase?.createClient){const sellerAuthPage=document.body.classList.contains("seller-standalone");db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,sellerAuthPage?{auth:{storageKey:"novaai_malls_seller_auth"}}:{auth:{storageKey:"novaai_malls_public_auth"}})}}catch(error){console.warn("NOVAAI MALLS connection is unavailable:",error)}
 let malls=[
  {id:"vaal-on-mall",name:"Vaal on Mall",city:"Vanderbijlpark",province:"Gauteng",logo:"assets/vaal-on-mall.svg",description:"A digital shopping destination for independent businesses across the Vaal."},
  {id:"botshabelo-on-mall",name:"Botshabelo on Mall",city:"Botshabelo",province:"Free State",logo:"assets/botshabelo-on-mall.svg",description:"A digital shopping destination connecting shoppers with independent local sellers."}
@@ -245,15 +245,21 @@ async function openMallProduct(product,store){
  });
  window.scrollTo({top:0,left:0,behavior:"instant"});
 }
-function showSeller(){ $("#malls").hidden=true;$("#mallDetailPage").hidden=true;$("#sellerArea").hidden=false;refreshAuth();}
+function showSeller(){if(!document.body.classList.contains("seller-standalone")){window.location.href="seller.html";return;}$("#malls").hidden=true;$("#mallDetailPage").hidden=true;$("#sellerArea").hidden=false;refreshAuth();}
 function showMalls(){ setFooterAdPlacement("footer1");$("#sellerArea").hidden=true;$("#mallDetailPage").hidden=true;$("#malls").hidden=false;window.scrollTo(0,0);}
 function setAuthMode(mode){authMode=mode;const signup=mode==="signup";$("#showLogin").classList.toggle("active",!signup);$("#showSignup").classList.toggle("active",signup);$("#displayNameField").hidden=!signup;$("#sellerAuthSubmit").textContent=signup?"Create seller account":"Sign in";$("#sellerPassword").autocomplete=signup?"new-password":"current-password";setFeedback("sellerAuthFeedback","");}
 async function refreshAuth(){
  if(!db){$("#sellerAuthCard").hidden=false;$("#sellerDashboard").hidden=true;setFeedback("sellerAuthFeedback","Seller services are reconnecting. Please refresh and try again.",true);return}
  const {data:{session}}=await db.auth.getSession();currentUser=session?.user||null;
  if(currentUser){
-  const {error:profileError}=await db.from("seller_profiles").upsert({id:currentUser.id,display_name:String(currentUser.user_metadata?.display_name||"").slice(0,80)},{onConflict:"id"});
-  if(profileError)console.warn("Seller profile sync failed:",profileError.message);
+  const {data:profile,error:profileError}=await db.from("seller_profiles").select("id,display_name").eq("id",currentUser.id).maybeSingle();
+  if(profileError){console.warn("Seller profile check failed:",profileError.message);$("#sellerAuthCard").hidden=false;$("#sellerDashboard").hidden=true;setFeedback("sellerAuthFeedback","We could not verify this seller account. Please try again.",true);return;}
+  if(!profile&&currentUser.user_metadata?.account_type==="seller"){
+   const {error:createProfileError}=await db.from("seller_profiles").upsert({id:currentUser.id,display_name:String(currentUser.user_metadata?.display_name||"").slice(0,80)},{onConflict:"id"});
+   if(createProfileError){console.warn("Seller profile creation failed:",createProfileError.message);$("#sellerAuthCard").hidden=false;$("#sellerDashboard").hidden=true;setFeedback("sellerAuthFeedback","Seller account setup could not be completed. Please try again.",true);return;}
+  }else if(!profile){
+   await db.auth.signOut();currentUser=null;$("#sellerAuthCard").hidden=false;$("#sellerDashboard").hidden=true;setFeedback("sellerAuthFeedback","This is not a NOVAAI MALLS seller account. Create a seller account or use the seller sign-in details.",true);return;
+  }
  }
  $("#sellerAuthCard").hidden=!!currentUser;$("#sellerDashboard").hidden=!currentUser;
  if(currentUser)await loadSellerDashboard();
@@ -303,7 +309,7 @@ $("#sellerAuthForm").addEventListener("submit",async e=>{
  if(authMode==="signup"){
   const display_name=$("#sellerDisplayName").value.trim();
   if(!display_name){setFeedback("sellerAuthFeedback","Enter your contact name.",true);return}
-  result=await db.auth.signUp({email,password,options:{data:{display_name},emailRedirectTo:window.location.origin+window.location.pathname}});
+  result=await db.auth.signUp({email,password,options:{data:{display_name,account_type:"seller"},emailRedirectTo:window.location.origin+window.location.pathname}});
   if(!result.error&&!result.data.session){setFeedback("sellerAuthFeedback","Account created. Check your email to confirm your address, then sign in.");return}
  }else result=await db.auth.signInWithPassword({email,password});
  if(result.error){setFeedback("sellerAuthFeedback",result.error.message,true);return}
