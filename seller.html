@@ -68,7 +68,7 @@
     </div>
     <label>Price (ZAR)<input id="productPrice" type="number" min="0" step="0.01" required placeholder="0.00"></label>
     <label>Description<textarea id="productDescription" maxlength="1000" rows="3" placeholder="Describe your product"></textarea></label>
-    <label>Product photo<input id="productImage" type="file" accept="image/png,image/jpeg,image/webp"></label>
+    <label>Product photos (up to 5)<input id="productImage" type="file" accept="image/png,image/jpeg,image/webp" multiple></label><small class="seller-contact-hint">Choose up to 5 JPG, PNG or WebP photos. The first photo will be the main product picture.</small><div id="productImagePreview" class="seller-image-preview" aria-live="polite"></div>
     <button class="seller-primary-button" type="submit">Submit product</button><p class="seller-feedback" id="productFeedback" role="status"></p>
    </form>
   </div>
