@@ -167,8 +167,8 @@ async function openMall(id){
  $("#mallDetailPage").hidden=false;
  window.scrollTo({top:0,left:0,behavior:"instant"});
  const page=$("#mallDetailContent");
-  page.innerHTML='<button type="button" class="mall-page-back" id="backToMallList">All malls</button><div class="mall-page-hero"><section class="mall-advertising-section mall-advertising-hero" aria-label="Mall advertising"><div class="mall-ad-display" id="mallAdvertisingBoard"><div class="mall-ad-empty"><span>✦</span><b>Advertising space</b><small>Featured promotions will appear here.</small></div></div></section><div class="mall-page-directory"><div class="mall-store-list" id="liveStoreGrid"><p class="directory-loading">Loading stores…</p></div></div>';
- $("#backToMallList").addEventListener("click",showMallListing);
+  page.innerHTML='<div class="mall-page-hero"><section class="mall-advertising-section mall-advertising-hero" aria-label="Mall advertising"><div class="mall-ad-display" id="mallAdvertisingBoard"><div class="mall-ad-empty"><span>✦</span><b>Advertising space</b><small>Featured promotions will appear here.</small></div></div></section><div class="mall-page-directory"><div class="mall-store-list" id="liveStoreGrid"><p class="directory-loading">Loading stores…</p></div></div>';
+
  loadMallAdvertisingBoard(id,$("#mallAdvertisingBoard"));
  if(!db){$("#liveStoreGrid").innerHTML='<p class="directory-loading">The store directory is reconnecting. Please try again shortly.</p>';return}
  const {data:stores,error}=await db.from("stores").select("id,name,slug,description,logo_url").eq("mall_slug",id).eq("status","approved").order("created_at",{ascending:false});
