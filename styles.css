@@ -1517,3 +1517,41 @@ body.mall-photo-lightbox-open{overflow:hidden}
   height:clamp(220px,64vw,280px)!important;
  }
 }
+
+
+/* Premium storefront directory cards inspired by the NOVAAI MALLS storefront design. */
+#mallDetailContent .mall-store-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1180px;margin:0 auto}
+#mallDetailContent .mall-store-card{display:flex;flex-direction:column;min-width:0;width:100%;padding:0;overflow:hidden;text-align:left;border:1px solid #dce5f2;border-radius:22px;background:linear-gradient(180deg,#fff 0%,#f8faff 100%);box-shadow:0 8px 24px rgba(13,39,82,.10);color:#10264b;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+#mallDetailContent .mall-store-card:hover{transform:translateY(-4px);border-color:#9bbcf3;box-shadow:0 16px 34px rgba(13,39,82,.16)}
+#mallDetailContent .mall-store-card .mall-store-picture-tile{display:block;position:relative;width:100%;height:clamp(145px,19vw,220px);aspect-ratio:auto;overflow:hidden;border:0;border-radius:0;background:linear-gradient(135deg,#10264b,#2464c5);box-shadow:none}
+#mallDetailContent .mall-store-card .mall-store-picture-tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+#mallDetailContent .mall-store-card:hover .mall-store-picture-tile img{transform:scale(1.035)}
+#mallDetailContent .mall-store-card-content{display:flex;flex:1;flex-direction:column;gap:10px;padding:0 15px 15px}
+#mallDetailContent .mall-store-card-identity{display:flex;align-items:center;gap:11px;margin-top:-29px;position:relative;min-width:0}
+#mallDetailContent .mall-store-card-logo{display:grid;place-items:center;flex:0 0 66px;width:66px;height:66px;overflow:hidden;border:4px solid #fff;border-radius:50%;background:#071b43;box-shadow:0 4px 14px rgba(7,27,67,.22)}
+#mallDetailContent .mall-store-card-logo img{width:100%;height:100%;object-fit:contain;padding:4px}
+#mallDetailContent .mall-store-card-logo b{font:800 27px Manrope,sans-serif;color:#fff}
+#mallDetailContent .mall-store-card-copy{display:grid;gap:5px;min-width:0;padding-top:25px}
+#mallDetailContent .mall-store-name{display:block;padding:0;overflow-wrap:anywhere;color:#10264b;font:800 clamp(14px,1.5vw,18px)/1.25 Manrope,'DM Sans',sans-serif}
+#mallDetailContent .mall-store-approved{color:#1760ce;font-size:10px;font-weight:800;letter-spacing:.02em}
+#mallDetailContent .mall-store-description{display:-webkit-box;min-height:32px;padding:0;color:#64748b;font:400 11px/1.5 Manrope,'DM Sans',sans-serif;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#mallDetailContent .mall-store-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid #e8edf5}
+#mallDetailContent .mall-store-product-count{color:#64748b;font-size:10px;font-weight:700}
+#mallDetailContent .mall-store-card-visit{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:24px;background:linear-gradient(105deg,#124bd4,#1769e8);color:#fff;font-size:11px;font-weight:800;box-shadow:0 4px 10px rgba(20,82,205,.18)}
+#mallDetailContent .mall-store-card-visit b{font-size:19px;line-height:10px}
+#mallDetailContent .mall-store-card:focus-visible{outline:3px solid #2478e8;outline-offset:4px}
+@media(max-width:650px){
+ #mallDetailContent .mall-store-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #mallDetailContent .mall-store-card{border-radius:15px}
+ #mallDetailContent .mall-store-card .mall-store-picture-tile{height:clamp(105px,34vw,155px)}
+ #mallDetailContent .mall-store-card-content{gap:8px;padding:0 9px 10px}
+ #mallDetailContent .mall-store-card-identity{gap:7px;margin-top:-23px}
+ #mallDetailContent .mall-store-card-logo{flex-basis:50px;width:50px;height:50px;border-width:3px}
+ #mallDetailContent .mall-store-card-copy{gap:4px;padding-top:20px}
+ #mallDetailContent .mall-store-name{font-size:12px}
+ #mallDetailContent .mall-store-approved{font-size:8px}
+ #mallDetailContent .mall-store-description{font-size:9px;min-height:27px}
+ #mallDetailContent .mall-store-card-bottom{align-items:flex-start;flex-direction:column;gap:7px;padding-top:8px}
+ #mallDetailContent .mall-store-card-visit{width:100%;justify-content:center;padding:8px 7px;font-size:10px}
+ #mallDetailContent .mall-store-product-count{font-size:9px}
+}
