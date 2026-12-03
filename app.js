@@ -308,17 +308,36 @@ $("#showLogin").addEventListener("click",()=>setAuthMode("login"));
 $("#showSignup").addEventListener("click",()=>setAuthMode("signup"));
 $("#sellerRegisterLink").addEventListener("click",()=>setAuthMode("signup"));
 $("#sellerAuthForm").addEventListener("submit",async e=>{
- e.preventDefault();setFeedback("sellerAuthFeedback","Working…");
+ e.preventDefault();setFeedback("sellerAuthFeedback","Signing in…");
  const email=$("#sellerEmail").value.trim(),password=$("#sellerPassword").value;
- let result;
- if(authMode==="signup"){
-  const display_name=$("#sellerDisplayName").value.trim();
-  if(!display_name){setFeedback("sellerAuthFeedback","Enter your contact name.",true);return}
-  result=await db.auth.signUp({email,password,options:{data:{display_name,account_type:"seller"},emailRedirectTo:window.location.origin+window.location.pathname}});
-  if(!result.error&&!result.data.session){setFeedback("sellerAuthFeedback","Account created. Check your email to confirm your address, then sign in.");return}
- }else result=await db.auth.signInWithPassword({email,password});
- if(result.error){setFeedback("sellerAuthFeedback",result.error.message,true);return}
- setFeedback("sellerAuthFeedback","Signed in successfully.");await refreshAuth();
+ try{
+  let result;
+  if(authMode==="signup"){
+   const display_name=$("#sellerDisplayName").value.trim();
+   if(!display_name){setFeedback("sellerAuthFeedback","Enter your contact name.",true);return}
+   result=await db.auth.signUp({email,password,options:{data:{display_name,account_type:"seller"},emailRedirectTo:window.location.origin+window.location.pathname}});
+   if(result.error)throw result.error;
+   if(!result.data.session){setFeedback("sellerAuthFeedback","Account created. Check your email to confirm your address, then sign in.");return}
+  }else{
+   result=await db.auth.signInWithPassword({email,password});
+   if(result.error)throw result.error;
+  }
+  // A successful login made on this dedicated seller page is an explicit
+  // request to use the account as a seller. Provision legacy accounts too,
+  // so accounts created before seller/public auth separation can enter.
+  const signedInUser=result.data.user;
+  if(!signedInUser)throw new Error("Sign-in succeeded but no user session was returned. Please try again.");
+  const displayName=String(signedInUser.user_metadata?.display_name||email.split("@")[0]).slice(0,80);
+  const {data:userUpdate,error:userUpdateError}=await db.auth.updateUser({data:{...signedInUser.user_metadata,display_name:displayName,account_type:"seller"}});
+  if(userUpdateError)throw userUpdateError;
+  const {error:profileError}=await db.from("seller_profiles").upsert({id:userUpdate.data.user.id,display_name:displayName},{onConflict:"id"});
+  if(profileError)throw profileError;
+  setFeedback("sellerAuthFeedback","Seller account verified. Opening your dashboard…");
+  await refreshAuth();
+ }catch(error){
+  console.warn("Seller sign-in failed:",error);
+  setFeedback("sellerAuthFeedback",error?.message||"Could not sign in. Please try again.",true);
+ }
 });
 $("#sellerSignOut").addEventListener("click",async()=>{await db.auth.signOut();currentUser=null;await refreshAuth();setAuthMode("login")});
 $("#storeName").addEventListener("input",()=>{if(!$("#storeSlug").dataset.edited)$("#storeSlug").value=slugify($("#storeName").value)});
