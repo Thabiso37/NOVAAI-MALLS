@@ -28,6 +28,13 @@
  </div>
  <div class="seller-dashboard" id="sellerDashboard" hidden>
   <div class="seller-dashboard-top"><div><p class="eyebrow">YOUR SELLER ACCOUNT</p><h3 id="sellerWelcome">Welcome</h3><p id="sellerAccountEmail"></p></div><button id="sellerSignOut" type="button" class="seller-back-button">Sign out</button></div>
+  <div class="seller-dashboard-menu" id="sellerDashboardMenu">
+   <button type="button" class="seller-menu-card" data-seller-view="store"><span class="seller-menu-icon">＋</span><b>Create your store</b><small>Open a storefront in a mall</small><span class="seller-menu-arrow">›</span></button>
+   <button type="button" class="seller-menu-card" data-seller-view="product"><span class="seller-menu-icon">▧</span><b>List a product</b><small>Add products and photos</small><span class="seller-menu-arrow">›</span></button>
+   <button type="button" class="seller-menu-card" data-seller-view="contact"><span class="seller-menu-icon">⚙</span><b>Store appearance & contacts</b><small>Update colour, phone and WhatsApp</small><span class="seller-menu-arrow">›</span></button>
+   <button type="button" class="seller-menu-card" data-seller-view="records"><span class="seller-menu-icon">▤</span><b>Your business</b><small>View stores, products and review status</small><span class="seller-menu-arrow">›</span></button>
+  </div>
+  <div class="seller-view" id="sellerViewStore" hidden><button type="button" class="seller-view-back" data-seller-home>← Back to seller home</button>
   <div class="seller-dashboard-grid">
    <form id="createStoreForm" class="seller-form seller-panel">
     <p class="eyebrow">01 · OPEN A STOREFRONT</p><h3>Create your store</h3>
@@ -72,7 +79,10 @@
     <label>Product photos (up to 5)<input id="productImage" type="file" accept="image/png,image/jpeg,image/webp" multiple></label><small class="seller-contact-hint">Choose up to 5 JPG, PNG or WebP photos. The first photo will be the main product picture.</small><div id="productImagePreview" class="seller-image-preview" aria-live="polite"></div>
     <button class="seller-primary-button" type="submit">Submit product</button><p class="seller-feedback" id="productFeedback" role="status"></p>
    </form>
+  </div></div>
+  <div class="seller-view" id="sellerViewProduct" hidden><button type="button" class="seller-view-back" data-seller-home>← Back to seller home</button><div class="seller-dashboard-grid">
   </div>
+  <div class="seller-view" id="sellerViewContact" hidden><button type="button" class="seller-view-back" data-seller-home>← Back to seller home</button>
   <form id="storeContactForm" class="seller-form seller-panel seller-contact-panel">
     <p class="eyebrow">03 · SELLER CONTACT DETAILS</p><h3>Manage store contact details</h3>
     <label>Your storefront<select id="contactStore" required><option value="">Create a store first</option></select></label>
@@ -83,6 +93,8 @@
     <p class="seller-feedback" id="contactStoreFeedback" role="status"></p>
     <small class="seller-contact-hint">These numbers are public on your approved product pages. Leave a field empty to hide that contact button.</small>
    </form>
+  </div>
+  <div class="seller-view" id="sellerViewRecords" hidden><button type="button" class="seller-view-back" data-seller-home>← Back to seller home</button>
    <div class="seller-panel seller-records"><p class="eyebrow">04 · YOUR BUSINESS</p><h3>Your storefronts & products</h3><div id="sellerRecords"></div><p class="seller-review-note">New storefronts and products enter review before appearing publicly in the malls.</p></div>
  </div>
 </section>
