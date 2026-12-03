@@ -4,7 +4,7 @@ const API="https://naeaddqpkhedqwmgqqme.supabase.co/rest/v1";
 const KEY="sb_publishable__p7FH1vEdQH8SYKczGO4Xg_sqQ2eO0A";
 const $=id=>document.getElementById(id);
 const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let adTimer=null;
+let adTimer=null,allMalls=[],nearbyFilter=null;
 async function rows(path){
  const r=await fetch(API+"/"+path,{headers:{apikey:KEY,Accept:"application/json"},cache:"no-store"});
  if(!r.ok)throw new Error("HTTP "+r.status);
@@ -27,19 +27,17 @@ function showDirectory(){
  loadDirectory();
  loadFooterAds();
 }
-function renderCards(data){
- const grid=$("mallGrid");if(!grid)return;
- const malls=Array.isArray(data)&&data.length?data:[
+function norm(v){return String(v||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/\\s+/g," ").trim();}\nfunction renderCards(data){\n const grid=$("mallGrid");if(!grid)return;\n allMalls=Array.isArray(data)&&data.length?data:[
   {slug:"vaal-on-mall",name:"Vaal on Mall",city:"Vanderbijlpark",province:"Gauteng"},
   {slug:"botshabelo-on-mall",name:"Botshabelo on Mall",city:"Botshabelo",province:"Free State"}
  ];
- grid.innerHTML=malls.map((m,i)=>'<article class="mall-card" data-mall="'+safe(m.slug)+'" tabindex="0" role="button" aria-label="Enter '+safe(m.name)+'">'+
+ const query=norm($("mallSearch")?.value);\n const visible=allMalls.filter(m=>{const textMatch=norm([m.name,m.city,m.province].join(" ")).includes(query);if(!textMatch)return false;if(!nearbyFilter)return true;const area=norm(nearbyFilter.city),province=norm(nearbyFilter.province);const covered=norm(m.city)===area||(m.communities||[]).some(c=>norm(c)===area);return covered&&(!province||norm(m.province)===province);});\n const count=$("mallCount");if(count){count.hidden=false;count.textContent=visible.length+" destination"+(visible.length===1?"":"s");}\n grid.innerHTML=visible.length?visible.map((m,i)=>'<article class="mall-card" data-mall="'+safe(m.slug)+'" tabindex="0" role="button" aria-label="Enter '+safe(m.name)+'">'+
  (m.image_url?'<div class="mall-card-art"><img class="mall-front-photo" src="'+safe(m.image_url)+'" alt="'+safe(m.name)+' mall front photo" loading="lazy"></div>':'<div class="mall-card-art mall-art-'+(i+1)+'" aria-hidden="true"><div class="mall-card-sky"></div><div class="mall-card-building"><div class="mall-card-roof"></div><div class="mall-card-glass"></div><div class="mall-card-entrance"></div><div class="mall-card-light"></div></div><div class="mall-card-palms"><i></i><i></i></div><span class="mall-card-art-label">NOVAAI DIGITAL DESTINATION</span></div>')+
  '<div class="mall-card-footer"><span class="mall-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.4 13H5.4L4 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></span><div class="mall-card-info"><h3>'+safe(m.name)+'</h3><span>'+safe(m.city)+' · '+safe(m.province)+'</span><p>Shop local. Shop smart.</p></div></div></article>').join("");
  const count=$("mallCount");if(count){count.hidden=false;count.textContent=malls.length+" destinations";}
 }
 async function loadDirectory(){
- try{const data=await rows("mall_destinations?select=slug,name,city,province,image_url&is_active=eq.true&order=name.asc");renderCards(data);}
+ try{const data=await rows("mall_destinations?select=slug,name,city,province,image_url,communities&is_active=eq.true&order=name.asc");renderCards(data);}
  catch(e){console.error("Mall directory recovery:",e);if(!$("mallGrid")?.children.length)renderCards([]);}
 }
 function loadFooterAds(){
@@ -68,7 +66,7 @@ function loadFooterAds(){
  }).catch(e=>{console.error("Footer advertising recovery:",e);});
 }
 document.addEventListener("DOMContentLoaded",function(){
- $("mallsNavButton")?.addEventListener("click",function(e){e.preventDefault();showDirectory();},true);
+ $("mallsNavButton")?.addEventListener("click",function(e){e.preventDefault();showDirectory();},true);\n $("mallSearch")?.addEventListener("input",()=>renderCards(allMalls));\n $("mallNearbySearch")?.addEventListener("click",()=>{const city=$("mallNearbyCity")?.value||"",province=$("mallNearbyProvince")?.value||"";if(!norm(city)){const st=$("mallNearbyStatus");if(st)st.textContent="Enter a town or city first.";return;}nearbyFilter={city,province};renderCards(allMalls);const st=$("mallNearbyStatus");if(st)st.textContent="Showing malls serving that area.";});\n $("mallNearbyClear")?.addEventListener("click",()=>{nearbyFilter=null;if($("mallNearbyCity"))$("mallNearbyCity").value="";if($("mallNearbyProvince"))$("mallNearbyProvince").value="";if($("mallNearbyStatus"))$("mallNearbyStatus").textContent="Nearby filter cleared.";renderCards(allMalls);});
  $("tvNavButton")?.addEventListener("click",function(){if($("mallApp"))$("mallApp").hidden=true;if($("tvHome"))$("tvHome").hidden=false;document.body.classList.add("tv-home");},true);
  document.addEventListener("showMalls",showDirectory);
  if(location.hash==="#malls")showDirectory();
