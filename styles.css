@@ -1371,3 +1371,13 @@ body.mall-photo-lightbox-open{overflow:hidden}
 .market-style-banner img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center}
 .seller-banner-preview{display:block;width:100%;max-height:190px;object-fit:cover;border:1px solid #dce6f0;border-radius:12px;margin:8px 0;background:#eef3f8}
 @media(max-width:560px){.market-style-banner{height:clamp(150px,42vw,210px);border-radius:12px 12px 10px 10px!important}#mallApp:has(#mallDetailPage:not([hidden]) .market-style-store) .market-style-banner{border-radius:12px 12px 10px 10px!important}}
+
+/* Premium framed advertising board on individual mall pages. */
+.mall-page-hero .mall-advertising-hero{margin:18px 18px 0;width:calc(100% - 36px);padding:10px;box-sizing:border-box;border:1px solid #d8e5f3;border-radius:22px;background:linear-gradient(145deg,#fff,#f1f6fc);box-shadow:0 12px 32px rgba(13,43,82,.10),inset 0 1px 0 #fff;overflow:hidden}
+.mall-page-hero .mall-advertising-hero .mall-ad-display{height:clamp(190px,27vw,300px);min-height:190px;max-height:300px;border:1px solid rgba(255,255,255,.2);border-radius:14px;background:linear-gradient(135deg,#102d55,#07172d);box-shadow:0 5px 16px rgba(4,20,43,.16)}
+.mall-page-hero .mall-advertising-hero .mall-ad-display:before{top:12px;left:12px;padding:7px 11px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(5,20,43,.78);backdrop-filter:blur(8px);font-size:9px;letter-spacing:.16em}
+.mall-page-hero .mall-advertising-hero .mall-ad-empty{min-height:190px;gap:10px;background:radial-gradient(ellipse at 50% 35%,rgba(43,121,215,.22),transparent 58%)}
+.mall-page-hero .mall-advertising-hero .mall-ad-empty>span{width:48px;height:48px;border:1px solid rgba(255,255,255,.24);box-shadow:0 7px 20px rgba(0,0,0,.2)}
+.mall-page-hero .mall-advertising-hero .mall-ad-empty b{font-size:15px;letter-spacing:.01em}
+.mall-page-hero .mall-advertising-hero .mall-ad-empty small{font-size:11px;color:#c0d3ea}
+@media(max-width:650px){.mall-page-hero .mall-advertising-hero{margin:12px 12px 0;width:calc(100% - 24px);padding:7px;border-radius:17px}.mall-page-hero .mall-advertising-hero .mall-ad-display{height:clamp(170px,52vw,230px);min-height:170px;border-radius:11px}.mall-page-hero .mall-advertising-hero .mall-ad-display:before{top:9px;left:9px;font-size:8px}}
