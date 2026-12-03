@@ -58,7 +58,7 @@ body.gh-page{background:#f3f7fc;color:var(--gh-ink)}
 <label class="gh-field full">Describe your services and experience<textarea id="ghDescription" maxlength="1200" placeholder="Tell customers what you do, the type of work you take on and your experience."></textarea></label>
 <label class="gh-field full">Photos of completed work<input id="ghPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple><span class="gh-hint">Upload up to 6 photos (JPG, PNG or WebP; max 5 MB each). Only upload photos you have permission to share.</span></label>
 <p class="gh-hint full">Your suburb, town/city and province, public name and any contact number you provide will be visible on an approved profile. Your account email is not displayed. New profiles are reviewed before publication.</p>
-<button class="gh-submit" id="ghSubmit" type="submit">Sign in to publish your skills</button><p class="gh-status" id="ghStatus" role="status"></p></form>
+<button class="gh-submit" id="ghSubmit" type="submit">Sign up / sign in to publish your skills</button><p class="gh-status" id="ghStatus" role="status"></p></form>
 <div class="gh-my-list" id="ghMyList" hidden><h3>Your submitted profiles</h3><div id="ghMine"></div></div></section>
 <p class="gh-footnote"><strong>Stay safe:</strong> Agree on the work and payment directly with the service provider. Do not post identity documents or private information in profile photos. NOVAAI MALLS reviews profiles before they appear publicly.</p>
 </main></div>
@@ -83,7 +83,7 @@ async function refreshMine(){
 async function checkSession(){
  if(!initClient())return;
  const {data}=await db.auth.getSession();user=data.session?.user||null;
- $("ghSubmit").textContent=user?"Publish my skills":"Sign in / create account to publish";
+ $("ghSubmit").textContent=user?"Publish my skills":"Sign up / sign in to publish";
  if(user)refreshMine();
  db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;$("ghSubmit").textContent=user?"Publish my skills":"Sign in / create account to publish";if(user)refreshMine();});
 }
