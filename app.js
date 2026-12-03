@@ -41,6 +41,7 @@ function syncStoreCommunityOptions(){
  const communities=mall?.communities||[];
  communitySelect.innerHTML='<option value="">Choose your community</option>'+communities.map(name=>'<option value="'+escapeHtml(name)+'">'+escapeHtml(name)+'</option>').join("");
  communitySelect.disabled=!communities.length;
+ communitySelect.required=communities.length>0;
  if(!communities.length)communitySelect.innerHTML='<option value="">Community options coming soon</option>';
 }
 let activeNearbySearch=null;
@@ -165,7 +166,7 @@ async function openMall(id){
  $("#mallDetailPage").hidden=false;
  window.scrollTo({top:0,left:0,behavior:"instant"});
  const page=$("#mallDetailContent");
- page.innerHTML='<button type="button" class="mall-page-back" id="backToMallList">← All malls</button><div class="mall-page-hero"><section class="mall-advertising-section mall-advertising-hero" aria-label="Mall advertising"><div class="mall-ad-display" id="mallAdvertisingBoard"><div class="mall-ad-empty"><span>✦</span><b>Advertising space</b><small>Featured promotions will appear here.</small></div></div></section><div class="mall-page-title"><img src="'+mall.logo+'" alt=""><div><p class="eyebrow">'+escapeHtml(mall.city.toUpperCase())+' · '+escapeHtml(mall.province.toUpperCase())+'</p><h1>'+escapeHtml(mall.name)+'</h1><p>'+escapeHtml(mall.description)+'</p><div class="mall-community-area"><strong>Serving the Vaal region</strong><div class="mall-community-chips">'+(mall.communities||[]).map(name=>'<span>'+escapeHtml(name)+'</span>').join("")+'</div></div></div></div><div class="mall-page-directory"><div class="mall-store-list" id="liveStoreGrid"><p class="directory-loading">Loading stores…</p></div></div>';
+ page.innerHTML='<button type="button" class="mall-page-back" id="backToMallList">← All malls</button><div class="mall-page-hero"><section class="mall-advertising-section mall-advertising-hero" aria-label="Mall advertising"><div class="mall-ad-display" id="mallAdvertisingBoard"><div class="mall-ad-empty"><span>✦</span><b>Advertising space</b><small>Featured promotions will appear here.</small></div></div></section><div class="mall-page-title"><img src="'+mall.logo+'" alt=""><div><p class="eyebrow">'+escapeHtml(mall.city.toUpperCase())+' · '+escapeHtml(mall.province.toUpperCase())+'</p><h1>'+escapeHtml(mall.name)+'</h1><p>'+escapeHtml(mall.description)+'</p>((mall.communities||[]).length?'<div class="mall-community-area"><strong>Serving '+escapeHtml(mall.name.replace(/\\s+on Mall$/i,""))+' and nearby communities</strong><div class="mall-community-chips">'+mall.communities.map(name=>'<span>'+escapeHtml(name)+'</span>').join("")+'</div></div>':'')</div></div><div class="mall-page-directory"><div class="mall-store-list" id="liveStoreGrid"><p class="directory-loading">Loading stores…</p></div></div>';
  $("#backToMallList").addEventListener("click",showMallListing);
  loadMallAdvertisingBoard(id,$("#mallAdvertisingBoard"));
 
