@@ -1555,3 +1555,7 @@ body.mall-photo-lightbox-open{overflow:hidden}
  #mallDetailContent .mall-store-card-visit{width:100%;justify-content:center;padding:8px 7px;font-size:10px}
  #mallDetailContent .mall-store-product-count{font-size:9px}
 }
+
+/* Small 30% overlay on the storefront card image. */
+#mallDetailContent .mall-store-picture-tile .mall-store-picture-percent{position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;justify-content:center;min-width:54px;padding:7px 11px;border:1px solid rgba(255,255,255,.65);border-radius:9px;background:linear-gradient(135deg,#124bd4,#1769e8);color:#fff;font:900 14px/1 Manrope,'DM Sans',sans-serif;letter-spacing:.02em;box-shadow:0 5px 14px rgba(5,24,65,.25);pointer-events:none}
+@media(max-width:650px){#mallDetailContent .mall-store-picture-tile .mall-store-picture-percent{top:8px;left:8px;min-width:43px;padding:6px 8px;border-radius:7px;font-size:12px}}
