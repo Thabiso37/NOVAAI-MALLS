@@ -1566,3 +1566,14 @@ body.mall-photo-lightbox-open{overflow:hidden}
  #mallDetailContent .mall-store-description{min-height:32.4px}
  #mallDetailContent .mall-store-card-bottom{padding-top:9.6px}
 }
+
+
+/* Second 20% enlargement of the store-card information panel */
+#mallDetailContent .mall-store-card-content{gap:14.4px;padding:0 18px 21.6px!important}
+#mallDetailContent .mall-store-description{min-height:45.6px}
+#mallDetailContent .mall-store-card-bottom{padding-top:14.4px}
+@media(max-width:650px){
+ #mallDetailContent .mall-store-card-content{gap:11.52px;padding:0 10.8px 14.4px!important}
+ #mallDetailContent .mall-store-description{min-height:38.88px}
+ #mallDetailContent .mall-store-card-bottom{padding-top:11.52px}
+}
