@@ -29,6 +29,17 @@ function renderCards(data){
   (m.image_url?'<div class="mall-card-art"><img class="mall-front-photo" src="'+safe(m.image_url)+'" alt="'+safe(m.name)+' mall front photo" loading="lazy"></div>':'<div class="mall-card-art mall-art-'+(i+1)+'" aria-hidden="true"><div class="mall-card-sky"></div><div class="mall-card-building"><div class="mall-card-roof"></div><div class="mall-card-glass"></div><div class="mall-card-entrance"></div><div class="mall-card-light"></div></div><div class="mall-card-palms"><i></i><i></i></div><span class="mall-card-art-label">NOVAAI DIGITAL DESTINATION</span></div>')+
   '<div class="mall-card-footer"><span class="mall-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.4 13H5.4L4 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></span><div class="mall-card-info"><h3>'+safe(m.name)+'</h3><span>'+safe(m.city)+' · '+safe(m.province)+'</span><p>Shop local. Shop smart.</p></div></div></article>'
  ).join(""):'<div class="empty-state">No destinations match your search.</div>';
+ grid.querySelectorAll("[data-mall]").forEach(card=>{
+  const mall=visible.find(m=>m.slug===card.getAttribute("data-mall"));
+  card.style.cursor="pointer";
+  card.addEventListener("click",e=>{
+   e.preventDefault();
+   if(mall)enterMall(mall);
+  });
+  card.addEventListener("keydown",e=>{
+   if(e.key==="Enter"||e.key===" "){e.preventDefault();if(mall)enterMall(mall);}
+  });
+ });
 }
 async function loadDirectory(){
  try{
