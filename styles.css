@@ -918,3 +918,8 @@ body:not(.tv-home){height:auto!important;min-height:100svh;overflow-x:hidden!imp
 #mallApp{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
 .global-ad-board-section{padding-bottom:0!important;margin-bottom:0!important}
 @media(max-width:560px){.global-ad-board-section{padding-bottom:0!important}}
+
+
+/* Footer order: active advertising board first, NOVAAI MALLS brand card second. */
+#globalAdBoardSection[hidden],#footer2AdBoardSection[hidden]{display:none!important}
+#mallApp>footer{position:relative;display:grid;visibility:visible;opacity:1;margin-top:18px;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px));}
