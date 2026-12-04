@@ -1777,3 +1777,6 @@ body.mall-photo-lightbox-open{overflow:hidden}
 
 /* Product information view: remove the generic NOVAAI MALLS footer. */
 body.mall-product-information-open #mallApp>footer{display:none!important;}
+
+/* Keep the fixed TV / Malls / Get Hired / Sell navigation off product information pages. */
+body.mall-product-information-open .malls-bottom-nav{display:none!important;}
