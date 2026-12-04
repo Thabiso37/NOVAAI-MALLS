@@ -85,6 +85,8 @@ body.seller-standalone{
 .seller-standalone .seller-record-row small{color:#91abc4!important}
 .seller-standalone .seller-review-note{background:rgba(2,14,30,.72)!important;color:#a8bfd4!important;border:1px solid rgba(105,174,220,.15)}
 .seller-standalone .seller-area footer,.seller-standalone footer{background:rgba(3,13,28,.9)!important;border-color:rgba(105,174,220,.18)!important;color:#91abc4!important}
+/* Keep the seller sign-in/dashboard focused: hide the public-site footer on this standalone page. */
+.seller-standalone #mallApp>footer{display:none!important}
 .seller-standalone .seller-area-head .seller-back-button{white-space:nowrap}
 @media(max-width:620px){
  .seller-standalone .seller-area{padding:24px 13px 80px!important}
