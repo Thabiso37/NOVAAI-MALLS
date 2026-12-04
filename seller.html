@@ -100,6 +100,10 @@ body.seller-standalone{
  @keyframes sellerFutureRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 }
 
+/* Keep opened seller modules focused: hide the portal intro and account banner. */
+.seller-standalone.seller-detail-open .seller-area-head,
+.seller-standalone.seller-detail-open .seller-dashboard-top{display:none!important}
+.seller-standalone.seller-detail-open .seller-dashboard{margin-top:0!important}
 /* Seller dashboard modules: two clean side-by-side tiles. */
 .seller-standalone .seller-dashboard-menu{
  display:grid!important;
