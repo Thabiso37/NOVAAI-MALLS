@@ -156,7 +156,7 @@ let touchY=null,touchStartedOnTv=false;document.addEventListener("touchstart",fu
 (function(){
  const tv=document.getElementById('tvHome'), mall=document.getElementById('mallApp');
  function setActive(which){document.getElementById('tvNavButton').classList.toggle('active',which==='tv');document.getElementById('mallsNavButton').classList.toggle('active',which==='malls');document.getElementById('sellerNavButton').classList.toggle('active',which==='seller');}
- function showMalls(){tv.hidden=true;mall.hidden=false;mall.style.display='block';document.body.classList.remove('tv-home');document.getElementById('malls').hidden=false;document.getElementById('mallDetailPage').hidden=true;document.getElementById('sellerArea').hidden=true;setActive('malls');window.scrollTo(0,0);document.dispatchEvent(new Event('novaaimalls:show-directory'));}
+ function showMalls(){document.body.classList.remove('mall-destination-open','mall-product-information-open');tv.hidden=true;mall.hidden=false;mall.style.display='block';document.body.classList.remove('tv-home');document.getElementById('malls').hidden=false;document.getElementById('mallDetailPage').hidden=true;document.getElementById('sellerArea').hidden=true;setActive('malls');window.scrollTo(0,0);document.dispatchEvent(new Event('novaaimalls:show-directory'));}
  function showTV(){mall.hidden=true;mall.style.display='';tv.hidden=false;document.body.classList.add('tv-home');setActive('tv');window.scrollTo(0,0);}
  document.addEventListener('showMalls',showMalls);
  document.getElementById('sellerNavButton').addEventListener('click',function(){window.location.href='seller.html';});
