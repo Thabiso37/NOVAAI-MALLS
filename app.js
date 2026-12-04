@@ -339,10 +339,11 @@ async function loadSellerDashboard(){
 }
 async function uploadAsset(file){
  if(!file)return null;
- if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024)throw new Error("Use a JPG, PNG or WebP image up to 5 MB.");
- const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
- const path=currentUser.id+"/"+crypto.randomUUID()+"."+ext;
- const {error}=await db.storage.from("mall-store-assets").upload(path,file,{upsert:false,contentType:file.type});
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024)throw new Error("Choose a JPG, PNG or WebP image up to 5 MB.");
+ if(typeof window.optimizeMallImage!=="function")throw new Error("Image optimiser is still loading. Please try again.");
+ const optimised=await window.optimizeMallImage(file,{maxWidth:1000,maxHeight:1400});
+ const path=currentUser.id+"/"+crypto.randomUUID()+".webp";
+ const {error}=await db.storage.from("mall-store-assets").upload(path,optimised,{upsert:false,contentType:"image/webp"});
  if(error)throw error;
  return db.storage.from("mall-store-assets").getPublicUrl(path).data.publicUrl;
 }
