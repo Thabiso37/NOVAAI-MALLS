@@ -114,6 +114,34 @@ body.gh-page #novaaiInstallApp{z-index:79}
 <a class="malls-nav-item" id="mallsNavButton" href="#malls" aria-label="Malls" title="Malls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-5 9 5v12"/><path d="M2 21h20M7 10h3v3H7zM14 10h3v3h-3zM7 16h3v3H7zM14 16h3v3h-3zM10 21v-4h4v4"/></svg><span class="malls-nav-label">Malls</span></a>
 <button class="malls-nav-item" id="sellerNavButton" type="button" aria-label="Sell" title="Sell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="malls-nav-label">Sell</span></button>
 </nav>
+<script>
+/* Keep seller auth tabs responsive even if another marketplace script fails. */
+(function(){
+ const form=document.getElementById("sellerAuthForm");
+ const login=document.getElementById("showLogin");
+ const signup=document.getElementById("showSignup");
+ const register=document.getElementById("sellerRegisterLink");
+ const nameField=document.getElementById("displayNameField");
+ const email=document.getElementById("sellerEmail");
+ const password=document.getElementById("sellerPassword");
+ const submit=document.getElementById("sellerAuthSubmit");
+ function switchMode(mode){
+  const creating=mode==="signup";
+  if(form)form.dataset.authMode=creating?"signup":"login";
+  if(login){login.classList.toggle("active",!creating);login.setAttribute("aria-pressed",String(!creating));}
+  if(signup){signup.classList.toggle("active",creating);signup.setAttribute("aria-pressed",String(creating));}
+  if(nameField)nameField.hidden=!creating;
+  if(email){email.name=creating?"email":"username";email.autocomplete=creating?"email":"username";}
+  if(password){password.name=creating?"new-password":"password";password.autocomplete=creating?"new-password":"current-password";}
+  if(submit)submit.textContent=creating?"Create seller account":"Sign in";
+ }
+ document.addEventListener("click",function(event){
+  if(event.target.closest("#showSignup")||event.target.closest("#sellerRegisterLink")){event.preventDefault();switchMode("signup");}
+  else if(event.target.closest("#showLogin")){event.preventDefault();switchMode("login");}
+ },true);
+ switchMode("login");
+})();
+</script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script><script defer src="image-optimizer.js?v=1"></script>
 <script defer src="app.js?v=60"></script><script>
 (function(){
