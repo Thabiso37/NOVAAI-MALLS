@@ -183,6 +183,7 @@ function setFooterAdPlacement(placement){
  const footer1=$("#globalAdBoardSection"),footer2=$("#footer2AdBoardSection");
  if(footer1)footer1.hidden=placement!=="footer1";
  if(footer2)footer2.hidden=placement!=="footer2";
+ if(placement==="none")return;
  const host=placement==="footer2"?$("#footer2AdvertisingBoard"):$("#globalAdvertisingBoard");
  loadFooterAdvertisingBoard(placement,host);
 }
@@ -248,6 +249,7 @@ async function openStore(storeId){
 async function openMallProduct(product,store){
  const page=$("#mallDetailContent");if(!product||!store)return;
  document.body.classList.add("mall-product-information-open");
+ setFooterAdPlacement("none");
  $("#allProductsPage").hidden=true;$("#mallDetailPage").hidden=false;
  const phone=String(store.phone_number||"").trim(),whatsapp=String(store.whatsapp_number||"").trim();
  const digits=value=>{let d=String(value||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);if(d.startsWith("0"))d="27"+d.slice(1);else if(d.length===9&&/^[678]/.test(d))d="27"+d;return d};
