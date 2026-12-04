@@ -86,7 +86,6 @@ function initClient(){if(!window.supabase){status("The account service is still 
 function render(){
  const q=$("ghSearch").value.trim().toLowerCase(),cat=$("ghCategory").value,prov=$("ghProvince").value,sub=$("ghSuburb").value.trim().toLowerCase();
  const rows=listings.filter(x=>(!cat||x.category===cat)&&(!prov||x.province===prov)&&(!sub||x.suburb.toLowerCase().includes(sub))&&(!q||[x.service_title,x.category,x.display_name,x.description,x.suburb,x.city,x.province].join(" ").toLowerCase().includes(q)));
- $("ghCount").textContent=rows.length+" professional"+(rows.length===1?"":"s");
  if(!rows.length){$("ghGrid").innerHTML='<div class="gh-empty"><strong>No services listed in this area yet</strong><p>Try another suburb or province, or check back as more local service providers join.</p></div>';return;}
  $("ghGrid").innerHTML=rows.map(x=>{
   const photos=(x.photo_urls||[]).map(u=>'<img src="'+esc(u)+'" alt="Completed work by '+esc(x.display_name)+'" loading="lazy">').join("");
@@ -105,7 +104,7 @@ function closeSkillDetails(){ $("ghDetail").classList.remove("open");$("ghDetail
 async function loadPublic(){
  if(!initClient())return;
  const {data,error}=await db.from("skill_service_listings").select("id,display_name,service_title,category,description,suburb,city,province,phone_number,whatsapp_number,photo_urls,created_at").eq("status","approved").order("created_at",{ascending:false});
- if(error){$("ghGrid").innerHTML='<div class="gh-empty"><strong>Skills directory is being prepared</strong><p>We could not load profiles right now. Please refresh shortly.</p></div>';$("ghCount").textContent="";console.error(error);return;}
+ if(error){$("ghGrid").innerHTML='<div class="gh-empty"><strong>Skills directory is being prepared</strong><p>We could not load profiles right now. Please refresh shortly.</p></div>';console.error(error);return;}
  listings=data||[];render();
 }
 async function refreshMine(){
