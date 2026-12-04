@@ -30,7 +30,7 @@ body.gh-page #novaaiInstallApp{z-index:79}
 <section class="seller-area" id="sellerArea">
  <div class="seller-area-head"><div><p class="eyebrow">NOVAAI MALLS BUSINESS</p><h2>Seller portal</h2><p>Open your own digital storefront and publish products in a destination.</p></div><a id="backToMalls" class="seller-back-button" href="index.html#malls">← Back to malls</a></div>
  <div class="seller-auth-card" id="sellerAuthCard">
-  <div class="seller-auth-tabs"><button type="button" class="active" id="showLogin">Sign in</button><button type="button" id="showSignup">Create seller account</button></div>
+  <div class="seller-auth-tabs"><button type="button" class="active" id="showLogin" aria-pressed="true">Sign in</button><button type="button" id="showSignup" aria-pressed="false">Create seller account</button></div>
   <form id="sellerAuthForm" class="seller-form">
    <label id="displayNameField" hidden>Business contact name<input id="sellerDisplayName" type="text" autocomplete="name" maxlength="80" placeholder="Your name"></label>
    <label>Email address<input id="sellerEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label>
@@ -115,7 +115,7 @@ body.gh-page #novaaiInstallApp{z-index:79}
 <button class="malls-nav-item" id="sellerNavButton" type="button" aria-label="Sell" title="Sell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="malls-nav-label">Sell</span></button>
 </nav>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script><script defer src="image-optimizer.js?v=1"></script>
-<script defer src="app.js?v=58"></script><script>
+<script defer src="app.js?v=59"></script><script>
 (function(){
 "use strict";
 const SUPABASE_URL="https://naeaddqpkhedqwmgqqme.supabase.co";
