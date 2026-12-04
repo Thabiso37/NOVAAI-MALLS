@@ -46,6 +46,33 @@ body.gh-page{background:#f3f7fc;color:var(--gh-ink)}
 .gh-detail-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#eaf1fa}.gh-detail-gallery img{width:100%;height:300px;flex:0 0 100%;object-fit:cover;scroll-snap-align:start}.gh-detail-content{padding:22px}.gh-detail-content h2{font:900 28px/1.15 Manrope;margin:12px 0 5px;color:#10264b}.gh-detail-owner{font-weight:700;color:#60728a}.gh-detail-place{margin:14px 0;padding:12px;border-radius:12px;background:#eef5ff;color:#24558f;font-size:13px;font-weight:800}.gh-detail-description{white-space:pre-wrap;line-height:1.7;color:#53657d;font-size:14px}.gh-detail-actions{display:flex;gap:10px;margin-top:20px}.gh-detail-actions a{flex:1;text-align:center;padding:13px;border-radius:11px;background:#1769df;color:#fff;font-size:13px;font-weight:900}.gh-detail-actions a.alt{background:#174ea6;color:#fff}.gh-detail-actions a.whatsapp{background:#198754;color:#fff;border:1px solid #198754}.gh-detail-actions a{display:inline-flex;align-items:center;justify-content:center;gap:8px}.gh-detail-actions a svg{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.gh-contact-icon{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;flex:0 0 23px;font-family:"Noto Color Emoji","Apple Color Emoji",sans-serif;font-size:21px;line-height:1}.gh-card{cursor:pointer;transition:transform .18s,box-shadow .18s}.gh-card:hover,.gh-card:focus-visible{transform:translateY(-3px);box-shadow:0 14px 30px #102b5018;outline:2px solid #8bbaff;outline-offset:2px}
 /* Professional service profile panel */
 .gh-detail{width:min(560px,100%);background:#f7f9fc;padding-bottom:0}
+/* Refined professional background for the service information page */
+.gh-detail{
+ background:
+  radial-gradient(ellipse at 92% 8%,rgba(77,139,218,.13),transparent 34%),
+  radial-gradient(ellipse at 4% 48%,rgba(33,102,183,.07),transparent 30%),
+  linear-gradient(155deg,#edf3fa 0%,#f8fafd 48%,#eaf1f9 100%);
+}
+.gh-detail-top{
+ background:rgba(255,255,255,.92);
+ border-bottom:1px solid rgba(205,218,235,.8);
+}
+.gh-detail-gallery{
+ background:linear-gradient(135deg,#dce7f4,#f3f7fc 55%,#dfe9f5);
+}
+.gh-detail-content{
+ background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(247,250,255,.98));
+ border-top:1px solid rgba(221,231,243,.9);
+}
+.gh-detail-place{
+ background:linear-gradient(110deg,#f1f6fd,#eaf2fc);
+ border-color:#dce7f4;
+}
+.gh-detail-actions{
+ background:linear-gradient(180deg,rgba(247,250,255,.98),rgba(239,245,253,.98));
+ border-top-color:#dce6f2;
+}
+
 /* Keep contact actions at the absolute bottom edge of the information page */
 .gh-detail{display:flex;flex-direction:column}
 #ghDetailBody{display:flex;flex:1;flex-direction:column;min-height:calc(100dvh - 66px)}
