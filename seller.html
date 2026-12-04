@@ -30,12 +30,12 @@ body.gh-page #novaaiInstallApp{z-index:79}
 <section class="seller-area" id="sellerArea">
  <div class="seller-area-head"><div><p class="eyebrow">NOVAAI MALLS BUSINESS</p><h2>Seller portal</h2><p>Open your own digital storefront and publish products in a destination.</p></div><a id="backToMalls" class="seller-back-button" href="index.html#malls">← Back to malls</a></div>
  <div class="seller-auth-card" id="sellerAuthCard">
-  <div class="seller-auth-tabs"><button type="button" class="active" id="showLogin" aria-pressed="true">Sign in</button><button type="button" id="showSignup" aria-pressed="false">Create seller account</button></div>
+  <div class="seller-auth-tabs"><button type="button" class="active" id="showLogin" aria-pressed="true" onclick="window.novaaiSellerAuthMode(\'login\')">Sign in</button><button type="button" id="showSignup" aria-pressed="false" onclick="window.novaaiSellerAuthMode(\'signup\')">Create seller account</button></div>
   <form id="sellerAuthForm" class="seller-form">
    <label id="displayNameField" hidden>Business contact name<input id="sellerDisplayName" type="text" autocomplete="name" maxlength="80" placeholder="Your name"></label>
    <label>Email address<input id="sellerEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label>
    <label>Password<input id="sellerPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters"></label>
-   <button class="seller-primary-button" id="sellerAuthSubmit" type="submit">Sign in</button><p class="seller-feedback" id="sellerAuthFeedback" role="status"></p><p class="seller-register-prompt" id="sellerRegisterPrompt">Don’t have an account? <button type="button" id="sellerRegisterLink">Create seller account</button></p>
+   <button class="seller-primary-button" id="sellerAuthSubmit" type="submit">Sign in</button><p class="seller-feedback" id="sellerAuthFeedback" role="status"></p><p class="seller-register-prompt" id="sellerRegisterPrompt">Don’t have an account? <button type="button" id="sellerRegisterLink" onclick="window.novaaiSellerAuthMode(\'signup\')">Create seller account</button></p>
   </form>
  </div>
  <div class="seller-dashboard" id="sellerDashboard" hidden>
@@ -125,6 +125,7 @@ body.gh-page #novaaiInstallApp{z-index:79}
  const email=document.getElementById("sellerEmail");
  const password=document.getElementById("sellerPassword");
  const submit=document.getElementById("sellerAuthSubmit");
+ window.novaaiSellerAuthMode=switchMode;
  function switchMode(mode){
   const creating=mode==="signup";
   if(form)form.dataset.authMode=creating?"signup":"login";
