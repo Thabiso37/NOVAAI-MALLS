@@ -118,10 +118,18 @@ document.addEventListener("submit",async e=>{
   let click_url=null;
   if(raw){try{const u=new URL(raw);if(!["http:","https:"].includes(u.protocol))throw 0;click_url=u.href}catch{message("#adFormMessage","Enter a valid http or https link.",true);return}}
   const media_type=finalMime.startsWith("video/")?"video":"image";
-  const btn=form.querySelector("button[type=submit]");btn.disabled=true;message("#adFormMessage","Uploading "+media_type+" advertisement…");
-  const safeName=String(file.name||("advertisement."+ext)).replace(/[^a-zA-Z0-9._-]/g,"_");
+  const btn=form.querySelector("button[type=submit]");btn.disabled=true;
+  let uploadFile=file,uploadContentType=finalMime,uploadName=String(file.name||("advertisement."+ext));
+  if(media_type==="image"){
+   if(typeof window.optimizeMallImage!=="function"){btn.disabled=false;message("#adFormMessage","Image optimiser is still loading. Refresh the page and try again.",true);return}
+   message("#adFormMessage","Optimising advertisement image…");
+   try{uploadFile=await window.optimizeMallImage(file,{maxWidth:1600,maxHeight:1200});uploadContentType="image/webp";uploadName=uploadFile.name}
+   catch(err){btn.disabled=false;message("#adFormMessage",err.message||"Could not optimise this advertisement image.",true);return}
+  }
+  message("#adFormMessage","Uploading "+media_type+" advertisement…");
+  const safeName=uploadName.replace(/[^a-zA-Z0-9._-]/g,"_");
   const path=adminUser.id+"/advertising/"+crypto.randomUUID()+"-"+safeName;
-  const upload=await db.storage.from("mall-store-assets").upload(path,file,{cacheControl:"3600",upsert:false,contentType:finalMime});
+  const upload=await db.storage.from("mall-store-assets").upload(path,uploadFile,{cacheControl:"3600",upsert:false,contentType:uploadContentType});
   if(upload.error){btn.disabled=false;message("#adFormMessage",upload.error.message,true);return}
   const publicUrl=db.storage.from("mall-store-assets").getPublicUrl(path).data.publicUrl;
   const placement=String(fd.get("placement")||"footer1"),selectedMall=String(fd.get("mall_slug")||"");if(placement==="mall"&&!selectedMall){btn.disabled=false;message("#adFormMessage","Choose a mall for mall detail advertising.",true);return}const payload={title,placement,media_type,image_url:media_type==="image"?publicUrl:null,video_url:media_type==="video"?publicUrl:null,click_url,mall_slug:placement==="mall"?selectedMall:null,sort_order:Number(fd.get("sort_order")||0),created_by:adminUser.id,is_active:true};
