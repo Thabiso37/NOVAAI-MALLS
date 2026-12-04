@@ -564,7 +564,7 @@ $("#createProductForm").addEventListener("submit",async e=>{
   }else{
    if(!image_url)throw new Error("Add at least one product photo.");
    const {error}=await db.from("products").insert(payload);if(error)throw error;
-   e.target.reset();$("#clothingSizeFields").hidden=true;$("#productImagePreview").innerHTML="";setFeedback("productFeedback","Product submitted for review.");await loadSellerDashboard();
+   e.target.reset();$("#clothingSizeFields").hidden=true;renderColorVariantEditor([]);$("#productImagePreview").innerHTML="";setFeedback("productFeedback","Product submitted for review.");await loadSellerDashboard();
   }
  }catch(err){setFeedback("productFeedback",err.message||"Could not save product.",true)}
 });
