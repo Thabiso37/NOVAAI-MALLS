@@ -1961,3 +1961,17 @@ body.mall-destination-open .malls-bottom-nav{display:none!important;}
 .shoe-size-row input{width:100%;min-width:0;min-height:40px;padding:8px 10px;border:1px solid rgba(111,174,220,.25);border-radius:8px;background:#071a30;color:#effaff}
 .mall-shoe-sizes{margin-top:16px}
 @media(max-width:420px){.shoe-size-fields{padding:12px}.shoe-size-grid-head,.shoe-size-row{grid-template-columns:70px minmax(0,1fr);gap:8px}}
+
+
+/* Stokvel shortcut replaces the TV advertising label in the ad overlay. */
+.tv-stokvel-icon{
+ position:absolute;right:18px;top:18px;z-index:5;
+ display:grid;place-items:center;width:42px;height:42px;
+ border:1px solid rgba(255,255,255,.72);border-radius:50%;
+ background:rgba(7,26,53,.88);color:#fff;
+ box-shadow:0 5px 18px rgba(0,0,0,.28);
+ text-decoration:none;backdrop-filter:blur(8px);
+}
+.tv-stokvel-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tv-stokvel-icon:focus-visible{outline:3px solid #7ddcff;outline-offset:3px}
+.tv-stokvel-icon:active{transform:scale(.94)}
