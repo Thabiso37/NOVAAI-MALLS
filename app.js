@@ -9,7 +9,7 @@ let malls=[
 const $=s=>document.querySelector(s);
 function isClothingCategory(category){return /fashion|clothing|apparel/i.test(String(category||""))}
 const mallGrid=$("#mallGrid"),search=$("#mallSearch"),dialog=$("#detailDialog");
-let authMode="login",currentUser=null,ownedStores=[],mallAdRotationTimer=null;
+let authMode="login",currentUser=null,ownedStores=[],mallAdRotationTimer=null,sellerAuthTransitioning=false;
 const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function storeColorTheme(value){const background=/^#[0-9a-f]{6}$/i.test(String(value||""))?String(value):"#ffffff";const rgb=background.match(/[0-9a-f]{2}/gi).map(v=>parseInt(v,16)/255);const luminance=rgb.map(v=>v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)).reduce((sum,v,i)=>sum+v*[0.2126,0.7152,0.0722][i],0);return{background,text:luminance<0.42?"#ffffff":"#172033",muted:luminance<0.42?"#e5eaf2":"#526174"};}
 const slugify=value=>value.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -270,9 +270,9 @@ function showMalls(){ setFooterAdPlacement("footer1");$("#sellerArea").hidden=tr
 function setAuthMode(mode){authMode=mode;const signup=mode==="signup";$("#showLogin").classList.toggle("active",!signup);$("#showSignup").classList.toggle("active",signup);$("#displayNameField").hidden=!signup;$("#sellerAuthSubmit").textContent=signup?"Create seller account":"Sign in";$("#sellerPassword").autocomplete=signup?"new-password":"current-password";setFeedback("sellerAuthFeedback","");}
 async function refreshAuth(){
  if(!db){$("#sellerAuthCard").hidden=false;$("#sellerDashboard").hidden=true;setFeedback("sellerAuthFeedback","Seller services are reconnecting. Please refresh and try again.",true);return}
- const {data:{session}}=await db.auth.getSession();currentUser=session?.user||null;
+ const {data:{session}}=await db.auth.getSession();if(sellerAuthTransitioning)return;currentUser=session?.user||null;
  if(currentUser){
-  const {data:profile,error:profileError}=await db.from("seller_profiles").select("id,display_name").eq("id",currentUser.id).maybeSingle();
+  const {data:profile,error:profileError}=await db.from("seller_profiles").select("id,display_name").eq("id",currentUser.id).maybeSingle();if(sellerAuthTransitioning)return;
   if(profileError){console.warn("Seller profile check failed:",profileError.message);$("#sellerAuthCard").hidden=false;$("#sellerDashboard").hidden=true;setFeedback("sellerAuthFeedback","We could not verify this seller account. Please try again.",true);return;}
   if(!profile&&currentUser.user_metadata?.account_type==="seller"){
    const {error:createProfileError}=await db.from("seller_profiles").upsert({id:currentUser.id,display_name:String(currentUser.user_metadata?.display_name||"").slice(0,80)},{onConflict:"id"});
@@ -390,18 +390,16 @@ $("#sellerAuthForm").addEventListener("submit",async e=>{
    signedInUser=sessionResult?.data?.session?.user||null;
   }
   if(!signedInUser)throw new Error("Authentication returned no user session. Please check your email confirmation and try signing in again.");
-  const displayName=String(signedInUser.user_metadata?.display_name||email.split("@")[0]).slice(0,80);
-  const {error:profileError}=await db.from("seller_profiles").upsert({id:signedInUser.id,display_name:displayName},{onConflict:"id"});
-  if(profileError)throw profileError;
-  // The password sign-in and seller-profile upsert have both succeeded.
-  // Open management directly instead of running a second profile lookup that
-  // can leave a valid seller stranded on the sign-in screen.
+  // Authentication is sufficient to open the dedicated seller management page.
+  // Do not make dashboard access depend on a profile upsert or a racing startup check.
   currentUser=signedInUser;
   $("#sellerAuthCard").hidden=true;
   $("#sellerDashboard").hidden=false;
   setFeedback("sellerAuthFeedback","");
-  await loadSellerDashboard();
+  sellerAuthTransitioning=false;
+  try{await loadSellerDashboard();}catch(dashboardError){console.warn("Seller dashboard data could not load:",dashboardError);setFeedback("storeFeedback",dashboardError?.message||"Your management page opened, but some records could not load.",true);}
  }catch(error){
+  sellerAuthTransitioning=false;
   console.warn("Seller sign-in failed:",error);
   setFeedback("sellerAuthFeedback",error?.message||"Could not sign in. Please try again.",true);
  }
