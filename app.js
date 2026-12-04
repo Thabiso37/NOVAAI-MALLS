@@ -58,13 +58,14 @@ function setTopMallTitle(name){
  title.textContent=name||"NOVAAI";
  if(suffix)suffix.hidden=!!name;
  if(tagline)tagline.hidden=!!name;
- if(back){back.hidden=!name;back.onclick=()=>{if(document.body.classList.contains("global-products-open"))showAllProducts();else showMallListing();};}
+ if(back){back.hidden=!name;back.onclick=()=>{if(document.body.classList.contains("global-products-open")&&document.body.classList.contains("mall-product-information-open"))showAllProducts();else showMallListing();};}
 }
 function showMallListing(){
  document.body.classList.remove("mall-destination-open","global-products-open","mall-product-information-open");
  setTopMallTitle("");
  setFooterAdPlacement("footer1");
  $("#mallDetailPage").hidden=true;
+ $("#allProductsPage").hidden=true;
  $("#malls").hidden=false;
  $("#sellerArea").hidden=true;
  window.scrollTo({top:0,behavior:"smooth"});
