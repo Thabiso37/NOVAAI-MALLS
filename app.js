@@ -484,16 +484,31 @@ $("#productCategory").addEventListener("change",()=>{$("#clothingSizeFields").hi
  $("#cancelProductEdit").addEventListener("click",()=>resetProductEditor());
 $("#productImage").addEventListener("change",()=>{const files=Array.from($("#productImage").files||[]),preview=$("#productImagePreview");preview.innerHTML="";if(files.length>5){setFeedback("productFeedback","Choose no more than 5 product photos.",true);$("#productImage").value="";return;}files.forEach((file,index)=>{const url=URL.createObjectURL(file),img=document.createElement("img");img.src=url;img.alt="Selected product photo "+(index+1);img.onload=()=>URL.revokeObjectURL(url);preview.appendChild(img);});setFeedback("productFeedback",files.length?files.length+" photo(s) selected.": "");});
 $("#createProductForm").addEventListener("submit",async e=>{
- e.preventDefault();if(!currentUser)return;setFeedback("productFeedback","Submitting product…");
+ e.preventDefault();if(!currentUser)return;setFeedback("productFeedback",editingProductId?"Saving changes…":"Submitting product…");
  try{
-  const store=ownedStores.find(s=>s.id===$("#productStore").value);if(!store)throw new Error("Create a storefront first.");
-  const selectedFiles=Array.from($("#productImage").files||[]);if(selectedFiles.length>5)throw new Error("Choose no more than 5 product photos.");const image_urls=await Promise.all(selectedFiles.map(file=>uploadAsset(file)));const image_url=image_urls[0]||null;
+  const store=ownedStores.find(s=>s.id===$("#productStore").value);if(!store)throw new Error("Choose one of your storefronts.");
+  const selectedFiles=Array.from($("#productImage").files||[]);if(selectedFiles.length>5)throw new Error("Choose no more than 5 product photos.");
+  const newPhotos=selectedFiles.length?await Promise.all(selectedFiles.map(file=>uploadAsset(file))):null;
+  let existingPhotos=[];
+  if(editingProductId&&!newPhotos){
+   const {data:oldProduct,error:oldError}=await db.from("products").select("image_url,image_urls").eq("id",editingProductId).eq("owner_id",currentUser.id).maybeSingle();
+   if(oldError||!oldProduct)throw oldError||new Error("Could not reload the existing product photos.");
+   existingPhotos=Array.isArray(oldProduct.image_urls)&&oldProduct.image_urls.length?oldProduct.image_urls:(oldProduct.image_url?[oldProduct.image_url]:[]);
+  }
+  const image_urls=newPhotos||existingPhotos,image_url=image_urls[0]||null;
   const category=$("#productCategory").value.trim()||"General";
   const size_variants=isClothingCategory(category)?Array.from(document.querySelectorAll("[data-size-row]")).map(row=>{const v={size:row.dataset.sizeRow};row.querySelectorAll("[data-size-field]").forEach(input=>{v[input.dataset.sizeField]=Number(input.value||0)});return v}).filter(v=>v.stock>0||v.shoulder_cm>0||v.bust_cm>0||v.length_cm>0||v.sleeve_length_cm>0):[];
   const payload={store_id:store.id,owner_id:currentUser.id,name:$("#productName").value.trim(),description:$("#productDescription").value.trim(),category,price:Number($("#productPrice").value),image_url,image_urls,size_variants,status:"pending"};
-  const {error}=await db.from("products").insert(payload);if(error)throw error;
-  e.target.reset();$("#clothingSizeFields").hidden=true;$("#productImagePreview").innerHTML="";setFeedback("productFeedback","Product submitted for review.");await loadSellerDashboard();
- }catch(err){setFeedback("productFeedback",err.message||"Could not submit product.",true)}
+  if(editingProductId){
+   const {data:updated,error}=await db.from("products").update(payload).eq("id",editingProductId).eq("owner_id",currentUser.id).select("id").maybeSingle();
+   if(error)throw error;if(!updated)throw new Error("The product was not updated. Refresh and try again.");
+   resetProductEditor();await loadSellerDashboard();setFeedback("productFeedback","Changes submitted for admin review. The product is pending approval.");
+  }else{
+   if(!image_url)throw new Error("Add at least one product photo.");
+   const {error}=await db.from("products").insert(payload);if(error)throw error;
+   e.target.reset();$("#clothingSizeFields").hidden=true;$("#productImagePreview").innerHTML="";setFeedback("productFeedback","Product submitted for review.");await loadSellerDashboard();
+  }
+ }catch(err){setFeedback("productFeedback",err.message||"Could not save product.",true)}
 });
 // Seller auth refreshes explicitly on page load, sign-in and sign-out to prevent duplicate layout updates during scrolling.
 $("#year").textContent=new Date().getFullYear();
