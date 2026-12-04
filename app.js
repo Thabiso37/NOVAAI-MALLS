@@ -270,7 +270,12 @@ async function openMallProduct(product,store){
  if(colorVariants.length){
   const colorSection=$("#mallProductColors"),colorList=$("#mallProductColorList");
   colorSection.hidden=false;
-  colorList.innerHTML=colorVariants.map(v=>'<div class="mall-product-color-row"><span class="mall-product-color-name">'+escapeHtml(v.color||"Colour")+'</span><strong>'+Math.max(0,Number(v.stock)||0)+' available</strong></div>').join("");
+  colorList.innerHTML=colorVariants.map((v,i)=>'<button type="button" class="mall-product-color-choice '+(i===0?'active':'')+'" data-color-choice="'+i+'" aria-pressed="'+(i===0?'true':'false')+'">'+(v.image_url?'<img src="'+escapeHtml(v.image_url)+'" alt="'+escapeHtml(v.color||"Colour")+'">':'<span class="mall-product-color-placeholder">●</span>')+'<span class="mall-product-color-choice-info"><b>'+escapeHtml(v.color||"Colour")+'</b><small>'+Math.max(0,Number(v.stock)||0)+' available</small></span></button>').join("");
+   colorList.querySelectorAll("[data-color-choice]").forEach(button=>button.addEventListener("click",()=>{
+    colorList.querySelectorAll("[data-color-choice]").forEach(item=>{const active=item===button;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active))});
+    const chosen=colorVariants[Number(button.dataset.colorChoice)];
+    const main=$("#mallMainProductPhoto");if(chosen?.image_url&&main)main.src=chosen.image_url;
+   }));
  }
  if(isClothingCategory(product.category)){
   const variants=Array.isArray(product.size_variants)?product.size_variants:[];
@@ -392,7 +397,7 @@ async function loadSellerDashboard(){
 function renderColorVariantEditor(variants=[]){
  const host=$("#colorVariantRows");if(!host)return;
  const rows=Array.isArray(variants)&&variants.length?variants:[{color:"",stock:0}];
- host.innerHTML=rows.map(v=>'<div class="color-variant-editor-row"><input type="text" maxlength="30" data-color-name placeholder="Colour (e.g. Black)" aria-label="Colour name" value="'+escapeHtml(v.color||"")+'"><input type="number" min="0" step="1" data-color-stock aria-label="Quantity available" placeholder="Qty" value="'+Math.max(0,Number(v.stock)||0)+'"><button type="button" class="color-variant-remove" aria-label="Remove colour">×</button></div>').join("");
+ host.innerHTML=rows.map(v=>'<div class="color-variant-editor-row"><label class="color-variant-photo-pick"><span class="color-variant-photo-preview">'+(v.image_url?'<img src="'+escapeHtml(v.image_url)+'" alt="">':'＋')+'</span><span>Colour photo</span><input type="file" accept="image/png,image/jpeg,image/webp" data-color-image hidden></label><div class="color-variant-text-fields"><input type="text" maxlength="30" data-color-name placeholder="Colour (e.g. Black)" aria-label="Colour name" value="'+escapeHtml(v.color||"")+'"><input type="number" min="0" step="1" data-color-stock aria-label="Quantity available" placeholder="Qty" value="'+Math.max(0,Number(v.stock)||0)+'"></div><button type="button" class="color-variant-remove" aria-label="Remove colour">×</button><input type="hidden" data-color-existing-image value="'+escapeHtml(v.image_url||"")+'"></div>').join("");
 }
 function collectColorVariants(){
  return Array.from(document.querySelectorAll("#colorVariantRows .color-variant-editor-row")).map(row=>({
@@ -541,7 +546,7 @@ document.addEventListener("click",event=>{
  if(event.target.closest("#addColorVariant")){
   const host=$("#colorVariantRows");if(!host)return;
   const row=document.createElement("div");row.className="color-variant-editor-row";
-  row.innerHTML='<input type="text" maxlength="30" data-color-name placeholder="Colour (e.g. Black)" aria-label="Colour name"><input type="number" min="0" step="1" data-color-stock aria-label="Quantity available" placeholder="Qty" value="0"><button type="button" class="color-variant-remove" aria-label="Remove colour">×</button>';
+  row.innerHTML='<label class="color-variant-photo-pick"><span class="color-variant-photo-preview">＋</span><span>Colour photo</span><input type="file" accept="image/png,image/jpeg,image/webp" data-color-image hidden></label><div class="color-variant-text-fields"><input type="text" maxlength="30" data-color-name placeholder="Colour (e.g. Black)" aria-label="Colour name"><input type="number" min="0" step="1" data-color-stock aria-label="Quantity available" placeholder="Qty" value="0"></div><button type="button" class="color-variant-remove" aria-label="Remove colour">×</button><input type="hidden" data-color-existing-image value="">';
   host.appendChild(row);row.querySelector("[data-color-name]").focus();
  }
  const remove=event.target.closest(".color-variant-remove");
