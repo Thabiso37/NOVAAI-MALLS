@@ -154,7 +154,19 @@ body.seller-standalone{
 
 </style>
 </head><body class="seller-standalone">
-<style>[hidden]{display:none!important}#mallApp{min-height:100vh;background:#fff}</style>
+<style>[hidden]{display:none!important}#mallApp{min-height:100vh;background:#fff}
+/* Seller product catalogue cards with photo-led editing */
+.seller-standalone .seller-product-entry{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:13px;padding:13px;margin-top:10px;border:1px solid rgba(92,220,255,.18);border-radius:16px;background:rgba(5,20,40,.72)}
+.seller-standalone .seller-product-thumb{width:76px;height:76px;object-fit:cover;border-radius:12px;background:#10243e;border:1px solid rgba(120,210,255,.2)}
+.seller-standalone .seller-product-info{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:5px}
+.seller-standalone .seller-product-info b{color:#effaff;overflow-wrap:anywhere}
+.seller-standalone .seller-product-info small{color:#a9c1d8}
+.seller-standalone .seller-product-edit,.seller-standalone .seller-secondary-button{border:1px solid rgba(75,214,255,.45);border-radius:11px;padding:10px 13px;background:rgba(12,87,125,.35);color:#dffaff;font-weight:800;cursor:pointer}
+.seller-standalone .seller-product-form-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seller-standalone #cancelProductEdit[hidden]{display:none!important}
+@media(max-width:520px){.seller-standalone .seller-product-entry{grid-template-columns:64px minmax(0,1fr);gap:10px}.seller-standalone .seller-product-thumb{width:64px;height:64px}.seller-standalone .seller-product-edit{grid-column:2;justify-self:start;padding:8px 11px}}
+
+</style>
 <section id="tvHome" class="tv-home" hidden><main class="fullscreen-tv" id="fullscreenTv" aria-label="NOVAAI MALLS full-screen television broadcast"><div class="tv-ad-overlay" id="tvAdOverlay" hidden><img id="tvAdImage" alt="Advertisement"><video id="tvAdVideo" hidden muted playsinline controls preload="auto"></video><span class="tv-ad-label">ADVERTISEMENT</span><span class="tv-ad-counter" id="tvAdCounter"></span></div><div id="tvAdStatus" role="status" style="position:fixed;z-index:1000002;left:16px;bottom:76px;max-width:min(90vw,560px);padding:12px 16px;border-radius:12px;background:#071a35ef;color:#fff;font:600 14px/1.45 Arial,sans-serif">Starting Mall TV advertising…</div><div class="visual-scene scene-one" id="visualScene" aria-hidden="true"><div class="atrium-glow"></div><div class="atrium-skylight"></div><div class="atrium-architecture"><div class="atrium-upper"><i></i><i></i><i></i><i></i><i></i></div><div class="atrium-balcony"></div><div class="atrium-lower"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="atrium-escalator escalator-left"></div><div class="atrium-escalator escalator-right"></div><div class="atrium-column column-left"></div><div class="atrium-column column-right"></div></div><div class="atrium-planter planter-left"></div><div class="atrium-planter planter-right"></div><div class="atrium-floor"></div><div class="atrium-light light-one"></div><div class="atrium-light light-two"></div></div></main></section>
 <div id="mallApp">
 <header class="topbar">
@@ -227,7 +239,7 @@ body.seller-standalone{
     <label>Price (ZAR)<input id="productPrice" type="number" min="0" step="0.01" required placeholder="0.00"></label>
     <label>Description<textarea id="productDescription" maxlength="1000" rows="3" placeholder="Describe your product"></textarea></label>
     <label>Product photos (up to 5)<input id="productImage" type="file" accept="image/png,image/jpeg,image/webp" multiple></label><small class="seller-contact-hint">Choose up to 5 JPG, PNG or WebP photos. The first photo will be the main product picture.</small><div id="productImagePreview" class="seller-image-preview" aria-live="polite"></div>
-    <button class="seller-primary-button" type="submit">Submit product</button><p class="seller-feedback" id="productFeedback" role="status"></p>
+    <div class="seller-product-form-actions"><button class="seller-primary-button" type="submit">Submit product</button><button class="seller-secondary-button" id="cancelProductEdit" type="button" hidden>Cancel edit</button></div><p class="seller-feedback" id="productFeedback" role="status"></p>
    </form></section>
   <section class="seller-view" id="sellerViewContact" hidden><button type="button" class="seller-view-back" data-seller-home>← Back to seller home</button><form id="storeContactForm" class="seller-form seller-panel seller-contact-panel">
     <p class="eyebrow">03 · SELLER CONTACT DETAILS</p><h3>Manage store contact details</h3>
@@ -283,7 +295,7 @@ body.seller-standalone{
 })();
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script><script defer src="image-optimizer.js?v=1"></script>
-<script defer src="app.js?v=61"></script><script>
+<script defer src="app.js?v=63"></script><script>
 (function(){
 "use strict";
 const SUPABASE_URL="https://naeaddqpkhedqwmgqqme.supabase.co";
