@@ -248,6 +248,18 @@ async function openStore(storeId){
 }
 async function openMallProduct(product,store){
  const page=$("#mallDetailContent");if(!product||!store)return;
+ let liveStockRows=[];
+ if(db){
+  const {data:stockRows,error:stockError}=await db.from("product_stock").select("variant_key,variant_type,variant_label,quantity_available").eq("product_id",product.id);
+  if(!stockError&&Array.isArray(stockRows)){
+   liveStockRows=stockRows;
+   const stockMap=new Map(stockRows.map(row=>[row.variant_key,Number(row.quantity_available)||0]));
+   product={...product,
+    color_variants:(Array.isArray(product.color_variants)?product.color_variants:[]).map(v=>({...v,stock:stockMap.get("colour:"+String(v.color||""))??(Number(v.stock)||0)})),
+    size_variants:(Array.isArray(product.size_variants)?product.size_variants:[]).map(v=>({...v,stock:stockMap.get("size:"+String(v.size||""))??(Number(v.stock)||0)}))
+   };
+  }
+ }
  document.body.classList.add("mall-product-information-open");
  setFooterAdPlacement("none");
  $("#allProductsPage").hidden=true;$("#mallDetailPage").hidden=false;
@@ -256,10 +268,14 @@ async function openMallProduct(product,store){
  const callHref=phone?"tel:"+phone.replace(/[^+\d]/g,""):"";
  const waDigits=digits(whatsapp),waHref=waDigits?"https://wa.me/"+waDigits+"?text="+encodeURIComponent("Hi, I am interested in "+(product.name||"your product")+" on NOVAAI MALLS."):"";
  const money="R "+Number(product.price||0).toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2});
+ const publicVariants=Array.isArray(product.color_variants)&&product.color_variants.length?product.color_variants:(Array.isArray(product.size_variants)&&product.size_variants.length?product.size_variants:[]);
+ const standardStock=liveStockRows.find(row=>row.variant_key==="standard");
+ const totalAvailable=publicVariants.length?publicVariants.reduce((sum,v)=>sum+Math.max(0,Number(v.stock)||0),0):Math.max(0,Number(standardStock?.quantity_available)||0);
+ const availabilityText=totalAvailable>0?totalAvailable+" available":"Out of stock";
  page.innerHTML=
  '<section class="mall-product-detail">'+
  '<div class="mall-product-detail-photo">'+(product.image_url?'<img id="mallMainProductPhoto" class="mall-main-product-photo" src="'+escapeHtml(product.image_url)+'" alt="'+escapeHtml(product.name||"Product photo")+'" tabindex="0" role="button" aria-label="View product photo full screen">':'<div class="market-style-product-placeholder">N</div>')+'<span class="mall-photo-hint">Tap photo to view full screen</span><span class="mall-photo-pagination">'+(Array.isArray(product.image_urls)&&product.image_urls.length>1?escapeHtml("1 / "+Math.min(product.image_urls.length,5)):"")+'</span><button type="button" class="mall-product-share" id="shareMallProduct" aria-label="Share product" title="Share product"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"></path></svg></button></div>'+
- '<div class="mall-product-detail-content"><p class="mall-product-category">'+escapeHtml(product.category||"GENERAL")+'</p><h1>'+escapeHtml(product.name||"Product")+'</h1><div class="mall-product-price-row"><div class="mall-product-detail-price">'+money+'</div><span class="mall-product-availability">Ask seller</span></div>'+
+ '<div class="mall-product-detail-content"><p class="mall-product-category">'+escapeHtml(product.category||"GENERAL")+'</p><h1>'+escapeHtml(product.name||"Product")+'</h1><div class="mall-product-price-row"><div class="mall-product-detail-price">'+money+'</div><span class="mall-product-availability">'+availabilityText+'</span></div>'+
  '<section class="mall-product-description"><h2>Product information</h2><p>'+escapeHtml(product.description||"The seller has not supplied a product description.")+'</p></section>'+'<section class="mall-clothing-sizes" id="mallClothingSizes" hidden><div class="mall-clothing-size-heading"><div><p class="eyebrow">FIND YOUR FIT</p><h2>Select a size</h2></div><span class="mall-clothing-selected-label" id="clothingSelectedLabel">Select size</span></div><div class="mall-clothing-size-chips" id="clothingSizeChips"></div><div class="mall-clothing-measurements" id="clothingMeasurements" aria-live="polite"><b>Garment measurements</b><p>Select a size to view its measurements.</p></div></section>'+
  '<section class="mall-product-colors" id="mallProductColors" hidden><p class="eyebrow">AVAILABLE COLOURS</p><h2>Choose a colour</h2><div class="mall-product-color-list" id="mallProductColorList"></div></section>'+'<section class="mall-product-seller"><div class="mall-seller-identity"><span class="mall-seller-avatar">'+escapeHtml((store.name||"S").trim().charAt(0).toUpperCase())+'</span><div><h2>'+escapeHtml(store.name)+'</h2><p class="mall-approved-label">APPROVED SELLER <svg viewBox="0 0 20 20" aria-label="Approved seller" role="img"><path d="M10 1.5 12.4 3l3-.1.9 2.8 2.2 2-1 2.8.5 2.9-2.5 1.7-1.2 2.7-3-.4-2.7 1.3-2.2-2-3-.5-.5-2.9-2.1-2 1-2.8-.5-2.9 2.5-1.7 1.2-2.7 3 .4z" fill="currentColor"/><path d="m6.2 10.1 2.4 2.3 5.1-5" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></p></div></div><p class="mall-product-seller-note">Contact the seller directly about this product.</p><div class="mall-product-contact">'+
  (phone?'<a class="mall-product-contact-button mall-call-button" href="'+escapeHtml(callHref)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2Z"/></svg>Call Seller</a>':'')+
@@ -270,7 +286,7 @@ async function openMallProduct(product,store){
  if(colorVariants.length){
   const colorSection=$("#mallProductColors"),colorList=$("#mallProductColorList");
   colorSection.hidden=false;
-  colorList.innerHTML=colorVariants.map((v,i)=>'<button type="button" class="mall-product-color-choice '+(i===0?'active':'')+'" data-color-choice="'+i+'" aria-pressed="'+(i===0?'true':'false')+'">'+(v.image_url?'<img src="'+escapeHtml(v.image_url)+'" alt="'+escapeHtml(v.color||"Colour")+'">':'<span class="mall-product-color-placeholder">●</span>')+'<span class="mall-product-color-choice-info"><b>'+escapeHtml(v.color||"Colour")+'</b><small>'+Math.max(0,Number(v.stock)||0)+' available</small></span></button>').join("");
+  colorList.innerHTML=colorVariants.map((v,i)=>'<button type="button" class="mall-product-color-choice '+(i===0?'active':'')+'" data-color-choice="'+i+'" aria-pressed="'+(i===0?'true':'false')+'" '+(Number(v.stock)<=0?'disabled':'')+'>'+(v.image_url?'<img src="'+escapeHtml(v.image_url)+'" alt="'+escapeHtml(v.color||"Colour")+'">':'<span class="mall-product-color-placeholder">●</span>')+'<span class="mall-product-color-choice-info"><b>'+escapeHtml(v.color||"Colour")+'</b><small>'+(Math.max(0,Number(v.stock)||0)>0?Math.max(0,Number(v.stock)||0)+' available':'Out of stock')+'</small></span></button>').join("");
    colorList.querySelectorAll("[data-color-choice]").forEach(button=>button.addEventListener("click",()=>{
     colorList.querySelectorAll("[data-color-choice]").forEach(item=>{const active=item===button;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active))});
     const chosen=colorVariants[Number(button.dataset.colorChoice)];
@@ -290,7 +306,7 @@ async function openMallProduct(product,store){
     const fields=[["Shoulder",v.shoulder_cm],["Bust",v.bust_cm],["Length",v.length_cm],["Sleeve length",v.sleeve_length_cm]].filter(x=>Number(x[1])>0);
     measure.innerHTML='<b>'+escapeHtml(v.size)+' garment measurements</b>'+(fields.length?'<div class="mall-clothing-measurement-grid">'+fields.map(x=>'<span>'+x[0]+'<strong>'+Number(x[1]).toLocaleString("en-ZA")+' cm</strong></span>').join("")+'</div>':'<p>Measurements have not been provided for this size.</p>');
    };
-   chips.innerHTML=available.map(v=>'<button type="button" class="mall-clothing-size-chip" data-size="'+escapeHtml(v.size)+'" aria-pressed="false" '+(Number(v.stock)<=0?'disabled aria-label="'+escapeHtml(v.size)+' out of stock':'')+'>'+escapeHtml(v.size)+(Number(v.stock)>0&&Number(v.stock)<=5?'<small>'+Number(v.stock)+' left</small>':'')+'</button>').join("");
+   chips.innerHTML=available.map(v=>'<button type="button" class="mall-clothing-size-chip" data-size="'+escapeHtml(v.size)+'" aria-pressed="false" '+(Number(v.stock)<=0?'disabled aria-label="'+escapeHtml(v.size)+' out of stock':'')+'>'+escapeHtml(v.size)+(Number(v.stock)<=0?'<small>Out</small>':Number(v.stock)<=5?'<small>'+Number(v.stock)+' left</small>':'')+'</button>').join("");
    chips.querySelectorAll("button:not(:disabled)").forEach(b=>b.addEventListener("click",()=>showVariant(available.find(v=>v.size===b.dataset.size))));
    if(selected&&Number(selected.stock)>0)showVariant(selected);else if(selected){label.textContent="Out of stock";measure.innerHTML='<b>'+escapeHtml(selected.size)+'</b><p>This size is currently out of stock.</p>'}
   }
@@ -346,7 +362,7 @@ function showSellerView(view="home"){
   menu.style.display=isHome?"grid":"none";
   menu.setAttribute("aria-hidden",String(!isHome));
  }
- ["store","product","contact","records"].forEach(key=>{
+ ["store","product","contact","records","stock"].forEach(key=>{
   const panel=$("#sellerView"+key[0].toUpperCase()+key.slice(1));
   if(!panel)return;
   const active=view===key;
@@ -355,6 +371,7 @@ function showSellerView(view="home"){
   panel.style.display=active?"block":"none";
   panel.setAttribute("aria-hidden",String(!active));
  });
+ if(view==="stock")loadSellerStockManager();
  if(!isHome){
   window.scrollTo({top:0,behavior:"instant"});
   const activePanel=$("#sellerView"+view[0].toUpperCase()+view.slice(1));
@@ -392,8 +409,62 @@ async function loadSellerDashboard(){
  $("#sellerRecords").innerHTML=ownedStores.length?ownedStores.map(s=>'<div class="seller-record-row"><div><b>'+escapeHtml(s.name)+'</b><small>'+escapeHtml(malls.find(m=>m.id===s.mall_slug)?.name||s.mall_slug)+'</small></div><span class="status-pill status-'+s.status+'">'+escapeHtml(s.status)+'</span></div>').join(""):'<p class="directory-loading">You have not opened a storefront yet.</p>';
  const {data:products,error:productsError}=await db.from("products").select("id,name,description,category,status,price,store_id,image_url,image_urls,size_variants,color_variants").eq("owner_id",currentUser.id).order("created_at",{ascending:false});
  if(productsError)console.warn("Could not load seller products:",productsError);
+ if(products?.length){for(const product of products){try{await syncProductStock(product.id,currentUser.id,product.color_variants,product.size_variants,true)}catch(stockError){console.warn("Stock sync needs attention:",stockError.message)}}}
  if(products?.length)$("#sellerRecords").innerHTML+='<div class="seller-product-list"><b>Your product submissions</b>'+products.map(p=>{const photo=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls[0]:p.image_url;return '<article class="seller-product-entry"><img class="seller-product-thumb" src="'+escapeHtml(photo||"assets/favicon.svg")+'" alt="'+escapeHtml(p.name)+'" loading="lazy"><div class="seller-product-info"><b>'+escapeHtml(p.name)+'</b><small>R '+Number(p.price).toFixed(2)+'</small><span class="status-pill status-'+escapeHtml(p.status)+'">'+escapeHtml(p.status)+'</span></div><button type="button" class="seller-product-edit" data-edit-product="'+p.id+'">Edit product</button></article>'}).join("")+'</div>';
 }
+
+function stockVariantRows(colorVariants=[],sizeVariants=[]){
+ const rows=[];
+ (Array.isArray(colorVariants)?colorVariants:[]).forEach(v=>{const label=String(v.color||"").trim();if(label)rows.push({variant_key:"colour:"+label,variant_type:"colour",variant_label:label,quantity_available:Math.max(0,Math.floor(Number(v.stock)||0))})});
+ (Array.isArray(sizeVariants)?sizeVariants:[]).forEach(v=>{const label=String(v.size||"").trim();if(label)rows.push({variant_key:"size:"+label,variant_type:"size",variant_label:label,quantity_available:Math.max(0,Math.floor(Number(v.stock)||0))})});
+ if(!rows.length)rows.push({variant_key:"standard",variant_type:"standard",variant_label:"Standard",quantity_available:0});
+ return rows;
+}
+async function syncProductStock(productId,ownerId,colorVariants=[],sizeVariants=[],preserveExisting=true){
+ const desired=stockVariantRows(colorVariants,sizeVariants);
+ const {data:existing,error:readError}=await db.from("product_stock").select("id,variant_key").eq("product_id",productId).eq("owner_id",ownerId);
+ if(readError)throw readError;
+ const existingKeys=new Set((existing||[]).map(row=>row.variant_key));
+ const rows=desired.filter(row=>!preserveExisting||!existingKeys.has(row.variant_key)).map(row=>({...row,product_id:productId,owner_id:ownerId}));
+ if(rows.length){const {error}=await db.from("product_stock").upsert(rows,{onConflict:"product_id,variant_key"});if(error)throw error;}
+ const desiredKeys=desired.map(row=>row.variant_key);
+ const stale=(existing||[]).filter(row=>!desiredKeys.includes(row.variant_key)).map(row=>row.id);
+ if(stale.length){const {error}=await db.from("product_stock").delete().in("id",stale).eq("owner_id",ownerId);if(error)throw error;}
+}
+async function loadSellerStockManager(){
+ const host=$("#sellerStockManager");if(!host||!currentUser)return;
+ host.innerHTML='<p class="directory-loading">Loading your products and stock…</p>';
+ const {data:products,error}=await db.from("products").select("id,name,status,color_variants,size_variants").eq("owner_id",currentUser.id).order("created_at",{ascending:false});
+ if(error){host.innerHTML='<p class="seller-stock-feedback error">'+escapeHtml(error.message)+'</p>';return;}
+ if(!products?.length){host.innerHTML='<div class="seller-stock-empty"><b>No products yet</b><p>List a product first. Its stock will appear here.</p></div>';return;}
+ const {data:stocks,error:stockError}=await db.from("product_stock").select("id,product_id,variant_key,variant_type,variant_label,quantity_available").eq("owner_id",currentUser.id);
+ if(stockError){host.innerHTML='<p class="seller-stock-feedback error">'+escapeHtml(stockError.message)+'</p>';return;}
+ const byProduct=new Map();(stocks||[]).forEach(row=>{if(!byProduct.has(row.product_id))byProduct.set(row.product_id,[]);byProduct.get(row.product_id).push(row)});
+ host.innerHTML=products.map(product=>{
+  const rows=byProduct.get(product.id)||[];
+  return '<article class="seller-stock-product"><header><div><b>'+escapeHtml(product.name)+'</b><small class="status-pill status-'+escapeHtml(product.status)+'">'+escapeHtml(product.status)+'</small></div><span>'+rows.reduce((sum,row)=>sum+Number(row.quantity_available||0),0)+' total</span></header>'+
+   (rows.length?rows.map(row=>'<div class="seller-stock-row" data-stock-row="'+escapeHtml(row.id)+'"><div class="seller-stock-variant"><b>'+escapeHtml(row.variant_label)+'</b><small>'+escapeHtml(row.variant_type)+'</small><strong>'+Number(row.quantity_available||0)+' available</strong></div><label>Set quantity<input type="number" min="0" step="1" data-stock-set value="'+Number(row.quantity_available||0)+'"></label><button type="button" data-stock-save="'+escapeHtml(row.id)+'">Save</button><label>Sold quantity<input type="number" min="1" step="1" inputmode="numeric" data-stock-sold placeholder="e.g. 2"></label><button type="button" class="seller-stock-sale" data-stock-sale="'+escapeHtml(row.id)+'">Record sale</button></div>').join(""):'<p class="seller-stock-feedback">Stock rows are being prepared. Refresh this section in a moment.</p>')+'</article>';
+ }).join("");
+}
+document.addEventListener("click",async event=>{
+ const saveButton=event.target.closest("[data-stock-save]"),saleButton=event.target.closest("[data-stock-sale]");
+ if(!saveButton&&!saleButton)return;
+ const button=saveButton||saleButton,row=button.closest("[data-stock-row]");if(!row||!currentUser)return;
+ const stockId=saveButton?saveButton.dataset.stockSave:saleButton.dataset.stockSale;button.disabled=true;
+ try{
+  if(saveButton){
+   const quantity=Math.max(0,Math.floor(Number(row.querySelector("[data-stock-set]").value)||0));
+   const {error}=await db.from("product_stock").update({quantity_available:quantity,updated_at:new Date().toISOString()}).eq("id",stockId).eq("owner_id",currentUser.id);
+   if(error)throw error;
+  }else{
+   const quantity=Math.floor(Number(row.querySelector("[data-stock-sold]").value)||0);
+   if(quantity<1)throw new Error("Enter how many items were sold.");
+   const {error}=await db.rpc("record_product_sale",{p_stock_id:stockId,p_quantity:quantity});if(error)throw error;
+  }
+  await loadSellerStockManager();
+ }catch(error){const note=document.createElement("p");note.className="seller-stock-feedback error";note.textContent=error.message||"Stock could not be updated.";row.appendChild(note);}
+ finally{button.disabled=false;}
+});
 function renderColorVariantEditor(variants=[]){
  const host=$("#colorVariantRows");if(!host)return;
  const rows=Array.isArray(variants)&&variants.length?variants:[{color:"",stock:0}];
@@ -588,10 +659,12 @@ $("#createProductForm").addEventListener("submit",async e=>{
   if(editingProductId){
    const {data:updated,error}=await db.from("products").update(payload).eq("id",editingProductId).eq("owner_id",currentUser.id).select("id").maybeSingle();
    if(error)throw error;if(!updated)throw new Error("The product was not updated. Refresh and try again.");
+   await syncProductStock(editingProductId,currentUser.id,color_variants,size_variants,true);
    resetProductEditor();await loadSellerDashboard();setFeedback("productFeedback","Changes submitted for admin review. The product is pending approval.");
   }else{
    if(!image_url)throw new Error("Add at least one product photo.");
-   const {error}=await db.from("products").insert(payload);if(error)throw error;
+   const {data:created,error}=await db.from("products").insert(payload).select("id").single();if(error)throw error;
+   await syncProductStock(created.id,currentUser.id,color_variants,size_variants,false);
    e.target.reset();$("#clothingSizeFields").hidden=true;renderColorVariantEditor([]);$("#productImagePreview").innerHTML="";setFeedback("productFeedback","Product submitted for review.");await loadSellerDashboard();
   }
  }catch(err){setFeedback("productFeedback",err.message||"Could not save product.",true)}
