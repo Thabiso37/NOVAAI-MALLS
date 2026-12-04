@@ -1815,3 +1815,6 @@ body.mall-product-information-open .malls-bottom-nav{display:none!important;}
   .malls-nav-item svg{width:16px!important;height:16px!important;flex-basis:16px!important}
   .malls-nav-label{font-size:9px!important}
 }
+
+/* Inside an individual mall destination, use the top back arrow to return to the mall directory. */
+body.mall-destination-open .malls-bottom-nav{display:none!important;}
