@@ -13,7 +13,7 @@
 #novaaiInstallApp[hidden]{display:none}
 body.gh-page #novaaiInstallApp{z-index:79}
 @media(min-width:761px){#novaaiInstallApp{top:16px;right:22px}}
-</style><link rel="stylesheet" href="styles.css?v=42"><style>body.seller-standalone{background:#f5f8fc!important}.seller-standalone #tvHome,.seller-standalone .topbar,.seller-standalone #malls,.seller-standalone #mallDetailPage{display:none!important}.seller-standalone footer{display:grid!important;visibility:visible!important;opacity:1!important;position:relative!important;margin-top:24px;padding:28px 18px 120px;background:#fff;border-top:1px solid #e5ebf3}.seller-standalone #mallApp{display:block!important;min-height:100vh;padding-bottom:100px}.seller-standalone .seller-area{display:block!important;max-width:1120px;margin:0 auto;padding:clamp(22px,5vw,56px) 18px 110px}.seller-standalone .seller-area-head{margin-bottom:24px}.seller-standalone .seller-area-head h2{font-size:clamp(30px,5vw,46px);color:#10284b}.seller-standalone .seller-auth-card{max-width:520px;margin:30px auto;padding:clamp(20px,4vw,34px);border-radius:22px;background:#fff;box-shadow:0 18px 50px #10284b12;border:1px solid #e5ebf3}.seller-standalone .seller-dashboard{max-width:1050px;margin:0 auto}.seller-standalone .malls-bottom-nav{display:none!important}</style>
+</style><link rel="stylesheet" href="styles.css?v=43"><style>body.seller-standalone{background:#f5f8fc!important}.seller-standalone #tvHome,.seller-standalone .topbar,.seller-standalone #malls,.seller-standalone #mallDetailPage{display:none!important}.seller-standalone footer{display:grid!important;visibility:visible!important;opacity:1!important;position:relative!important;margin-top:24px;padding:28px 18px 120px;background:#fff;border-top:1px solid #e5ebf3}.seller-standalone #mallApp{display:block!important;min-height:100vh;padding-bottom:100px}.seller-standalone .seller-area{display:block!important;max-width:1120px;margin:0 auto;padding:clamp(22px,5vw,56px) 18px 110px}.seller-standalone .seller-area-head{margin-bottom:24px}.seller-standalone .seller-area-head h2{font-size:clamp(30px,5vw,46px);color:#10284b}.seller-standalone .seller-auth-card{max-width:520px;margin:30px auto;padding:clamp(20px,4vw,34px);border-radius:22px;background:#fff;box-shadow:0 18px 50px #10284b12;border:1px solid #e5ebf3}.seller-standalone .seller-dashboard{max-width:1050px;margin:0 auto}.seller-standalone .malls-bottom-nav{display:none!important}</style>
 </head><body class="seller-standalone">
 <style>[hidden]{display:none!important}#mallApp{min-height:100vh;background:#fff}</style>
 <section id="tvHome" class="tv-home" hidden><main class="fullscreen-tv" id="fullscreenTv" aria-label="NOVAAI MALLS full-screen television broadcast"><div class="tv-ad-overlay" id="tvAdOverlay" hidden><img id="tvAdImage" alt="Advertisement"><video id="tvAdVideo" hidden muted playsinline controls preload="auto"></video><span class="tv-ad-label">ADVERTISEMENT</span><span class="tv-ad-counter" id="tvAdCounter"></span></div><div id="tvAdStatus" role="status" style="position:fixed;z-index:1000002;left:16px;bottom:76px;max-width:min(90vw,560px);padding:12px 16px;border-radius:12px;background:#071a35ef;color:#fff;font:600 14px/1.45 Arial,sans-serif">Starting Mall TV advertising…</div><div class="visual-scene scene-one" id="visualScene" aria-hidden="true"><div class="atrium-glow"></div><div class="atrium-skylight"></div><div class="atrium-architecture"><div class="atrium-upper"><i></i><i></i><i></i><i></i><i></i></div><div class="atrium-balcony"></div><div class="atrium-lower"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="atrium-escalator escalator-left"></div><div class="atrium-escalator escalator-right"></div><div class="atrium-column column-left"></div><div class="atrium-column column-right"></div></div><div class="atrium-planter planter-left"></div><div class="atrium-planter planter-right"></div><div class="atrium-floor"></div><div class="atrium-light light-one"></div><div class="atrium-light light-two"></div></div></main></section>
@@ -217,6 +217,45 @@ let touchY=null;document.addEventListener("touchstart",function(e){touchY=e.chan
       :"To install NOVAAI MALLS: open the browser menu ⋮ and choose Install app or Add to Home screen.");
   });
   window.addEventListener("appinstalled",function(){installButton.hidden=true;});
+})();
+</script>
+<script>
+/* Independent seller-tab fallback: keeps signup switching available even if another page script fails. */
+(function(){
+  function switchSellerAuth(mode){
+    var signup=mode==="signup";
+    var form=document.getElementById("sellerAuthForm");
+    var nameField=document.getElementById("displayNameField");
+    var login=document.getElementById("showLogin");
+    var create=document.getElementById("showSignup");
+    var email=document.getElementById("sellerEmail");
+    var password=document.getElementById("sellerPassword");
+    var submit=document.getElementById("sellerAuthSubmit");
+    if(!form||!nameField||!login||!create||!email||!password||!submit)return;
+    form.dataset.authMode=signup?"signup":"login";
+    nameField.hidden=!signup;
+    login.classList.toggle("active",!signup);
+    create.classList.toggle("active",signup);
+    login.setAttribute("aria-pressed",String(!signup));
+    create.setAttribute("aria-pressed",String(signup));
+    email.name=signup?"email":"username";
+    email.autocomplete=signup?"email":"username";
+    password.name=signup?"new-password":"password";
+    password.autocomplete=signup?"new-password":"current-password";
+    submit.textContent=signup?"Create seller account":"Sign in";
+    var feedback=document.getElementById("sellerAuthFeedback");
+    if(feedback)feedback.textContent="";
+  }
+  window.novaaiSwitchSellerAuth=switchSellerAuth;
+  document.addEventListener("DOMContentLoaded",function(){
+    var login=document.getElementById("showLogin");
+    var create=document.getElementById("showSignup");
+    var register=document.getElementById("sellerRegisterLink");
+    if(login)login.addEventListener("click",function(){switchSellerAuth("login")});
+    if(create)create.addEventListener("click",function(){switchSellerAuth("signup")});
+    if(register)register.addEventListener("click",function(){switchSellerAuth("signup")});
+    switchSellerAuth("login");
+  });
 })();
 </script>
 </body></html>
