@@ -323,7 +323,7 @@ document.addEventListener("click",event=>{
   showSellerView("home");
  }
 });
-async function loadSellerDashboard(){
+async async function loadSellerDashboard(){
  showSellerView("home");
  $("#sellerWelcome").textContent="Welcome"+(currentUser.user_metadata?.display_name?" "+currentUser.user_metadata.display_name:"");
  $("#sellerAccountEmail").textContent=currentUser.email||"";
@@ -366,7 +366,7 @@ $("#showLogin").addEventListener("click",()=>setAuthMode("login"));
 $("#showSignup").addEventListener("click",()=>setAuthMode("signup"));
 $("#sellerRegisterLink").addEventListener("click",()=>setAuthMode("signup"));
 $("#sellerAuthForm").addEventListener("submit",async e=>{
- e.preventDefault();setFeedback("sellerAuthFeedback","Signing in…");
+ e.preventDefault();sellerAuthTransitioning=true;setFeedback("sellerAuthFeedback","Signing in…");
  const email=$("#sellerEmail").value.trim(),password=$("#sellerPassword").value;
  try{
   let result;
