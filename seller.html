@@ -13,7 +13,91 @@
 #novaaiInstallApp[hidden]{display:none}
 body.gh-page #novaaiInstallApp{z-index:79}
 @media(min-width:761px){#novaaiInstallApp{top:16px;right:22px}}
-</style><link rel="stylesheet" href="styles.css?v=43"><style>body.seller-standalone{background:#f5f8fc!important}.seller-standalone #tvHome,.seller-standalone .topbar,.seller-standalone #malls,.seller-standalone #mallDetailPage{display:none!important}.seller-standalone footer{display:grid!important;visibility:visible!important;opacity:1!important;position:relative!important;margin-top:24px;padding:28px 18px 120px;background:#fff;border-top:1px solid #e5ebf3}.seller-standalone #mallApp{display:block!important;min-height:100vh;padding-bottom:100px}.seller-standalone .seller-area{display:block!important;max-width:1120px;margin:0 auto;padding:clamp(22px,5vw,56px) 18px 110px}.seller-standalone .seller-area-head{margin-bottom:24px}.seller-standalone .seller-area-head h2{font-size:clamp(30px,5vw,46px);color:#10284b}.seller-standalone .seller-auth-card{max-width:520px;margin:30px auto;padding:clamp(20px,4vw,34px);border-radius:22px;background:#fff;box-shadow:0 18px 50px #10284b12;border:1px solid #e5ebf3}.seller-standalone .seller-dashboard{max-width:1050px;margin:0 auto}.seller-standalone .malls-bottom-nav{display:none!important}</style>
+</style><link rel="stylesheet" href="styles.css?v=44"><style>body.seller-standalone{background:#f5f8fc!important}.seller-standalone #tvHome,.seller-standalone .topbar,.seller-standalone #malls,.seller-standalone #mallDetailPage{display:none!important}.seller-standalone footer{display:grid!important;visibility:visible!important;opacity:1!important;position:relative!important;margin-top:24px;padding:28px 18px 120px;background:#fff;border-top:1px solid #e5ebf3}.seller-standalone #mallApp{display:block!important;min-height:100vh;padding-bottom:100px}.seller-standalone .seller-area{display:block!important;max-width:1120px;margin:0 auto;padding:clamp(22px,5vw,56px) 18px 110px}.seller-standalone .seller-area-head{margin-bottom:24px}.seller-standalone .seller-area-head h2{font-size:clamp(30px,5vw,46px);color:#10284b}.seller-standalone .seller-auth-card{max-width:520px;margin:30px auto;padding:clamp(20px,4vw,34px);border-radius:22px;background:#fff;box-shadow:0 18px 50px #10284b12;border:1px solid #e5ebf3}.seller-standalone .seller-dashboard{max-width:1050px;margin:0 auto}.seller-standalone .malls-bottom-nav{display:none!important}</style>
+<style id="seller-future-interface">
+/* NOVAAI MALLS // FUTURE SELLER INTERFACE */
+body.seller-standalone{
+ --future-ink:#eaf7ff;--future-muted:#91abc4;--future-cyan:#55e7ff;
+ background:
+  radial-gradient(ellipse at 8% 4%,rgba(20,128,220,.24),transparent 34%),
+  radial-gradient(ellipse at 92% 16%,rgba(0,224,207,.13),transparent 30%),
+  linear-gradient(145deg,#030a18 0%,#071a35 52%,#081426 100%)!important;
+ color:var(--future-ink)!important;
+}
+.seller-standalone #mallApp{background:transparent!important;color:var(--future-ink)}
+.seller-standalone .seller-area{max-width:1240px;padding:clamp(24px,5vw,64px) 18px 100px!important}
+.seller-standalone .seller-area-head{
+ position:relative;isolation:isolate;overflow:hidden;align-items:center!important;flex-direction:row!important;
+ padding:clamp(22px,4vw,42px)!important;margin:0 0 26px!important;
+ border:1px solid rgba(76,211,255,.32)!important;border-radius:25px!important;
+ background:radial-gradient(ellipse at 88% 10%,rgba(34,209,255,.2),transparent 42%),linear-gradient(120deg,rgba(13,39,73,.97),rgba(5,17,37,.96))!important;
+ box-shadow:0 24px 70px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+.seller-standalone .seller-area-head:after{content:"";position:absolute;z-index:-1;width:220px;height:220px;right:7%;top:-120px;border:1px solid rgba(82,225,255,.22);border-radius:50%;box-shadow:0 0 0 22px rgba(82,225,255,.035),0 0 0 48px rgba(82,225,255,.025),0 0 65px rgba(30,183,255,.12)}
+.seller-standalone .seller-area-head .eyebrow,.seller-standalone .seller-dashboard-top .eyebrow{color:#5ce6ff!important;letter-spacing:.22em!important}
+.seller-standalone .seller-area-head h2{color:#f4fbff!important;font-size:clamp(34px,5vw,58px)!important;letter-spacing:-.065em!important;text-shadow:0 0 30px rgba(58,202,255,.18)}
+.seller-standalone .seller-area-head p:not(.eyebrow){color:#a9c1d8!important;line-height:1.7;max-width:520px}
+.seller-standalone .seller-back-button,.seller-standalone .seller-view-back{
+ border:1px solid rgba(95,205,255,.35)!important;background:rgba(11,39,70,.82)!important;color:#dff7ff!important;
+ border-radius:12px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)!important
+}
+.seller-standalone .seller-auth-card,.seller-standalone .seller-panel,.seller-standalone .seller-records{
+ position:relative;overflow:hidden;border:1px solid rgba(86,194,255,.25)!important;border-radius:21px!important;
+ background:linear-gradient(145deg,rgba(13,35,64,.97),rgba(5,17,36,.98))!important;
+ box-shadow:0 22px 55px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.055)!important;
+ color:#eaf7ff!important
+}
+.seller-standalone .seller-auth-card:before,.seller-standalone .seller-panel:before,.seller-standalone .seller-records:before{
+ content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#43e5ff,#3989ff,transparent)!important
+}
+.seller-standalone .seller-auth-tabs{padding:5px;background:rgba(2,12,28,.75)!important;border:1px solid rgba(100,190,255,.15);border-radius:13px}
+.seller-standalone .seller-auth-tabs button{color:#91abc4!important;border-radius:10px!important;min-height:44px}
+.seller-standalone .seller-auth-tabs button.active{color:#effcff!important;background:linear-gradient(120deg,#1264a7,#087c9b)!important;box-shadow:0 0 22px rgba(38,196,255,.2),inset 0 1px 0 rgba(255,255,255,.18)!important}
+.seller-standalone .seller-form label{color:#c4d9ec!important;font-size:11px!important;letter-spacing:.025em}
+.seller-standalone .seller-form input:not([type=color]),.seller-standalone .seller-form select,.seller-standalone .seller-form textarea{
+ color:#effaff!important;background:rgba(2,13,29,.78)!important;border:1px solid rgba(111,174,220,.25)!important;
+ border-radius:11px!important;min-height:46px;padding:13px 14px!important;box-shadow:inset 0 2px 8px rgba(0,0,0,.18)!important
+}
+.seller-standalone .seller-form input::placeholder,.seller-standalone .seller-form textarea::placeholder{color:#718ca7!important}
+.seller-standalone .seller-form input:focus,.seller-standalone .seller-form select:focus,.seller-standalone .seller-form textarea:focus{
+ border-color:#42dfff!important;box-shadow:0 0 0 3px rgba(55,206,255,.13),0 0 22px rgba(55,206,255,.08)!important
+}
+.seller-standalone .seller-primary-button{
+ min-height:49px!important;border:1px solid rgba(124,238,255,.45)!important;border-radius:12px!important;
+ background:linear-gradient(105deg,#0874d0,#08a5b5 58%,#1769d2)!important;color:#fff!important;
+ font:800 12px Manrope,sans-serif!important;letter-spacing:.055em!important;text-transform:uppercase;
+ box-shadow:0 8px 24px rgba(0,148,225,.24),inset 0 1px 0 rgba(255,255,255,.22)!important
+}
+.seller-standalone .seller-primary-button:active{transform:translateY(1px)}
+.seller-standalone .seller-feedback{color:#75edc0!important}
+.seller-standalone .seller-feedback.error{color:#ff9caa!important}
+.seller-standalone .seller-register-prompt,.seller-standalone .seller-contact-hint,.seller-standalone .clothing-size-help{color:#8ea9c3!important}
+.seller-standalone .seller-register-prompt button,.seller-standalone .seller-inline-link{color:#5be5ff!important}
+.seller-standalone .seller-dashboard-top{padding:24px!important;border:1px solid rgba(76,211,255,.25)!important;border-radius:20px!important;background:linear-gradient(115deg,rgba(13,42,75,.96),rgba(5,19,39,.96))!important}
+.seller-standalone .seller-dashboard-top h3,.seller-standalone .seller-panel h3,.seller-standalone .seller-records h3{color:#f0f9ff!important}
+.seller-standalone .seller-dashboard-top p:not(.eyebrow){color:#94b2cc!important}
+.seller-standalone .seller-menu-card{border-color:rgba(68,205,255,.35)!important;background:radial-gradient(ellipse at 90% 0%,rgba(0,207,255,.2),transparent 45%),linear-gradient(145deg,#0d2b50,#061326)!important;box-shadow:0 14px 34px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.07)!important}
+.seller-standalone .seller-menu-card b{color:#f2fbff!important}
+.seller-standalone .seller-menu-card small{color:#a3bdd5!important}
+.seller-standalone .seller-menu-index{color:#73badb!important}
+.seller-standalone .seller-record-row{background:rgba(3,16,34,.62)!important;border-color:rgba(105,174,220,.18)!important}
+.seller-standalone .seller-record-row b{color:#e7f6ff!important}
+.seller-standalone .seller-record-row small{color:#91abc4!important}
+.seller-standalone .seller-review-note{background:rgba(2,14,30,.72)!important;color:#a8bfd4!important;border:1px solid rgba(105,174,220,.15)}
+.seller-standalone .seller-area footer,.seller-standalone footer{background:rgba(3,13,28,.9)!important;border-color:rgba(105,174,220,.18)!important;color:#91abc4!important}
+.seller-standalone .seller-area-head .seller-back-button{white-space:nowrap}
+@media(max-width:620px){
+ .seller-standalone .seller-area{padding:24px 13px 80px!important}
+ .seller-standalone .seller-area-head{align-items:flex-start!important;flex-direction:column!important;padding:22px 19px!important;gap:15px!important}
+ .seller-standalone .seller-area-head h2{font-size:38px!important}
+ .seller-standalone .seller-auth-card{padding:19px!important}
+ .seller-standalone .seller-dashboard-top{padding:18px!important;flex-direction:column!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ .seller-standalone .seller-auth-card,.seller-standalone .seller-area-head{animation:sellerFutureRise .65s ease both}
+ @keyframes sellerFutureRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+}
+</style>
 </head><body class="seller-standalone">
 <style>[hidden]{display:none!important}#mallApp{min-height:100vh;background:#fff}</style>
 <section id="tvHome" class="tv-home" hidden><main class="fullscreen-tv" id="fullscreenTv" aria-label="NOVAAI MALLS full-screen television broadcast"><div class="tv-ad-overlay" id="tvAdOverlay" hidden><img id="tvAdImage" alt="Advertisement"><video id="tvAdVideo" hidden muted playsinline controls preload="auto"></video><span class="tv-ad-label">ADVERTISEMENT</span><span class="tv-ad-counter" id="tvAdCounter"></span></div><div id="tvAdStatus" role="status" style="position:fixed;z-index:1000002;left:16px;bottom:76px;max-width:min(90vw,560px);padding:12px 16px;border-radius:12px;background:#071a35ef;color:#fff;font:600 14px/1.45 Arial,sans-serif">Starting Mall TV advertising…</div><div class="visual-scene scene-one" id="visualScene" aria-hidden="true"><div class="atrium-glow"></div><div class="atrium-skylight"></div><div class="atrium-architecture"><div class="atrium-upper"><i></i><i></i><i></i><i></i><i></i></div><div class="atrium-balcony"></div><div class="atrium-lower"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="atrium-escalator escalator-left"></div><div class="atrium-escalator escalator-right"></div><div class="atrium-column column-left"></div><div class="atrium-column column-right"></div></div><div class="atrium-planter planter-left"></div><div class="atrium-planter planter-right"></div><div class="atrium-floor"></div><div class="atrium-light light-one"></div><div class="atrium-light light-two"></div></div></main></section>
