@@ -1773,3 +1773,6 @@ body.mall-photo-lightbox-open{overflow:hidden}
 
 /* Directory store-card photo only: increase the original 100% height to 110%. */
 #liveStoreGrid .mall-store-card > .mall-store-picture-tile{aspect-ratio:10/12!important;height:auto!important;min-height:0!important;flex:0 0 auto!important}
+
+/* Keep hidden auth fields hidden despite the seller form label grid styling. */
+.seller-form label[hidden]{display:none!important}
