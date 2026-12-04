@@ -323,7 +323,7 @@ document.addEventListener("click",event=>{
   showSellerView("home");
  }
 });
-async async function loadSellerDashboard(){
+async function loadSellerDashboard(){
  showSellerView("home");
  $("#sellerWelcome").textContent="Welcome"+(currentUser.user_metadata?.display_name?" "+currentUser.user_metadata.display_name:"");
  $("#sellerAccountEmail").textContent=currentUser.email||"";
