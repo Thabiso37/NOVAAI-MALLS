@@ -355,7 +355,7 @@ async function editSellerProduct(productId){
  editingProductId=product.id;
  $("#productStore").value=product.store_id;
  $("#productName").value=product.name||"";
- $("#productCategory").value=product.category||"Other";
+ const categorySelect=$("#productCategory");if(product.category&&!Array.from(categorySelect.options).some(option=>option.value===product.category)){categorySelect.add(new Option(product.category,product.category));}categorySelect.value=product.category||"Other";
  $("#productPrice").value=product.price??"";
  $("#productDescription").value=product.description||"";
  $("#clothingSizeFields").hidden=!isClothingCategory(product.category);
