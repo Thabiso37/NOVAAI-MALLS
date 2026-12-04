@@ -58,16 +58,43 @@ function setTopMallTitle(name){
  title.textContent=name||"NOVAAI";
  if(suffix)suffix.hidden=!!name;
  if(tagline)tagline.hidden=!!name;
- if(back){back.hidden=!name;back.onclick=showMallListing;}
+ if(back){back.hidden=!name;back.onclick=()=>{if(document.body.classList.contains("global-products-open"))showAllProducts();else showMallListing();};}
 }
 function showMallListing(){
- document.body.classList.remove("mall-destination-open");
+ document.body.classList.remove("mall-destination-open","global-products-open","mall-product-information-open");
  setTopMallTitle("");
  setFooterAdPlacement("footer1");
  $("#mallDetailPage").hidden=true;
  $("#malls").hidden=false;
  $("#sellerArea").hidden=true;
  window.scrollTo({top:0,behavior:"smooth"});
+}
+async function showAllProducts(){
+ document.body.classList.add("global-products-open");
+ document.body.classList.remove("mall-destination-open","mall-product-information-open");
+ setTopMallTitle("All Products");setFooterAdPlacement("footer1");
+ $("#malls").hidden=true;$("#mallDetailPage").hidden=true;$("#sellerArea").hidden=true;$("#allProductsPage").hidden=false;
+ window.scrollTo({top:0,left:0,behavior:"instant"});
+ const page=$("#allProductsGrid");page.innerHTML='<p class="directory-loading">Loading approved products from all malls…</p>';
+ if(!db){page.innerHTML='<p class="directory-loading">Product directory is reconnecting. Please try again shortly.</p>';return}
+ const {data:stores,error:storeError}=await db.from("stores").select("id,name,description,logo_url,phone_number,whatsapp_number,mall_slug").eq("status","approved").order("created_at",{ascending:false});
+ if(!document.body.classList.contains("global-products-open")||$("#allProductsPage").hidden)return;
+ if(storeError){page.innerHTML='<p class="directory-loading">Stores could not be loaded. Please try again.</p>';return}
+ if(!stores?.length){page.innerHTML='<div class="market-style-empty"><b>No approved stores yet</b><p>Products will appear here as stores are approved.</p></div>';return}
+ const {data:products,error:productError}=await db.from("products").select("id,store_id,name,description,category,price,image_url,image_urls,size_variants,created_at").in("store_id",stores.map(s=>s.id)).eq("status","approved").order("created_at",{ascending:false});
+ if(!document.body.classList.contains("global-products-open")||$("#allProductsPage").hidden)return;
+ if(productError){page.innerHTML='<p class="directory-loading">Products could not be loaded. Please try again.</p>';return}
+ const storeMap=new Map(stores.map(s=>[String(s.id),s]));
+ window.novaaiAllMallProducts=(products||[]).map(p=>({...p,_store:storeMap.get(String(p.store_id))})).filter(p=>p._store);
+ const mallName=slug=>malls.find(m=>m.id===slug)?.name||String(slug||"NOVAAI MALLS").replace(/-/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+ const render=term=>{
+  const q=String(term||"").trim().toLowerCase();
+  const rows=window.novaaiAllMallProducts.filter(p=>!q||[p.name,p.description,p.category,p._store.name,mallName(p._store.mall_slug)].some(v=>String(v||"").toLowerCase().includes(q)));
+  $("#allProductsCount").textContent=rows.length+" product"+(rows.length===1?"":"s");
+  page.innerHTML=rows.length?rows.map(p=>'<button type="button" class="market-style-product-card global-product-card" data-global-product="'+escapeHtml(p.id)+'">'+(p.image_url?'<img loading="lazy" src="'+escapeHtml(p.image_url)+'" alt="'+escapeHtml(p.name||"Product")+'">':'<div class="market-style-product-placeholder">N</div>')+'<span class="market-style-product-info"><small>'+escapeHtml(p.category||"General")+' · '+escapeHtml(p._store.name)+'</small><b>'+escapeHtml(p.name||"Product")+'</b><span class="mall-product-short-description">'+escapeHtml(p.description||"")+'</span><strong>R '+Number(p.price||0).toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2})+'</strong><em>'+escapeHtml(mallName(p._store.mall_slug))+' <span>→</span></em></span></button>').join(""):'<div class="market-style-empty"><b>No matching products</b><p>Try another product name, category, store or mall.</p></div>';
+  page.querySelectorAll("[data-global-product]").forEach(button=>button.addEventListener("click",()=>{const selected=window.novaaiAllMallProducts.find(p=>String(p.id)===button.dataset.globalProduct);if(selected){$("#allProductsPage").hidden=true;$("#mallDetailPage").hidden=false;openMallProduct(selected,selected._store)}}));
+ };
+ const search=$("#allProductsSearch");search.value="";search.oninput=()=>render(search.value);render("");
 }
 async function loadMallAdvertisingBoard(mallId,host){
  if(mallAdRotationTimer){clearInterval(mallAdRotationTimer);mallAdRotationTimer=null}
@@ -166,6 +193,7 @@ async function openMall(id){
  setFooterAdPlacement("footer2");
  $("#malls").hidden=true;
  $("#sellerArea").hidden=true;
+ $("#allProductsPage").hidden=true;
  $("#mallDetailPage").hidden=false;
  window.scrollTo({top:0,left:0,behavior:"instant"});
  const page=$("#mallDetailContent");
@@ -219,6 +247,7 @@ async function openStore(storeId){
 async function openMallProduct(product,store){
  const page=$("#mallDetailContent");if(!product||!store)return;
  document.body.classList.add("mall-product-information-open");
+ $("#allProductsPage").hidden=true;$("#mallDetailPage").hidden=false;
  const phone=String(store.phone_number||"").trim(),whatsapp=String(store.whatsapp_number||"").trim();
  const digits=value=>{let d=String(value||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);if(d.startsWith("0"))d="27"+d.slice(1);else if(d.length===9&&/^[678]/.test(d))d="27"+d;return d};
  const callHref=phone?"tel:"+phone.replace(/[^+\d]/g,""):"";
@@ -272,8 +301,8 @@ async function openMallProduct(product,store){
 // Expose product detail navigation for the independent mall storefront recovery view.
 window.openMallProduct=openMallProduct;
 
-function showSeller(){if(!document.body.classList.contains("seller-standalone")){window.location.href="seller.html";return;}$("#malls").hidden=true;$("#mallDetailPage").hidden=true;$("#sellerArea").hidden=false;refreshAuth();}
-function showMalls(){ document.body.classList.remove("mall-product-information-open","mall-destination-open");setFooterAdPlacement("footer1");$("#sellerArea").hidden=true;$("#mallDetailPage").hidden=true;$("#malls").hidden=false;window.scrollTo(0,0);}
+function showSeller(){if(!document.body.classList.contains("seller-standalone")){window.location.href="seller.html";return;}$("#malls").hidden=true;$("#mallDetailPage").hidden=true;$("#allProductsPage").hidden=true;$("#sellerArea").hidden=false;refreshAuth();}
+function showMalls(){ document.body.classList.remove("mall-product-information-open","mall-destination-open","global-products-open");setTopMallTitle("");setFooterAdPlacement("footer1");$("#sellerArea").hidden=true;$("#mallDetailPage").hidden=true;$("#allProductsPage").hidden=true;$("#malls").hidden=false;window.scrollTo(0,0);}
 function setAuthMode(mode){authMode=mode==="signup"?"signup":"login";const signup=authMode==="signup";const form=$("#sellerAuthForm");if(form)form.dataset.authMode=authMode;$("#showLogin").classList.toggle("active",!signup);$("#showSignup").classList.toggle("active",signup);$("#showLogin").setAttribute("aria-pressed",String(!signup));$("#showSignup").setAttribute("aria-pressed",String(signup));$("#displayNameField").hidden=!signup;$("#sellerEmail").name=signup?"email":"username";$("#sellerEmail").autocomplete=signup?"email":"username";$("#sellerPassword").name=signup?"new-password":"password";$("#sellerPassword").autocomplete=signup?"new-password":"current-password";$("#sellerAuthSubmit").textContent=signup?"Create seller account":"Sign in";setFeedback("sellerAuthFeedback","");}
 async function refreshAuth(){
  if(!db){$("#sellerAuthCard").hidden=false;$("#sellerDashboard").hidden=true;setFeedback("sellerAuthFeedback","Seller services are reconnecting. Please refresh and try again.",true);return}
@@ -408,6 +437,7 @@ mallGrid.addEventListener("click",e=>{const card=e.target.closest("[data-mall]")
 mallGrid.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-mall]")){e.preventDefault();openMall(e.target.dataset.mall)}});
 $("#closeDialog").addEventListener("click",()=>dialog.close());
 dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
+document.addEventListener("novaaimalls:show-products",showAllProducts);$("#allProductsNavButton")?.addEventListener("click",e=>{e.preventDefault();showAllProducts();});
 $("#sellerOpenButton").addEventListener("click",()=>{if(!document.body.classList.contains("seller-standalone"))window.location.href="seller.html";else showSeller()});
 $("#backToMalls").addEventListener("click",()=>{if(document.body.classList.contains("seller-standalone"))window.location.href="index.html#malls";else showMalls();});
 $("#showLogin").addEventListener("click",()=>setAuthMode("login"));
