@@ -529,6 +529,7 @@ body.tv-home .malls-nav-item.active{
 .market-style-product-placeholder{display:grid;place-items:center;color:#174ea6;font-size:40px;font-weight:900}
 .market-style-product-info{display:flex;flex-direction:column;gap:6px;padding:11px}
 .market-style-product-info small{color:#718096;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.global-product-card .market-style-product-info{min-width:0;gap:5px}.global-product-card .market-style-product-info .global-product-category,.global-product-card .market-style-product-info .global-product-store{display:block;width:100%;min-width:0;height:13px;line-height:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.global-product-card .market-style-product-info .global-product-store{color:#526b84;font-size:9px;letter-spacing:.035em}.global-product-card .market-style-product-info>b{min-height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .market-style-product-info b{color:#172033;font-size:14px;line-height:1.35}
 .market-style-product-info p{margin:0;color:#667085;font-size:11px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .market-style-product-info strong{margin-top:2px;color:#174ea6;font-size:16px;font-weight:900}
