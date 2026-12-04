@@ -552,6 +552,14 @@ document.addEventListener("click",event=>{
  const remove=event.target.closest(".color-variant-remove");
  if(remove)remove.closest(".color-variant-editor-row").remove();
 });
+document.addEventListener("change",event=>{
+  const photoInput=event.target.closest("[data-color-image]");
+  if(!photoInput)return;
+  const file=photoInput.files?.[0];if(!file)return;
+  if(file.size>5*1024*1024){setFeedback("productFeedback","Colour photo must be 5 MB or smaller.",true);photoInput.value="";return;}
+  const preview=photoInput.closest(".color-variant-editor-row").querySelector(".color-variant-photo-preview");
+  const url=URL.createObjectURL(file);preview.innerHTML='<img src="'+url+'" alt="Selected colour photo">';preview.querySelector("img").onload=()=>URL.revokeObjectURL(url);
+});
 $("#productImage").addEventListener("change",()=>{const files=Array.from($("#productImage").files||[]),preview=$("#productImagePreview");preview.innerHTML="";if(files.length>5){setFeedback("productFeedback","Choose no more than 5 product photos.",true);$("#productImage").value="";return;}files.forEach((file,index)=>{const url=URL.createObjectURL(file),img=document.createElement("img");img.src=url;img.alt="Selected product photo "+(index+1);img.onload=()=>URL.revokeObjectURL(url);preview.appendChild(img);});setFeedback("productFeedback",files.length?files.length+" photo(s) selected.": "");});
 $("#createProductForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!currentUser)return;setFeedback("productFeedback",editingProductId?"Saving changes…":"Submitting product…");
@@ -568,7 +576,14 @@ $("#createProductForm").addEventListener("submit",async e=>{
   const image_urls=newPhotos||existingPhotos,image_url=image_urls[0]||null;
   const category=$("#productCategory").value.trim()||"General";
   const size_variants=isClothingCategory(category)?Array.from(document.querySelectorAll("[data-size-row]")).map(row=>{const v={size:row.dataset.sizeRow};row.querySelectorAll("[data-size-field]").forEach(input=>{v[input.dataset.sizeField]=Number(input.value||0)});return v}).filter(v=>v.stock>0||v.shoulder_cm>0||v.bust_cm>0||v.length_cm>0||v.sleeve_length_cm>0):[];
-  const color_variants=collectColorVariants();
+  const colorRows=Array.from(document.querySelectorAll("#colorVariantRows .color-variant-editor-row"));
+  const color_variants=[];
+  for(const row of colorRows){
+   const color=row.querySelector("[data-color-name]").value.trim();if(!color)continue;
+   const file=row.querySelector("[data-color-image]")?.files?.[0];
+   const image_url=file?await uploadAsset(file):(row.querySelector("[data-color-existing-image]")?.value||"");
+   color_variants.push({color,stock:Math.max(0,Math.floor(Number(row.querySelector("[data-color-stock]").value)||0)),image_url});
+  }
   const payload={store_id:store.id,owner_id:currentUser.id,name:$("#productName").value.trim(),description:$("#productDescription").value.trim(),category,price:Number($("#productPrice").value),image_url,image_urls,size_variants,color_variants,status:"pending"};
   if(editingProductId){
    const {data:updated,error}=await db.from("products").update(payload).eq("id",editingProductId).eq("owner_id",currentUser.id).select("id").maybeSingle();
