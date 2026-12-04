@@ -391,8 +391,8 @@ async function loadSellerDashboard(){
 }
 function renderColorVariantEditor(variants=[]){
  const host=$("#colorVariantRows");if(!host)return;
- const rows=Array.isArray(variants)&&variants.length?variants:[];
- host.innerHTML=rows.map(v=>'<div class="color-variant-editor-row"><input type="text" maxlength="30" data-color-name placeholder="Colour name (e.g. Black)" aria-label="Colour name" value="'+escapeHtml(v.color||"")+'"><input type="number" min="0" step="1" data-color-stock aria-label="Quantity available" placeholder="Quantity" value="'+Math.max(0,Number(v.stock)||0)+'"><button type="button" class="color-variant-remove" aria-label="Remove colour">×</button></div>').join("");
+ const rows=Array.isArray(variants)&&variants.length?variants:[{color:"",stock:0}];
+ host.innerHTML=rows.map(v=>'<div class="color-variant-editor-row"><input type="text" maxlength="30" data-color-name placeholder="Colour (e.g. Black)" aria-label="Colour name" value="'+escapeHtml(v.color||"")+'"><input type="number" min="0" step="1" data-color-stock aria-label="Quantity available" placeholder="Qty" value="'+Math.max(0,Number(v.stock)||0)+'"><button type="button" class="color-variant-remove" aria-label="Remove colour">×</button></div>').join("");
 }
 function collectColorVariants(){
  return Array.from(document.querySelectorAll("#colorVariantRows .color-variant-editor-row")).map(row=>({
@@ -537,8 +537,16 @@ $("#createStoreForm").addEventListener("submit",async e=>{
  });
 $("#productCategory").addEventListener("change",()=>{$("#clothingSizeFields").hidden=!isClothingCategory($("#productCategory").value)});
  $("#cancelProductEdit").addEventListener("click",()=>resetProductEditor());
-$("#addColorVariant").addEventListener("click",()=>{const host=$("#colorVariantRows");if(!host)return;const row=document.createElement("div");row.className="color-variant-editor-row";row.innerHTML='<input type="text" maxlength="30" data-color-name placeholder="Colour name (e.g. Black)" aria-label="Colour name"><input type="number" min="0" step="1" data-color-stock aria-label="Quantity available" placeholder="Quantity" value="0"><button type="button" class="color-variant-remove" aria-label="Remove colour">×</button>';host.appendChild(row);row.querySelector("[data-color-name]").focus();});
-$("#colorVariantRows").addEventListener("click",event=>{const remove=event.target.closest(".color-variant-remove");if(remove)remove.closest(".color-variant-editor-row").remove();});
+document.addEventListener("click",event=>{
+ if(event.target.closest("#addColorVariant")){
+  const host=$("#colorVariantRows");if(!host)return;
+  const row=document.createElement("div");row.className="color-variant-editor-row";
+  row.innerHTML='<input type="text" maxlength="30" data-color-name placeholder="Colour (e.g. Black)" aria-label="Colour name"><input type="number" min="0" step="1" data-color-stock aria-label="Quantity available" placeholder="Qty" value="0"><button type="button" class="color-variant-remove" aria-label="Remove colour">×</button>';
+  host.appendChild(row);row.querySelector("[data-color-name]").focus();
+ }
+ const remove=event.target.closest(".color-variant-remove");
+ if(remove)remove.closest(".color-variant-editor-row").remove();
+});
 $("#productImage").addEventListener("change",()=>{const files=Array.from($("#productImage").files||[]),preview=$("#productImagePreview");preview.innerHTML="";if(files.length>5){setFeedback("productFeedback","Choose no more than 5 product photos.",true);$("#productImage").value="";return;}files.forEach((file,index)=>{const url=URL.createObjectURL(file),img=document.createElement("img");img.src=url;img.alt="Selected product photo "+(index+1);img.onload=()=>URL.revokeObjectURL(url);preview.appendChild(img);});setFeedback("productFeedback",files.length?files.length+" photo(s) selected.": "");});
 $("#createProductForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!currentUser)return;setFeedback("productFeedback",editingProductId?"Saving changes…":"Submitting product…");
