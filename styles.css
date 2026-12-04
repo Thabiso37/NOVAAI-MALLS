@@ -1785,7 +1785,7 @@ body.mall-product-information-open .malls-bottom-nav{display:none!important;}
 /* Keep all four bottom-navigation icons and labels on one horizontal line. */
 .malls-bottom-nav{
   width:min(420px,calc(100% - 16px))!important;
-  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
   gap:3px!important;
   padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))!important;
 }
@@ -1818,3 +1818,8 @@ body.mall-product-information-open .malls-bottom-nav{display:none!important;}
 
 /* Inside an individual mall destination, use the top back arrow to return to the mall directory. */
 body.mall-destination-open .malls-bottom-nav{display:none!important;}
+
+/* All-products destination: catalogue of approved products across every mall. */
+.all-products-page{min-height:70vh;background:#f5f8fc;padding:clamp(20px,4vw,48px) 16px 90px}.all-products-wrap{max-width:1240px;margin:0 auto}.all-products-heading{margin:0 0 22px}.all-products-heading h1{font-size:clamp(28px,5vw,44px);margin:5px 0 8px;color:#071a35;font-weight:900}.all-products-heading>p:last-child{color:#60728a;margin:0}.all-products-search{display:flex;align-items:center;gap:12px;max-width:760px;background:#fff;border:1px solid #dce5f0;border-radius:15px;padding:0 17px;min-height:54px;box-shadow:0 8px 24px #0b28500c}.all-products-search>span{font-size:25px;color:#2879dc}.all-products-search input{border:0;outline:0;background:transparent;min-width:0;flex:1;font:600 15px Manrope,Arial;color:#102b4d}.all-products-results-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 0 16px}.all-products-results-head h2{font-size:19px;color:#102b4d;margin:0}.all-products-results-head span{font-size:12px;font-weight:800;color:#2879dc}.global-product-card{text-align:left;cursor:pointer}.global-product-card .market-style-product-info em{display:flex;justify-content:space-between;align-items:center;font-style:normal;color:#2879dc;font-weight:800;margin-top:9px}.all-products-page .market-style-product-grid{margin-bottom:20px}
+/* Fit five destinations into the bottom navigation without wrapping labels. */
+.malls-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important;width:min(460px,calc(100% - 12px))!important;gap:2px!important;padding-left:5px!important;padding-right:5px!important}.malls-nav-item{gap:3px!important;padding-left:1px!important;padding-right:1px!important}.malls-nav-item svg{width:16px!important;height:16px!important;flex-basis:16px!important}.malls-nav-label{font-size:9px!important}
