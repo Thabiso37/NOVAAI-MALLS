@@ -61,6 +61,7 @@ function setTopMallTitle(name){
  if(back){back.hidden=!name;back.onclick=showMallListing;}
 }
 function showMallListing(){
+ document.body.classList.remove("mall-destination-open");
  setTopMallTitle("");
  setFooterAdPlacement("footer1");
  $("#mallDetailPage").hidden=true;
@@ -159,6 +160,7 @@ function setFooterAdPlacement(placement){
 }
 async function openMall(id){
  const mall=malls.find(m=>m.id===id);if(!mall)return;
+ document.body.classList.add("mall-destination-open");
  currentMallId=id;
  setTopMallTitle(mall.name);
  setFooterAdPlacement("footer2");
@@ -271,7 +273,7 @@ async function openMallProduct(product,store){
 window.openMallProduct=openMallProduct;
 
 function showSeller(){if(!document.body.classList.contains("seller-standalone")){window.location.href="seller.html";return;}$("#malls").hidden=true;$("#mallDetailPage").hidden=true;$("#sellerArea").hidden=false;refreshAuth();}
-function showMalls(){ document.body.classList.remove("mall-product-information-open");setFooterAdPlacement("footer1");$("#sellerArea").hidden=true;$("#mallDetailPage").hidden=true;$("#malls").hidden=false;window.scrollTo(0,0);}
+function showMalls(){ document.body.classList.remove("mall-product-information-open","mall-destination-open");setFooterAdPlacement("footer1");$("#sellerArea").hidden=true;$("#mallDetailPage").hidden=true;$("#malls").hidden=false;window.scrollTo(0,0);}
 function setAuthMode(mode){authMode=mode==="signup"?"signup":"login";const signup=authMode==="signup";const form=$("#sellerAuthForm");if(form)form.dataset.authMode=authMode;$("#showLogin").classList.toggle("active",!signup);$("#showSignup").classList.toggle("active",signup);$("#showLogin").setAttribute("aria-pressed",String(!signup));$("#showSignup").setAttribute("aria-pressed",String(signup));$("#displayNameField").hidden=!signup;$("#sellerEmail").name=signup?"email":"username";$("#sellerEmail").autocomplete=signup?"email":"username";$("#sellerPassword").name=signup?"new-password":"password";$("#sellerPassword").autocomplete=signup?"new-password":"current-password";$("#sellerAuthSubmit").textContent=signup?"Create seller account":"Sign in";setFeedback("sellerAuthFeedback","");}
 async function refreshAuth(){
  if(!db){$("#sellerAuthCard").hidden=false;$("#sellerDashboard").hidden=true;setFeedback("sellerAuthFeedback","Seller services are reconnecting. Please refresh and try again.",true);return}
