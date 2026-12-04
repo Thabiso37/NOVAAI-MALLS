@@ -2106,3 +2106,100 @@ body.mall-destination-open .malls-bottom-nav{display:none!important;}
  #mallDetailContent .mall-store-product-count{font-size:7.5px!important}
  #mallDetailContent .mall-store-card-visit{width:auto!important;padding:6px 7px!important;font-size:8px!important}
 }
+
+
+/* FINAL FIX — the mall directory uses #liveStoreGrid (not #mallDetailContent).
+   Match each store tile's image and information footprint to a product tile. */
+#liveStoreGrid .mall-store-list{align-items:stretch!important}
+#liveStoreGrid .mall-store-card{
+ box-sizing:border-box!important;
+ display:flex!important;
+ flex-direction:column!important;
+ min-height:0!important;
+ height:100%!important;
+}
+#liveStoreGrid .mall-store-card>.mall-store-picture-tile{
+ display:block!important;
+ width:100%!important;
+ aspect-ratio:10/12!important;
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ flex:0 0 auto!important;
+ overflow:hidden!important;
+}
+#liveStoreGrid .mall-store-card>.mall-store-picture-tile img{
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ object-fit:cover!important;
+}
+#liveStoreGrid .mall-store-card-content{
+ box-sizing:border-box!important;
+ display:flex!important;
+ flex:1 1 auto!important;
+ flex-direction:column!important;
+ min-height:112px!important;
+ height:112px!important;
+ gap:5px!important;
+ padding:0 10px 10px!important;
+}
+#liveStoreGrid .mall-store-card-identity{
+ display:flex!important;
+ align-items:center!important;
+ gap:7px!important;
+ margin-top:-20px!important;
+}
+#liveStoreGrid .mall-store-card-logo{
+ flex:0 0 42px!important;
+ width:42px!important;
+ height:42px!important;
+}
+#liveStoreGrid .mall-store-card-copy{
+ min-width:0!important;
+ padding-top:15px!important;
+ gap:2px!important;
+}
+#liveStoreGrid .mall-store-name{font-size:12px!important;line-height:1.2!important}
+#liveStoreGrid .mall-store-approved{font-size:8px!important;line-height:1.1!important}
+#liveStoreGrid .mall-store-description{
+ min-height:26px!important;
+ max-height:26px!important;
+ margin:0!important;
+ font-size:9px!important;
+ line-height:1.4!important;
+ -webkit-line-clamp:2!important;
+ overflow:hidden!important;
+}
+#liveStoreGrid .mall-store-card-bottom{
+ display:flex!important;
+ flex-direction:row!important;
+ align-items:center!important;
+ justify-content:space-between!important;
+ gap:5px!important;
+ margin-top:auto!important;
+ padding-top:4px!important;
+}
+#liveStoreGrid .mall-store-product-count{font-size:8px!important}
+#liveStoreGrid .mall-store-card-visit{
+ width:auto!important;
+ padding:6px 8px!important;
+ font-size:9px!important;
+ white-space:nowrap!important;
+}
+@media(max-width:650px){
+ #liveStoreGrid .mall-store-card-content{
+  min-height:112px!important;
+  height:112px!important;
+  gap:5px!important;
+  padding:0 8px 8px!important;
+ }
+ #liveStoreGrid .mall-store-card-identity{gap:6px!important;margin-top:-19px!important}
+ #liveStoreGrid .mall-store-card-logo{flex-basis:40px!important;width:40px!important;height:40px!important}
+ #liveStoreGrid .mall-store-card-copy{padding-top:14px!important;gap:2px!important}
+ #liveStoreGrid .mall-store-name{font-size:11px!important}
+ #liveStoreGrid .mall-store-description{min-height:25px!important;max-height:25px!important;font-size:8.5px!important}
+ #liveStoreGrid .mall-store-card-bottom{flex-direction:row!important;align-items:center!important;padding-top:4px!important}
+ #liveStoreGrid .mall-store-product-count{font-size:7.5px!important}
+ #liveStoreGrid .mall-store-card-visit{width:auto!important;padding:6px 7px!important;font-size:8px!important}
+}
