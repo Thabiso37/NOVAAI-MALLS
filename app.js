@@ -437,7 +437,7 @@ mallGrid.addEventListener("click",e=>{const card=e.target.closest("[data-mall]")
 mallGrid.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-mall]")){e.preventDefault();openMall(e.target.dataset.mall)}});
 $("#closeDialog").addEventListener("click",()=>dialog.close());
 dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
-document.addEventListener("novaaimalls:show-products",showAllProducts);$("#allProductsNavButton")?.addEventListener("click",e=>{e.preventDefault();showAllProducts();});
+document.addEventListener("novaaimalls:show-products",showAllProducts);
 $("#sellerOpenButton").addEventListener("click",()=>{if(!document.body.classList.contains("seller-standalone"))window.location.href="seller.html";else showSeller()});
 $("#backToMalls").addEventListener("click",()=>{if(document.body.classList.contains("seller-standalone"))window.location.href="index.html#malls";else showMalls();});
 $("#showLogin").addEventListener("click",()=>setAuthMode("login"));
