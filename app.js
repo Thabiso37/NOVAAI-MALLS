@@ -8,6 +8,7 @@ let malls=[
 ];
 const $=s=>document.querySelector(s);
 function isClothingCategory(category){return /fashion|clothing|apparel/i.test(String(category||""))}
+function isFootwearCategory(category){return /shoe|footwear|sneaker|boot/i.test(String(category||""))}
 const mallGrid=$("#mallGrid"),search=$("#mallSearch"),dialog=$("#detailDialog");
 let authMode="login",currentUser=null,ownedStores=[],mallAdRotationTimer=null,sellerAuthTransitioning=false,editingProductId=null;
 const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -293,6 +294,17 @@ async function openMallProduct(product,store){
     const main=$("#mallMainProductPhoto");if(chosen?.image_url&&main)main.src=chosen.image_url;
    }));
  }
+ if(isFootwearCategory(product.category)){
+  const variants=Array.isArray(product.size_variants)?product.size_variants:[];
+  if(variants.length){
+   const section=document.createElement("section");section.className="mall-clothing-sizes mall-shoe-sizes";section.innerHTML='<div class="mall-clothing-size-heading"><div><p class="eyebrow">SHOE SIZE & STOCK</p><h2>Choose your shoe size</h2></div><span class="mall-clothing-selected-label" id="shoeSelectedLabel">Select size</span></div><div class="mall-clothing-size-chips" id="shoeSizeChips"></div>';
+   const colors=$("#mallProductColors");(colors||page.querySelector(".mall-product-seller"))?.before(section);
+   const available=variants.slice().sort((a,b)=>Number(a.size)-Number(b.size));const chips=section.querySelector("#shoeSizeChips"),label=section.querySelector("#shoeSelectedLabel");
+   chips.innerHTML=available.map(v=>'<button type="button" class="mall-clothing-size-chip" data-shoe-size="'+escapeHtml(v.size)+'" aria-pressed="false" '+(Number(v.stock)<=0?'disabled aria-label="Size '+escapeHtml(v.size)+' out of stock':'')+'>'+escapeHtml(v.size)+(Number(v.stock)<=0?'<small>Out</small>':Number(v.stock)<=5?'<small>'+Number(v.stock)+' left</small>':'')+'</button>').join("");
+   chips.querySelectorAll("button:not(:disabled)").forEach(b=>b.addEventListener("click",()=>{chips.querySelectorAll("button").forEach(x=>{const active=x===b;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});const chosen=available.find(v=>String(v.size)===b.dataset.shoeSize);label.textContent="Size "+chosen.size+" · "+chosen.stock+" available"}));
+   const first=chips.querySelector("button:not(:disabled)");if(first)first.click();else label.textContent="All sizes out of stock";
+  }
+ }
  if(isClothingCategory(product.category)){
   const variants=Array.isArray(product.size_variants)?product.size_variants:[];
   if(variants.length){
@@ -486,11 +498,12 @@ async function editSellerProduct(productId){
  const categorySelect=$("#productCategory");if(product.category&&!Array.from(categorySelect.options).some(option=>option.value===product.category)){categorySelect.add(new Option(product.category,product.category));}categorySelect.value=product.category||"Other";
  $("#productPrice").value=product.price??"";
  $("#productDescription").value=product.description||"";
- $("#clothingSizeFields").hidden=!isClothingCategory(product.category);
+ $("#clothingSizeFields").hidden=!isClothingCategory(product.category);$("#shoeSizeFields").hidden=!isFootwearCategory(product.category);
  document.querySelectorAll("[data-size-row]").forEach(row=>{
   const saved=(Array.isArray(product.size_variants)?product.size_variants:[]).find(v=>v.size===row.dataset.sizeRow)||{};
   row.querySelectorAll("[data-size-field]").forEach(input=>{input.value=saved[input.dataset.sizeField]??(input.dataset.sizeField==="stock"?0:"")});
  });
+ document.querySelectorAll("[data-shoe-size-row]").forEach(row=>{const saved=(Array.isArray(product.size_variants)?product.size_variants:[]).find(v=>String(v.size)===row.dataset.shoeSizeRow)||{};row.querySelector("[data-shoe-stock]").value=saved.stock??0;});
  renderColorVariantEditor(Array.isArray(product.color_variants)?product.color_variants:[]);
  const photos=Array.isArray(product.image_urls)&&product.image_urls.length?product.image_urls:(product.image_url?[product.image_url]:[]);
  $("#productImagePreview").innerHTML=photos.map((url,i)=>'<img src="'+escapeHtml(url)+'" alt="Current product photo '+(i+1)+'">').join("");
@@ -504,7 +517,7 @@ async function editSellerProduct(productId){
 function resetProductEditor(){
  editingProductId=null;
  $("#createProductForm").reset();
- $("#clothingSizeFields").hidden=true;
+ $("#clothingSizeFields").hidden=true;$("#shoeSizeFields").hidden=true;
  renderColorVariantEditor([]);
  $("#productImagePreview").innerHTML="";
  $("#createProductForm h3").textContent="List a product";
@@ -611,7 +624,7 @@ $("#createStoreForm").addEventListener("submit",async e=>{
   store.phone_number=phone_number;store.whatsapp_number=whatsapp_number;store.store_background_color=store_background_color;store.store_banner_url=store_banner_url;syncStoreContactFields();
   setFeedback("contactStoreFeedback","Store appearance and contact details saved.");
  });
-$("#productCategory").addEventListener("change",()=>{$("#clothingSizeFields").hidden=!isClothingCategory($("#productCategory").value)});
+$("#productCategory").addEventListener("change",()=>{const category=$("#productCategory").value;$("#clothingSizeFields").hidden=!isClothingCategory(category);$("#shoeSizeFields").hidden=!isFootwearCategory(category)});
  $("#cancelProductEdit").addEventListener("click",()=>resetProductEditor());
 document.addEventListener("click",event=>{
  if(event.target.closest("#addColorVariant")){
@@ -646,7 +659,7 @@ $("#createProductForm").addEventListener("submit",async e=>{
   }
   const image_urls=newPhotos||existingPhotos,image_url=image_urls[0]||null;
   const category=$("#productCategory").value.trim()||"General";
-  const size_variants=isClothingCategory(category)?Array.from(document.querySelectorAll("[data-size-row]")).map(row=>{const v={size:row.dataset.sizeRow};row.querySelectorAll("[data-size-field]").forEach(input=>{v[input.dataset.sizeField]=Number(input.value||0)});return v}).filter(v=>v.stock>0||v.shoulder_cm>0||v.bust_cm>0||v.length_cm>0||v.sleeve_length_cm>0):[];
+  const size_variants=isClothingCategory(category)?Array.from(document.querySelectorAll("[data-size-row]")).map(row=>{const v={size:row.dataset.sizeRow};row.querySelectorAll("[data-size-field]").forEach(input=>{v[input.dataset.sizeField]=Number(input.value||0)});return v}).filter(v=>v.stock>0||v.shoulder_cm>0||v.bust_cm>0||v.length_cm>0||v.sleeve_length_cm>0):isFootwearCategory(category)?Array.from(document.querySelectorAll("[data-shoe-size-row]")).map(row=>({size:row.dataset.shoeSizeRow,stock:Math.max(0,Math.floor(Number(row.querySelector("[data-shoe-stock]").value)||0))})).filter(v=>v.stock>0):[];
   const colorRows=Array.from(document.querySelectorAll("#colorVariantRows .color-variant-editor-row"));
   const color_variants=[];
   for(const row of colorRows){
@@ -665,7 +678,7 @@ $("#createProductForm").addEventListener("submit",async e=>{
    if(!image_url)throw new Error("Add at least one product photo.");
    const {data:created,error}=await db.from("products").insert(payload).select("id").single();if(error)throw error;
    await syncProductStock(created.id,currentUser.id,color_variants,size_variants,false);
-   e.target.reset();$("#clothingSizeFields").hidden=true;renderColorVariantEditor([]);$("#productImagePreview").innerHTML="";setFeedback("productFeedback","Product submitted for review.");await loadSellerDashboard();
+   e.target.reset();$("#clothingSizeFields").hidden=true;$("#shoeSizeFields").hidden=true;renderColorVariantEditor([]);$("#productImagePreview").innerHTML="";setFeedback("productFeedback","Product submitted for review.");await loadSellerDashboard();
   }
  }catch(err){setFeedback("productFeedback",err.message||"Could not save product.",true)}
 });
