@@ -293,6 +293,7 @@ function showSellerView(view="home"){
  const dashboard=$("#sellerDashboard");
  const menu=$("#sellerDashboardMenu");
  const isHome=view==="home";
+ document.body.classList.toggle("seller-detail-open",!isHome);
  if(dashboard)dashboard.classList.toggle("seller-dashboard-in-section",!isHome);
  if(menu){
   menu.hidden=!isHome;
