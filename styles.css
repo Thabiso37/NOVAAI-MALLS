@@ -1329,9 +1329,7 @@ body.mall-photo-lightbox-open{overflow:hidden}
  margin:0!important;border-left:0!important;border-right:0!important;border-radius:0!important;
 }
 #mallApp:has(#mallDetailPage:not([hidden]))>footer{
- box-sizing:border-box!important;display:grid!important;width:100%!important;max-width:none!important;
- margin:0!important;padding:28px clamp(16px,4vw,40px) calc(88px + env(safe-area-inset-bottom,0px))!important;
- border-left:0!important;border-right:0!important;border-radius:0!important;
+ display:none!important;
 }
 
 /* Storefront products: keep each product card comfortably inset from the screen edges. */
