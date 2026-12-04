@@ -1948,3 +1948,16 @@ body.mall-destination-open .malls-bottom-nav{display:none!important;}
 .mall-product-color-choice-info small{display:block}
 .mall-product-availability{font-weight:800}
 @media(max-width:520px){.seller-stock-product{padding:10px}.seller-stock-row{grid-template-columns:minmax(0,1fr) minmax(88px,.7fr);gap:8px}.seller-stock-row>button{grid-column:2;justify-self:stretch}.seller-stock-variant{grid-column:1/-1}}
+
+/* Dedicated shoe size stock editor */
+.shoe-size-fields{margin:18px 0;padding:17px;border:1px solid rgba(74,211,255,.25);border-radius:16px;background:rgba(4,24,48,.68);min-width:0}
+.shoe-size-fields h4{margin:4px 0 8px;color:#effaff;font-size:16px}
+.shoe-size-help{margin:0 0 14px;color:#9db9d2;font-size:12px;line-height:1.5}
+.shoe-size-grid{display:grid;grid-template-columns:1fr;gap:7px}
+.shoe-size-grid-head,.shoe-size-row{display:grid;grid-template-columns:minmax(75px,.7fr) minmax(120px,1.3fr);align-items:center;gap:12px}
+.shoe-size-grid-head{padding:0 12px 7px;color:#7edcf3;font-size:11px;font-weight:800;text-transform:uppercase}
+.shoe-size-row{padding:7px 12px;border:1px solid rgba(105,174,220,.16);border-radius:10px;background:rgba(3,16,34,.6);color:#effaff}
+.shoe-size-row b{font-size:14px}
+.shoe-size-row input{width:100%;min-width:0;min-height:40px;padding:8px 10px;border:1px solid rgba(111,174,220,.25);border-radius:8px;background:#071a30;color:#effaff}
+.mall-shoe-sizes{margin-top:16px}
+@media(max-width:420px){.shoe-size-fields{padding:12px}.shoe-size-grid-head,.shoe-size-row{grid-template-columns:70px minmax(0,1fr);gap:8px}}
