@@ -271,7 +271,7 @@ window.openMallProduct=openMallProduct;
 
 function showSeller(){if(!document.body.classList.contains("seller-standalone")){window.location.href="seller.html";return;}$("#malls").hidden=true;$("#mallDetailPage").hidden=true;$("#sellerArea").hidden=false;refreshAuth();}
 function showMalls(){ setFooterAdPlacement("footer1");$("#sellerArea").hidden=true;$("#mallDetailPage").hidden=true;$("#malls").hidden=false;window.scrollTo(0,0);}
-function setAuthMode(mode){authMode=mode==="signup"?"signup":"login";const signup=authMode==="signup";$("#showLogin").classList.toggle("active",!signup);$("#showSignup").classList.toggle("active",signup);$("#showLogin").setAttribute("aria-pressed",String(!signup));$("#showSignup").setAttribute("aria-pressed",String(signup));$("#displayNameField").hidden=!signup;$("#sellerEmail").name=signup?"email":"username";$("#sellerEmail").autocomplete=signup?"email":"username";$("#sellerPassword").name=signup?"new-password":"password";$("#sellerPassword").autocomplete=signup?"new-password":"current-password";$("#sellerAuthSubmit").textContent=signup?"Create seller account":"Sign in";setFeedback("sellerAuthFeedback","");}
+function setAuthMode(mode){authMode=mode==="signup"?"signup":"login";const signup=authMode==="signup";const form=$("#sellerAuthForm");if(form)form.dataset.authMode=authMode;$("#showLogin").classList.toggle("active",!signup);$("#showSignup").classList.toggle("active",signup);$("#showLogin").setAttribute("aria-pressed",String(!signup));$("#showSignup").setAttribute("aria-pressed",String(signup));$("#displayNameField").hidden=!signup;$("#sellerEmail").name=signup?"email":"username";$("#sellerEmail").autocomplete=signup?"email":"username";$("#sellerPassword").name=signup?"new-password":"password";$("#sellerPassword").autocomplete=signup?"new-password":"current-password";$("#sellerAuthSubmit").textContent=signup?"Create seller account":"Sign in";setFeedback("sellerAuthFeedback","");}
 async function refreshAuth(){
  if(!db){$("#sellerAuthCard").hidden=false;$("#sellerDashboard").hidden=true;setFeedback("sellerAuthFeedback","Seller services are reconnecting. Please refresh and try again.",true);return}
  const {data:{session}}=await db.auth.getSession();if(sellerAuthTransitioning)return;currentUser=session?.user||null;
@@ -374,7 +374,7 @@ $("#sellerAuthForm").addEventListener("submit",async e=>{
  const email=$("#sellerEmail").value.trim(),password=$("#sellerPassword").value;
  try{
   let result;
-  if(authMode==="signup"){
+  if(($("#sellerAuthForm").dataset.authMode||authMode)==="signup"){
    const display_name=$("#sellerDisplayName").value.trim();
    if(!display_name){sellerAuthTransitioning=false;setFeedback("sellerAuthFeedback","Enter your contact name.",true);return}
    result=await db.auth.signUp({email,password,options:{data:{display_name,account_type:"seller"},emailRedirectTo:window.location.origin+window.location.pathname}});
