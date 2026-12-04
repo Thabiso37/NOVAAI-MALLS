@@ -44,7 +44,33 @@ body.gh-page{background:#f3f7fc;color:var(--gh-ink)}
 .gh-detail{position:fixed;z-index:81;inset:0 0 0 auto;width:min(520px,100%);height:100dvh;overflow:auto;background:#fff;box-shadow:-18px 0 55px #071a3530;transform:translateX(105%);transition:transform .26s ease;padding:0 0 28px}.gh-detail.open{transform:translateX(0)}
 .gh-detail-top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#fff;border-bottom:1px solid #e8eef6}.gh-detail-top strong{font:800 14px Manrope;color:#10264b}.gh-detail-close{width:38px;height:38px;border:0;border-radius:50%;background:#edf2f8;color:#17345d;font-size:24px;cursor:pointer}
 .gh-detail-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#eaf1fa}.gh-detail-gallery img{width:100%;height:300px;flex:0 0 100%;object-fit:cover;scroll-snap-align:start}.gh-detail-content{padding:22px}.gh-detail-content h2{font:900 28px/1.15 Manrope;margin:12px 0 5px;color:#10264b}.gh-detail-owner{font-weight:700;color:#60728a}.gh-detail-place{margin:14px 0;padding:12px;border-radius:12px;background:#eef5ff;color:#24558f;font-size:13px;font-weight:800}.gh-detail-description{white-space:pre-wrap;line-height:1.7;color:#53657d;font-size:14px}.gh-detail-actions{display:flex;gap:10px;margin-top:20px}.gh-detail-actions a{flex:1;text-align:center;padding:13px;border-radius:11px;background:#1769df;color:#fff;font-size:13px;font-weight:900}.gh-detail-actions a.alt{background:#174ea6;color:#fff}.gh-detail-actions a.whatsapp{background:#198754;color:#fff;border:1px solid #198754}.gh-detail-actions a{display:inline-flex;align-items:center;justify-content:center;gap:8px}.gh-detail-actions a svg{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.gh-contact-icon{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;flex:0 0 23px;font-family:"Noto Color Emoji","Apple Color Emoji",sans-serif;font-size:21px;line-height:1}.gh-card{cursor:pointer;transition:transform .18s,box-shadow .18s}.gh-card:hover,.gh-card:focus-visible{transform:translateY(-3px);box-shadow:0 14px 30px #102b5018;outline:2px solid #8bbaff;outline-offset:2px}
-@media(max-width:560px){.gh-detail-gallery img{height:250px}}
+/* Professional service profile panel */
+.gh-detail{width:min(560px,100%);background:#f7f9fc;padding-bottom:0}
+.gh-detail-top{padding:13px 20px;background:rgba(255,255,255,.96);backdrop-filter:blur(12px)}
+.gh-detail-top strong{font-size:13px;letter-spacing:.02em}
+.gh-detail-close{font-size:25px;line-height:1;transition:background .18s,transform .18s}
+.gh-detail-close:hover{background:#dce8f7;transform:rotate(90deg)}
+.gh-detail-gallery{position:relative;gap:0;background:#e7edf5;scrollbar-width:thin}
+.gh-detail-gallery img{height:310px;background:#e7edf5}
+.gh-detail-gallery-count{position:absolute;right:14px;bottom:13px;padding:6px 10px;border-radius:30px;background:#10264bd9;color:#fff;font-size:11px;font-weight:800;pointer-events:none}
+.gh-detail-content{padding:24px 24px 30px;background:#fff}
+.gh-detail-kicker{font-size:10px;font-weight:900;letter-spacing:.14em;color:#68809f;text-transform:uppercase}
+.gh-detail-content h2{font-size:29px;letter-spacing:-.035em;margin:8px 0 7px}
+.gh-detail-owner{display:flex;align-items:center;gap:9px;font-size:14px;color:#435873}
+.gh-detail-owner-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#eaf1fb;color:#24558f;font-size:15px;font-weight:900}
+.gh-detail-place{display:flex;align-items:flex-start;gap:10px;margin:20px 0;padding:15px 16px;border:1px solid #e2eaf4;border-radius:15px;background:#f7faff;color:#254e7e;font-size:13px;font-weight:750;line-height:1.5}
+.gh-detail-place-icon{font-size:19px;line-height:1}
+.gh-detail-section-title{margin:22px 0 8px;color:#142c4d;font-size:13px;font-weight:900;letter-spacing:.02em}
+.gh-detail-description{margin:0;color:#53657d;font-size:14px;line-height:1.8;overflow-wrap:anywhere}
+.gh-detail-actions{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:25px -24px -30px;padding:15px 24px calc(15px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e9eef5;box-shadow:0 -8px 22px #102b5009}
+.gh-detail-actions a{min-height:50px;padding:12px 14px;border-radius:13px;font-size:14px;box-shadow:0 5px 14px #1769df22;transition:transform .16s,filter .16s}
+.gh-detail-actions a:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.gh-detail-actions a.alt{background:#1859ad}
+.gh-detail-actions a.whatsapp{background:#16834b;border-color:#16834b;box-shadow:0 5px 14px #16834b22}
+.gh-detail-actions a svg{width:21px;height:21px;flex:0 0 21px}
+.gh-detail-no-photo{height:190px;display:grid;place-items:center;background:linear-gradient(135deg,#eaf1fa,#f7f9fc);color:#6f84a2;font-weight:850;letter-spacing:.03em}
+@media(max-width:560px){.gh-detail{width:100%}.gh-detail-gallery img{height:255px}.gh-detail-content{padding:21px 18px 26px}.gh-detail-content h2{font-size:26px}.gh-detail-actions{margin:23px -18px -26px;padding:13px 18px calc(13px + env(safe-area-inset-bottom))}.gh-detail-actions a{font-size:13px;gap:7px}}
+@media(prefers-reduced-motion:reduce){.gh-detail,.gh-detail-backdrop,.gh-detail-close,.gh-detail-actions a{transition:none}}
 </style></head>
 <body class="gh-page">
 <div class="gh-shell">
@@ -95,12 +121,18 @@ function render(){
 }
 function openSkillDetails(id){
  const x=listings.find(item=>item.id===id);if(!x)return;
- const phone=(x.phone_number||"").replace(/[^+\\d]/g,""),wa=(x.whatsapp_number||"").replace(/\\D/g,"");
- const gallery=(x.photo_urls||[]).map((url,i)=>'<img src="'+esc(url)+'" alt="Work photo '+(i+1)+' by '+esc(x.display_name)+'">').join("");
- $("ghDetailBody").innerHTML=(gallery?'<div class="gh-detail-gallery">'+gallery+'</div>':'<div class="gh-detail-gallery" style="height:150px;display:grid;place-items:center;color:#6f84a2;font-weight:800">Skills showcase</div>')+'<div class="gh-detail-content"><span class="gh-category">'+esc(x.category)+'</span><h2 id="ghDetailTitle">'+esc(x.service_title)+'</h2><div class="gh-detail-owner">Offered by '+esc(x.display_name)+'</div><div class="gh-detail-place">⌖ '+esc(x.suburb)+', '+esc(x.city)+', '+esc(x.province)+'</div><h3>About this service</h3><p class="gh-detail-description">'+esc(x.description||"Contact this professional to learn more about their services.")+'</p><div class="gh-detail-actions">'+(phone?'<a class="alt" href="tel:'+esc(phone)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2Z"/></svg>Call</a>':"")+(wa?'<a class="whatsapp" href="https://wa.me/'+esc(wa)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5Z"/><path d="M8.2 7.8c.3-.5.6-.5.9-.5h.5l1.1 2.4-.8.9c.7 1.3 1.7 2.2 3 2.8l.8-.9 2.4 1.1v.5c0 .4-.2.8-.6 1-1 .5-2.5.1-4.2-.8-1.7-.9-3.3-2.5-4-4.1-.5-1.2-.2-2 .9-2.4Z"/></svg>WhatsApp</a>':"")+'</div></div>';
+ const phone=(x.phone_number||"").replace(/[^+0-9]/g,"");
+ let wa=(x.whatsapp_number||"").replace(/[^0-9]/g,"");
+ if(wa.startsWith("0"))wa="27"+wa.slice(1);
+ const photos=(x.photo_urls||[]).filter(Boolean);
+ const gallery=photos.map((url,i)=>'<img src="'+esc(url)+'" alt="Completed work example '+(i+1)+' by '+esc(x.display_name)+'" '+(i===0?'fetchpriority="high"':'loading="lazy"')+'>').join("");
+ const galleryHtml=gallery?'<div class="gh-detail-gallery" aria-label="Work photo gallery">'+gallery+(photos.length>1?'<span class="gh-detail-gallery-count">'+photos.length+' photos · swipe to view</span>':"")+'</div>':'<div class="gh-detail-no-photo">SERVICE PORTFOLIO</div>';
+ const initials=(x.display_name||"P").trim().charAt(0).toUpperCase();
+ const place=[x.suburb,x.city,x.province].filter(Boolean).map(esc).join(", ");
+ const actions=(phone?'<a class="alt" href="tel:'+esc(phone)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2Z"/></svg><span>Call provider</span></a>':"")+(wa?'<a class="whatsapp" href="https://wa.me/'+esc(wa)+'" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5Z"/><path d="M8.2 7.8c.3-.5.6-.5.9-.5h.5l1.1 2.4-.8.9c.7 1.3 1.7 2.2 3 2.8l.8-.9 2.4 1.1v.5c0 .4-.2.8-.6 1-1 .5-2.5.1-4.2-.8-1.7-.9-3.3-2.5-4-4.1-.5-1.2-.2-2 .9-2.4Z"/></svg><span>WhatsApp</span></a>':"");
+ $("ghDetailBody").innerHTML=galleryHtml+'<div class="gh-detail-content"><div class="gh-detail-kicker">'+esc(x.category||"Professional service")+'</div><h2 id="ghDetailTitle">'+esc(x.service_title)+'</h2><div class="gh-detail-owner"><span class="gh-detail-owner-mark" aria-hidden="true">'+esc(initials)+'</span><span>Offered by <strong>'+esc(x.display_name)+'</strong></span></div>'+(place?'<div class="gh-detail-place"><span class="gh-detail-place-icon" aria-hidden="true">⌖</span><span>'+place+'</span></div>':"")+'<h3 class="gh-detail-section-title">ABOUT THIS SERVICE</h3><p class="gh-detail-description">'+esc(x.description||"Contact this professional to learn more about their services.")+'</p>'+(actions?'<div class="gh-detail-actions">'+actions+'</div>':'<p class="gh-detail-description" style="margin-top:22px">Contact details have not been provided for this profile.</p>')+'</div>';
  $("ghDetail").classList.add("open");$("ghDetail").setAttribute("aria-hidden","false");$("ghDetailBackdrop").classList.add("open");document.body.style.overflow="hidden";
-}
-function closeSkillDetails(){ $("ghDetail").classList.remove("open");$("ghDetail").setAttribute("aria-hidden","true");$("ghDetailBackdrop").classList.remove("open");document.body.style.overflow=""; }
+}function closeSkillDetails(){ $("ghDetail").classList.remove("open");$("ghDetail").setAttribute("aria-hidden","true");$("ghDetailBackdrop").classList.remove("open");document.body.style.overflow=""; }
 async function loadPublic(){
  if(!initClient())return;
  const {data,error}=await db.from("skill_service_listings").select("id,display_name,service_title,category,description,suburb,city,province,phone_number,whatsapp_number,photo_urls,created_at").eq("status","approved").order("created_at",{ascending:false});
