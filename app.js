@@ -348,6 +348,40 @@ async function loadSellerDashboard(){
  if(productsError)console.warn("Could not load seller products:",productsError);
  if(products?.length)$("#sellerRecords").innerHTML+='<div class="seller-product-list"><b>Your product submissions</b>'+products.map(p=>{const photo=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls[0]:p.image_url;return '<article class="seller-product-entry"><img class="seller-product-thumb" src="'+escapeHtml(photo||"assets/favicon.svg")+'" alt="'+escapeHtml(p.name)+'" loading="lazy"><div class="seller-product-info"><b>'+escapeHtml(p.name)+'</b><small>R '+Number(p.price).toFixed(2)+'</small><span class="status-pill status-'+escapeHtml(p.status)+'">'+escapeHtml(p.status)+'</span></div><button type="button" class="seller-product-edit" data-edit-product="'+p.id+'">Edit product</button></article>'}).join("")+'</div>';
 }
+async function editSellerProduct(productId){
+ if(!currentUser)return;
+ const {data:product,error}=await db.from("products").select("id,store_id,name,description,category,price,image_url,image_urls,size_variants,status").eq("id",productId).eq("owner_id",currentUser.id).maybeSingle();
+ if(error||!product){setFeedback("productFeedback",error?.message||"That product could not be opened for editing.",true);return;}
+ editingProductId=product.id;
+ $("#productStore").value=product.store_id;
+ $("#productName").value=product.name||"";
+ $("#productCategory").value=product.category||"Other";
+ $("#productPrice").value=product.price??"";
+ $("#productDescription").value=product.description||"";
+ $("#clothingSizeFields").hidden=!isClothingCategory(product.category);
+ document.querySelectorAll("[data-size-row]").forEach(row=>{
+  const saved=(Array.isArray(product.size_variants)?product.size_variants:[]).find(v=>v.size===row.dataset.sizeRow)||{};
+  row.querySelectorAll("[data-size-field]").forEach(input=>{input.value=saved[input.dataset.sizeField]??(input.dataset.sizeField==="stock"?0:"")});
+ });
+ const photos=Array.isArray(product.image_urls)&&product.image_urls.length?product.image_urls:(product.image_url?[product.image_url]:[]);
+ $("#productImagePreview").innerHTML=photos.map((url,i)=>'<img src="'+escapeHtml(url)+'" alt="Current product photo '+(i+1)+'">').join("");
+ $("#productImage").value="";
+ $("#createProductForm h3").textContent="Edit product";
+ $("#createProductForm .seller-primary-button").textContent="Save changes for review";
+ $("#cancelProductEdit").hidden=false;
+ setFeedback("productFeedback",product.status==="approved"?"Editing this approved product will temporarily remove it from public view until an admin approves the changes.":"Update your product details. It will remain pending review.");
+ showSellerView("product");
+}
+function resetProductEditor(){
+ editingProductId=null;
+ $("#createProductForm").reset();
+ $("#clothingSizeFields").hidden=true;
+ $("#productImagePreview").innerHTML="";
+ $("#createProductForm h3").textContent="List a product";
+ $("#createProductForm .seller-primary-button").textContent="Submit product";
+ $("#cancelProductEdit").hidden=true;
+ setFeedback("productFeedback","");
+}
 async function uploadAsset(file){
  if(!file)return null;
  if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024)throw new Error("Choose a JPG, PNG or WebP image up to 5 MB.");
@@ -447,6 +481,7 @@ $("#createStoreForm").addEventListener("submit",async e=>{
   setFeedback("contactStoreFeedback","Store appearance and contact details saved.");
  });
 $("#productCategory").addEventListener("change",()=>{$("#clothingSizeFields").hidden=!isClothingCategory($("#productCategory").value)});
+ $("#cancelProductEdit").addEventListener("click",()=>resetProductEditor());
 $("#productImage").addEventListener("change",()=>{const files=Array.from($("#productImage").files||[]),preview=$("#productImagePreview");preview.innerHTML="";if(files.length>5){setFeedback("productFeedback","Choose no more than 5 product photos.",true);$("#productImage").value="";return;}files.forEach((file,index)=>{const url=URL.createObjectURL(file),img=document.createElement("img");img.src=url;img.alt="Selected product photo "+(index+1);img.onload=()=>URL.revokeObjectURL(url);preview.appendChild(img);});setFeedback("productFeedback",files.length?files.length+" photo(s) selected.": "");});
 $("#createProductForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!currentUser)return;setFeedback("productFeedback","Submitting product…");
