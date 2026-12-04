@@ -2009,3 +2009,100 @@ body.mall-destination-open .malls-bottom-nav{display:none!important;}
  #mallDetailContent .mall-store-description{min-height:29px;font-size:9px}
  #mallDetailContent .mall-store-card-visit{padding:7px 10px;font-size:9px}
 }
+
+
+/* Final size lock: mall directory store cards use the same image and info
+   footprint as the product cards in the storefront grid. */
+#mallDetailContent .mall-store-list{align-items:stretch!important}
+#mallDetailContent .mall-store-card{
+ box-sizing:border-box!important;
+ display:flex!important;
+ flex-direction:column!important;
+ height:100%!important;
+ min-height:0!important;
+}
+#mallDetailContent .mall-store-card .mall-store-picture-tile{
+ box-sizing:border-box!important;
+ width:100%!important;
+ height:clamp(120px,24vw,190px)!important;
+ min-height:120px!important;
+ max-height:190px!important;
+ aspect-ratio:auto!important;
+ flex:0 0 auto!important;
+}
+#mallDetailContent .mall-store-card-content{
+ box-sizing:border-box!important;
+ display:flex!important;
+ flex:1 1 auto!important;
+ flex-direction:column!important;
+ min-height:110px!important;
+ height:110px!important;
+ gap:5px!important;
+ padding:0 9px 9px!important;
+}
+#mallDetailContent .mall-store-card-identity{
+ display:flex!important;
+ align-items:center!important;
+ gap:7px!important;
+ margin-top:-20px!important;
+}
+#mallDetailContent .mall-store-card-logo{
+ flex:0 0 42px!important;
+ width:42px!important;
+ height:42px!important;
+ border-width:3px!important;
+}
+#mallDetailContent .mall-store-card-copy{
+ min-width:0!important;
+ padding-top:15px!important;
+ gap:2px!important;
+}
+#mallDetailContent .mall-store-name{
+ font-size:12px!important;
+ line-height:1.2!important;
+}
+#mallDetailContent .mall-store-approved{font-size:8px!important;line-height:1.1!important}
+#mallDetailContent .mall-store-description{
+ min-height:26px!important;
+ max-height:26px!important;
+ padding:0!important;
+ font-size:9px!important;
+ line-height:1.4!important;
+ -webkit-line-clamp:2!important;
+}
+#mallDetailContent .mall-store-card-bottom{
+ display:flex!important;
+ flex-direction:row!important;
+ align-items:center!important;
+ justify-content:space-between!important;
+ gap:5px!important;
+ margin-top:auto!important;
+ padding-top:5px!important;
+}
+#mallDetailContent .mall-store-product-count{font-size:8px!important}
+#mallDetailContent .mall-store-card-visit{
+ width:auto!important;
+ padding:6px 8px!important;
+ font-size:9px!important;
+ white-space:nowrap!important;
+}
+@media(max-width:650px){
+ #mallDetailContent .mall-store-card .mall-store-picture-tile{
+  height:clamp(120px,24vw,190px)!important;
+  min-height:120px!important;
+ }
+ #mallDetailContent .mall-store-card-content{
+  min-height:110px!important;
+  height:110px!important;
+  gap:5px!important;
+  padding:0 8px 8px!important;
+ }
+ #mallDetailContent .mall-store-card-identity{gap:6px!important;margin-top:-19px!important}
+ #mallDetailContent .mall-store-card-logo{flex-basis:40px!important;width:40px!important;height:40px!important}
+ #mallDetailContent .mall-store-card-copy{padding-top:14px!important;gap:2px!important}
+ #mallDetailContent .mall-store-name{font-size:11px!important}
+ #mallDetailContent .mall-store-description{min-height:25px!important;max-height:25px!important;font-size:8.5px!important}
+ #mallDetailContent .mall-store-card-bottom{flex-direction:row!important;align-items:center!important;padding-top:4px!important}
+ #mallDetailContent .mall-store-product-count{font-size:7.5px!important}
+ #mallDetailContent .mall-store-card-visit{width:auto!important;padding:6px 7px!important;font-size:8px!important}
+}
