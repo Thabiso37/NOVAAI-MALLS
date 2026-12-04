@@ -393,8 +393,14 @@ $("#sellerAuthForm").addEventListener("submit",async e=>{
   const displayName=String(signedInUser.user_metadata?.display_name||email.split("@")[0]).slice(0,80);
   const {error:profileError}=await db.from("seller_profiles").upsert({id:signedInUser.id,display_name:displayName},{onConflict:"id"});
   if(profileError)throw profileError;
-  setFeedback("sellerAuthFeedback","Seller account verified. Opening your dashboard…");
-  await refreshAuth();
+  // The password sign-in and seller-profile upsert have both succeeded.
+  // Open management directly instead of running a second profile lookup that
+  // can leave a valid seller stranded on the sign-in screen.
+  currentUser=signedInUser;
+  $("#sellerAuthCard").hidden=true;
+  $("#sellerDashboard").hidden=false;
+  setFeedback("sellerAuthFeedback","");
+  await loadSellerDashboard();
  }catch(error){
   console.warn("Seller sign-in failed:",error);
   setFeedback("sellerAuthFeedback",error?.message||"Could not sign in. Please try again.",true);
