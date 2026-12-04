@@ -1774,3 +1774,6 @@ body.mall-photo-lightbox-open{overflow:hidden}
 
 /* Keep hidden auth fields hidden despite the seller form label grid styling. */
 .seller-form label[hidden]{display:none!important}
+
+/* Product information view: remove the generic NOVAAI MALLS footer. */
+body.mall-product-information-open #mallApp>footer{display:none!important;}
