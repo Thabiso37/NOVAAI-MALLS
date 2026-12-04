@@ -46,6 +46,12 @@ body.gh-page{background:#f3f7fc;color:var(--gh-ink)}
 .gh-detail-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#eaf1fa}.gh-detail-gallery img{width:100%;height:300px;flex:0 0 100%;object-fit:cover;scroll-snap-align:start}.gh-detail-content{padding:22px}.gh-detail-content h2{font:900 28px/1.15 Manrope;margin:12px 0 5px;color:#10264b}.gh-detail-owner{font-weight:700;color:#60728a}.gh-detail-place{margin:14px 0;padding:12px;border-radius:12px;background:#eef5ff;color:#24558f;font-size:13px;font-weight:800}.gh-detail-description{white-space:pre-wrap;line-height:1.7;color:#53657d;font-size:14px}.gh-detail-actions{display:flex;gap:10px;margin-top:20px}.gh-detail-actions a{flex:1;text-align:center;padding:13px;border-radius:11px;background:#1769df;color:#fff;font-size:13px;font-weight:900}.gh-detail-actions a.alt{background:#174ea6;color:#fff}.gh-detail-actions a.whatsapp{background:#198754;color:#fff;border:1px solid #198754}.gh-detail-actions a{display:inline-flex;align-items:center;justify-content:center;gap:8px}.gh-detail-actions a svg{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.gh-contact-icon{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;flex:0 0 23px;font-family:"Noto Color Emoji","Apple Color Emoji",sans-serif;font-size:21px;line-height:1}.gh-card{cursor:pointer;transition:transform .18s,box-shadow .18s}.gh-card:hover,.gh-card:focus-visible{transform:translateY(-3px);box-shadow:0 14px 30px #102b5018;outline:2px solid #8bbaff;outline-offset:2px}
 /* Professional service profile panel */
 .gh-detail{width:min(560px,100%);background:#f7f9fc;padding-bottom:0}
+/* Keep contact actions at the absolute bottom edge of the information page */
+.gh-detail{display:flex;flex-direction:column}
+#ghDetailBody{display:flex;flex:1;flex-direction:column;min-height:calc(100dvh - 66px)}
+.gh-detail-content{display:flex;flex:1;flex-direction:column;padding-bottom:0}
+.gh-detail-actions{margin-top:auto!important;margin-bottom:0!important;padding:18px 0 env(safe-area-inset-bottom, 0px)!important;border-top:1px solid #e9eef5}
+
 .gh-detail-top{padding:13px 20px;background:rgba(255,255,255,.96);backdrop-filter:blur(12px)}
 .gh-detail-top strong{font-size:13px;letter-spacing:.02em}
 .gh-detail-close{font-size:25px;line-height:1;transition:background .18s,transform .18s}
