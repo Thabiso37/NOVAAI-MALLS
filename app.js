@@ -9,7 +9,7 @@ let malls=[
 const $=s=>document.querySelector(s);
 function isClothingCategory(category){return /fashion|clothing|apparel/i.test(String(category||""))}
 const mallGrid=$("#mallGrid"),search=$("#mallSearch"),dialog=$("#detailDialog");
-let authMode="login",currentUser=null,ownedStores=[],mallAdRotationTimer=null,sellerAuthTransitioning=false;
+let authMode="login",currentUser=null,ownedStores=[],mallAdRotationTimer=null,sellerAuthTransitioning=false,editingProductId=null;
 const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function storeColorTheme(value){const background=/^#[0-9a-f]{6}$/i.test(String(value||""))?String(value):"#ffffff";const rgb=background.match(/[0-9a-f]{2}/gi).map(v=>parseInt(v,16)/255);const luminance=rgb.map(v=>v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)).reduce((sum,v,i)=>sum+v*[0.2126,0.7152,0.0722][i],0);return{background,text:luminance<0.42?"#ffffff":"#172033",muted:luminance<0.42?"#e5eaf2":"#526174"};}
 const slugify=value=>value.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -318,6 +318,8 @@ function showSellerView(view="home"){
  }
 }
 document.addEventListener("click",event=>{
+ const editProductButton=event.target.closest("[data-edit-product]");
+ if(editProductButton){event.preventDefault();editSellerProduct(editProductButton.dataset.editProduct);return;}
  const tile=event.target.closest("[data-seller-view]");
  if(tile){
   event.preventDefault();
@@ -342,8 +344,9 @@ async function loadSellerDashboard(){
   $("#contactStore").innerHTML=ownedStores.length?ownedStores.map(s=>'<option value="'+s.id+'">'+escapeHtml(s.name)+'</option>').join(""):'<option value="">Create a store first</option>';
   syncStoreContactFields();
  $("#sellerRecords").innerHTML=ownedStores.length?ownedStores.map(s=>'<div class="seller-record-row"><div><b>'+escapeHtml(s.name)+'</b><small>'+escapeHtml(malls.find(m=>m.id===s.mall_slug)?.name||s.mall_slug)+'</small></div><span class="status-pill status-'+s.status+'">'+escapeHtml(s.status)+'</span></div>').join(""):'<p class="directory-loading">You have not opened a storefront yet.</p>';
- const {data:products}=await db.from("products").select("id,name,status,price,store_id").eq("owner_id",currentUser.id).order("created_at",{ascending:false});
- if(products?.length)$("#sellerRecords").innerHTML+='<div class="seller-product-list"><b>Your product submissions</b>'+products.map(p=>'<div class="seller-record-row"><div><b>'+escapeHtml(p.name)+'</b><small>R '+Number(p.price).toFixed(2)+'</small></div><span class="status-pill status-'+p.status+'">'+escapeHtml(p.status)+'</span></div>').join("")+'</div>';
+ const {data:products,error:productsError}=await db.from("products").select("id,name,description,category,status,price,store_id,image_url,image_urls,size_variants").eq("owner_id",currentUser.id).order("created_at",{ascending:false});
+ if(productsError)console.warn("Could not load seller products:",productsError);
+ if(products?.length)$("#sellerRecords").innerHTML+='<div class="seller-product-list"><b>Your product submissions</b>'+products.map(p=>{const photo=Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls[0]:p.image_url;return '<article class="seller-product-entry"><img class="seller-product-thumb" src="'+escapeHtml(photo||"assets/favicon.svg")+'" alt="'+escapeHtml(p.name)+'" loading="lazy"><div class="seller-product-info"><b>'+escapeHtml(p.name)+'</b><small>R '+Number(p.price).toFixed(2)+'</small><span class="status-pill status-'+escapeHtml(p.status)+'">'+escapeHtml(p.status)+'</span></div><button type="button" class="seller-product-edit" data-edit-product="'+p.id+'">Edit product</button></article>'}).join("")+'</div>';
 }
 async function uploadAsset(file){
  if(!file)return null;
