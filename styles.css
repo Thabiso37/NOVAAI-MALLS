@@ -2239,3 +2239,10 @@ body.mall-destination-open .malls-bottom-nav{display:none!important;}
  #liveStoreGrid .mall-store-card-identity{min-height:42px!important;margin-top:-19px!important}
  #liveStoreGrid .mall-store-description{min-height:44px!important;max-height:44px!important;font-size:8.5px!important}
 }
+
+/* Keep shoe quantities directly beneath their matching size on mall product details. */
+.mall-shoe-sizes .mall-shoe-size-chip{display:flex!important;flex:0 0 76px!important;min-height:58px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:6px 3px!important}
+.mall-shoe-sizes .mall-shoe-size-chip>b{font-size:14px!important;line-height:1.1!important}
+.mall-shoe-sizes .mall-shoe-size-chip>small{position:static!important;left:auto!important;top:auto!important;transform:none!important;display:block!important;white-space:normal!important;padding:0!important;border-radius:0!important;background:transparent!important;color:#64748b!important;font-size:9px!important;line-height:1.1!important}
+.mall-shoe-sizes .mall-shoe-size-chip.active>small{color:#dbeafe!important}
+.mall-shoe-sizes .mall-shoe-size-chip:disabled>small{color:#a1a1aa!important}
