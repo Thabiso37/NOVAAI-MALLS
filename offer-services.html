@@ -82,7 +82,7 @@ body.gh-page{background:#f3f7fc;color:var(--gh-ink)}
 <label class="gh-field">Phone number (optional)<input id="ghPhone" type="tel" maxlength="30" placeholder="+27…"></label>
 <label class="gh-field">WhatsApp number (optional)<input id="ghWhatsApp" type="tel" maxlength="30" placeholder="+27…"></label>
 <label class="gh-field full">Describe your services and experience<textarea id="ghDescription" maxlength="1200" placeholder="Tell customers what you do, the type of work you take on and your experience."></textarea></label>
-<label class="gh-field full">Photos of completed work<input id="ghPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple><span class="gh-hint">Upload up to 6 photos (JPG, PNG or WebP; max 5 MB each). Only upload photos you have permission to share.</span></label>
+<label class="gh-field full">Photos of completed work<input id="ghPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple><span class="gh-hint">Upload up to 6 photos (JPG, PNG or WebP; max 5 MB each). Photos are automatically resized and compressed before upload. Only upload photos you have permission to share.</span></label>
 <p class="gh-hint full">Your suburb, town/city and province, public name and any contact number you provide will be visible on an approved profile. Your account email is not displayed. New profiles are reviewed before publication.</p>
 <button class="gh-submit" id="ghSubmit" type="submit">Publish my skills</button><p class="gh-status" id="ghStatus" role="status"></p></form>
 <div class="gh-my-list" id="ghMyList" hidden><h3>Your submitted profiles</h3><div id="ghMine"></div></div>
@@ -90,6 +90,7 @@ body.gh-page{background:#f3f7fc;color:var(--gh-ink)}
 <p class="gh-footnote"><strong>Stay safe:</strong> Agree on the work and payment directly with the service provider. Do not post identity documents or private information in profile photos. NOVAAI MALLS reviews profiles before they appear publicly.</p>
 </main></div>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script>
+<script src="image-optimizer.js?v=1"></script>
 <script>
 (function(){
 "use strict";
@@ -154,10 +155,7 @@ $("ghForm").addEventListener("submit",async e=>{
  $("ghSubmit").disabled=true;status("Uploading photos and submitting your profile…");
  try{
   const id=crypto.randomUUID(),urls=[];
-  for(let i=0;i<files.length;i++){const file=files[i],ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg",path=user.id+"/skills/"+id+"/"+(i+1)+"."+ext;
-   const {error}=await db.storage.from("mall-store-assets").upload(path,file,{contentType:file.type,upsert:false});if(error)throw error;
-   const {data}=db.storage.from("mall-store-assets").getPublicUrl(path);urls.push(data.publicUrl);
-  }
+  for(let i=0;i<files.length;i++){if(typeof window.optimizeMallImage!=="function")throw new Error("Image optimiser is still loading. Please try again.");const optimised=await window.optimizeMallImage(files[i],{maxWidth:1000,maxHeight:1400}),path=user.id+"/skills/"+id+"/"+(i+1)+".webp";const {error}=await db.storage.from("mall-store-assets").upload(path,optimised,{contentType:"image/webp",upsert:false});if(error)throw error;const {data}=db.storage.from("mall-store-assets").getPublicUrl(path);urls.push(data.publicUrl);}
   const payload={id,owner_id:user.id,display_name:$("ghName").value.trim(),service_title:$("ghTitle").value.trim(),category:$("ghCategoryInput").value,description:$("ghDescription").value.trim(),suburb:$("ghSuburbInput").value.trim(),city:$("ghCityInput").value.trim(),province:$("ghProvinceInput").value,phone_number:$("ghPhone").value.trim()||null,whatsapp_number:$("ghWhatsApp").value.trim()||null,photo_urls:urls,status:"pending"};
   const {error}=await db.from("skill_service_listings").insert(payload);if(error)throw error;
   status("Your profile has been submitted for review. It will appear in the public directory after approval.");
