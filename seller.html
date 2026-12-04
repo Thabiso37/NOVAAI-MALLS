@@ -99,6 +99,27 @@ body.seller-standalone{
  .seller-standalone .seller-auth-card,.seller-standalone .seller-area-head{animation:sellerFutureRise .65s ease both}
  @keyframes sellerFutureRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 }
+
+/* Seller dashboard modules: two clean side-by-side tiles. */
+.seller-standalone .seller-dashboard-menu{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:16px!important;
+ align-items:stretch!important;
+}
+.seller-standalone .seller-dashboard-menu>.seller-menu-card{
+ width:100%!important;min-width:0!important;min-height:170px;
+ display:flex!important;flex-direction:column!important;
+ justify-content:flex-start!important;text-align:left!important;
+}
+.seller-standalone .seller-menu-card small{max-width:100%;line-height:1.5}
+@media(max-width:380px){
+ .seller-standalone .seller-dashboard-menu{gap:10px!important}
+ .seller-standalone .seller-dashboard-menu>.seller-menu-card{min-height:155px;padding:13px!important}
+ .seller-standalone .seller-menu-card b{font-size:14px!important}
+ .seller-standalone .seller-menu-card small{font-size:11px!important}
+}
+
 </style>
 </head><body class="seller-standalone">
 <style>[hidden]{display:none!important}#mallApp{min-height:100vh;background:#fff}</style>
