@@ -4,6 +4,18 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#071a35"><meta name="description" content="Showcase your skills, completed work and services. Find trusted local tradespeople across South Africa with NOVAAI MALLS Get Hired.">
 <title>Offer Your Services | NOVAAI MALLS</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="./assets/app-icon.svg">
+<style>
+#novaaiInstallApp{position:fixed;z-index:1000004;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;border:1px solid #dce7f5;background:#fff;color:#12345c;border-radius:999px;padding:10px 15px;box-shadow:0 8px 24px #061a3533;font:800 12px/1.2 Arial,sans-serif;letter-spacing:.01em;cursor:pointer}
+#novaaiInstallApp:active{transform:scale(.97)}
+#novaaiInstallApp[hidden]{display:none}
+body.gh-page #novaaiInstallApp{z-index:79}
+@media(min-width:761px){#novaaiInstallApp{top:16px;right:22px}}
+</style>
 <link rel="stylesheet" href="styles.css?v=66">
 <style>
 :root{--gh-ink:#10264b;--gh-blue:#1769df;--gh-muted:#718096}
@@ -154,6 +166,38 @@ $("ghForm").addEventListener("submit",async e=>{
  finally{$("ghSubmit").disabled=false;}
 });
 checkSession();
+})();
+</script>
+<script>
+(function(){
+  if("serviceWorker" in navigator){
+    window.addEventListener("load",function(){
+      navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(function(err){console.warn("NOVAAI MALLS offline setup:",err);});
+    });
+  }
+  var standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+  if(standalone)return;
+  var installButton=document.createElement("button");
+  installButton.id="novaaiInstallApp";installButton.type="button";installButton.textContent="＋ Install app";
+  installButton.setAttribute("aria-label","Install NOVAAI MALLS app");
+  document.body.appendChild(installButton);
+  var promptEvent=null;
+  window.addEventListener("beforeinstallprompt",function(event){
+    event.preventDefault();promptEvent=event;installButton.textContent="＋ Install app";
+  });
+  installButton.addEventListener("click",async function(){
+    if(promptEvent){
+      promptEvent.prompt();
+      var choice=await promptEvent.userChoice;
+      if(choice&&choice.outcome==="accepted")installButton.hidden=true;
+      promptEvent=null;return;
+    }
+    var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+    alert(ios
+      ?"To add NOVAAI MALLS to your Home Screen: tap Share, then choose Add to Home Screen."
+      :"To install NOVAAI MALLS: open the browser menu ⋮ and choose Install app or Add to Home screen.");
+  });
+  window.addEventListener("appinstalled",function(){installButton.hidden=true;});
 })();
 </script>
 </body></html>

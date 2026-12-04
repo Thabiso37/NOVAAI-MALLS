@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "NOVAAI MALLS",
+  "short_name": "NOVAAI MALLS",
+  "description": "Watch Mall TV, explore malls, discover stores and connect with local skills and services.",
+  "lang": "en-ZA",
+  "start_url": "./index.html?source=installed-app",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#071a35",
+  "theme_color": "#071a35",
+  "categories": ["shopping", "lifestyle", "business"],
+  "icons": [
+    {"src": "./assets/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Explore Malls", "short_name": "Malls", "url": "./index.html#malls"},
+    {"name": "Get Hired", "short_name": "Skills", "url": "./jobs.html"},
+    {"name": "Offer Your Services", "short_name": "Offer services", "url": "./offer-services.html"}
+  ]
+}
