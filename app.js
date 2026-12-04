@@ -256,8 +256,8 @@ async function openMallProduct(product,store){
    liveStockRows=stockRows;
    const stockMap=new Map(stockRows.map(row=>[row.variant_key,Number(row.quantity_available)||0]));
    product={...product,
-    color_variants:(Array.isArray(product.color_variants)?product.color_variants:[]).map(v=>({...v,stock:stockMap.get("colour:"+String(v.color||""))??(Number(v.stock)||0)})),
-    size_variants:(Array.isArray(product.size_variants)?product.size_variants:[]).map(v=>({...v,stock:stockMap.get("size:"+String(v.size||""))??(Number(v.stock)||0)}))
+    color_variants:(Array.isArray(product.color_variants)?product.color_variants:[]).map(v=>({...v,stock:stockMap.get("colour:"+String(v.color||"").trim())??(Number(v.stock)||0)})),
+    size_variants:(Array.isArray(product.size_variants)?product.size_variants:[]).map(v=>({...v,stock:stockMap.get("size:"+String(v.size||"").trim())??(Number(v.stock)||0)}))
    };
   }
  }
@@ -269,10 +269,11 @@ async function openMallProduct(product,store){
  const callHref=phone?"tel:"+phone.replace(/[^+\d]/g,""):"";
  const waDigits=digits(whatsapp),waHref=waDigits?"https://wa.me/"+waDigits+"?text="+encodeURIComponent("Hi, I am interested in "+(product.name||"your product")+" on NOVAAI MALLS."):"";
  const money="R "+Number(product.price||0).toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2});
- const publicVariants=Array.isArray(product.color_variants)&&product.color_variants.length?product.color_variants:(Array.isArray(product.size_variants)&&product.size_variants.length?product.size_variants:[]);
- const standardStock=liveStockRows.find(row=>row.variant_key==="standard");
- const totalAvailable=publicVariants.length?publicVariants.reduce((sum,v)=>sum+Math.max(0,Number(v.stock)||0),0):Math.max(0,Number(standardStock?.quantity_available)||0);
- const availabilityText=totalAvailable>0?totalAvailable+" available":"Out of stock";
+  const shoeOrClothing=isFootwearCategory(product.category)||isClothingCategory(product.category);
+  const publicVariants=shoeOrClothing?(Array.isArray(product.size_variants)?product.size_variants:[]):(Array.isArray(product.color_variants)?product.color_variants:[]);
+  const standardStock=liveStockRows.find(row=>row.variant_key==="standard");
+  const totalAvailable=publicVariants.length?publicVariants.reduce((sum,v)=>sum+Math.max(0,Number(v.stock)||0),0):Math.max(0,Number(standardStock?.quantity_available)||0);
+  const availabilityText=totalAvailable>0?totalAvailable+" available":"Out of stock";
  page.innerHTML=
  '<section class="mall-product-detail">'+
  '<div class="mall-product-detail-photo">'+(product.image_url?'<img id="mallMainProductPhoto" class="mall-main-product-photo" src="'+escapeHtml(product.image_url)+'" alt="'+escapeHtml(product.name||"Product photo")+'" tabindex="0" role="button" aria-label="View product photo full screen">':'<div class="market-style-product-placeholder">N</div>')+'<span class="mall-photo-hint">Tap photo to view full screen</span><span class="mall-photo-pagination">'+(Array.isArray(product.image_urls)&&product.image_urls.length>1?escapeHtml("1 / "+Math.min(product.image_urls.length,5)):"")+'</span><button type="button" class="mall-product-share" id="shareMallProduct" aria-label="Share product" title="Share product"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"></path></svg></button></div>'+
@@ -300,7 +301,7 @@ async function openMallProduct(product,store){
    const section=document.createElement("section");section.className="mall-clothing-sizes mall-shoe-sizes";section.innerHTML='<div class="mall-clothing-size-heading"><div><p class="eyebrow">SHOE SIZE & STOCK</p><h2>Choose your shoe size</h2></div><span class="mall-clothing-selected-label" id="shoeSelectedLabel">Select size</span></div><div class="mall-clothing-size-chips" id="shoeSizeChips"></div>';
    const colors=$("#mallProductColors");(colors||page.querySelector(".mall-product-seller"))?.before(section);
    const available=variants.slice().sort((a,b)=>Number(a.size)-Number(b.size));const chips=section.querySelector("#shoeSizeChips"),label=section.querySelector("#shoeSelectedLabel");
-   chips.innerHTML=available.map(v=>'<button type="button" class="mall-clothing-size-chip" data-shoe-size="'+escapeHtml(v.size)+'" aria-pressed="false" '+(Number(v.stock)<=0?'disabled aria-label="Size '+escapeHtml(v.size)+' out of stock':'')+'>'+escapeHtml(v.size)+(Number(v.stock)<=0?'<small>Out</small>':Number(v.stock)<=5?'<small>'+Number(v.stock)+' left</small>':'')+'</button>').join("");
+       chips.innerHTML=available.map(v=>'<button type="button" class="mall-clothing-size-chip mall-shoe-size-chip" data-shoe-size="'+escapeHtml(v.size)+'" aria-pressed="false" '+(Number(v.stock)<=0?'disabled aria-label="Size '+escapeHtml(v.size)+' out of stock':'')+'><b>'+escapeHtml(v.size)+'</b><small>'+(Math.max(0,Number(v.stock)||0)>0?Math.max(0,Number(v.stock)||0)+' available':'Out of stock')+'</small></button>').join("");
    chips.querySelectorAll("button:not(:disabled)").forEach(b=>b.addEventListener("click",()=>{chips.querySelectorAll("button").forEach(x=>{const active=x===b;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});const chosen=available.find(v=>String(v.size)===b.dataset.shoeSize);label.textContent="Size "+chosen.size+" · "+chosen.stock+" available"}));
    const first=chips.querySelector("button:not(:disabled)");if(first)first.click();else label.textContent="All sizes out of stock";
   }
