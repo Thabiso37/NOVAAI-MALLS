@@ -303,6 +303,7 @@ function showSellerView(view="home"){
   const panel=$("#sellerView"+key[0].toUpperCase()+key.slice(1));
   if(!panel)return;
   const active=view===key;
+  if(key==="store"&&ownedStores.length){panel.hidden=true;panel.style.display="none";panel.setAttribute("aria-hidden","true");return;}
   panel.hidden=!active;
   panel.style.display=active?"block":"none";
   panel.setAttribute("aria-hidden",String(!active));
@@ -334,6 +335,8 @@ async function loadSellerDashboard(){
  const {data:stores,error}=await db.from("stores").select("id,name,slug,mall_slug,status,created_at,phone_number,whatsapp_number,store_background_color,store_banner_url").eq("owner_id",currentUser.id).order("created_at",{ascending:false});
  if(error){setFeedback("storeFeedback",error.message,true);return}
  ownedStores=stores||[];
+ const storeTile=document.querySelector('[data-seller-view="store"]');
+ if(storeTile){storeTile.disabled=ownedStores.length>0;storeTile.hidden=ownedStores.length>0;storeTile.setAttribute("aria-hidden",String(ownedStores.length>0));}
  $("#productStore").innerHTML=ownedStores.length?ownedStores.map(s=>'<option value="'+s.id+'">'+escapeHtml(s.name)+' · '+escapeHtml(s.status)+'</option>').join(""):'<option value="">Create a store first</option>';
   $("#contactStore").innerHTML=ownedStores.length?ownedStores.map(s=>'<option value="'+s.id+'">'+escapeHtml(s.name)+'</option>').join(""):'<option value="">Create a store first</option>';
   syncStoreContactFields();
@@ -413,8 +416,14 @@ $("#storeName").addEventListener("input",()=>{if(!$("#storeSlug").dataset.edited
 $("#storeSlug").addEventListener("input",()=>{$("#storeSlug").dataset.edited="1";$("#storeSlug").value=slugify($("#storeSlug").value)});
 $("#storeDescription").addEventListener("input",e=>{const words=e.target.value.trim().split(/\s+/).filter(Boolean);if(words.length>25)e.target.value=words.slice(0,25).join(" ")});
 $("#createStoreForm").addEventListener("submit",async e=>{
- e.preventDefault();if(!currentUser)return;setFeedback("storeFeedback","Submitting storefront…");
+ e.preventDefault();if(!currentUser)return;
+ if(ownedStores.length){setFeedback("storeFeedback","You have already submitted a storefront. You can manage its details and products from your seller dashboard.",true);showSellerView("home");return;}
+ setFeedback("storeFeedback","Checking your existing storefront…");
  try{
+  const {data:existingStores,error:existingError}=await db.from("stores").select("id").eq("owner_id",currentUser.id).limit(1);
+  if(existingError)throw existingError;
+  if(existingStores?.length){await loadSellerDashboard();setFeedback("storeFeedback","You have already submitted a storefront. A second storefront cannot be submitted from this seller account.",true);showSellerView("home");return;}
+  setFeedback("storeFeedback","Submitting storefront…");
   const logo_url=await uploadAsset($("#storeLogo").files[0]);
   const store_banner_url=await uploadAsset($("#newStoreBanner").files[0]);
   const payload={mall_slug:$("#storeMall").value,owner_id:currentUser.id,name:$("#storeName").value.trim(),slug:slugify($("#storeSlug").value),description:$("#storeDescription").value.trim().split(/\s+/).slice(0,25).join(" "),logo_url,store_banner_url,phone_number:$("#newStorePhone").value.trim()||null,whatsapp_number:$("#newStoreWhatsapp").value.trim()||null,store_background_color:$("#newStoreBackgroundColor").value||"#ffffff",status:"pending"};
