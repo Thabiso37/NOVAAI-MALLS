@@ -2889,3 +2889,9 @@ body.global-products-open #allProductsPage .global-product-share:active,body.glo
 .mall-card,.mall-store-card,.market-style-product-card{position:relative}
 .mall-store-card>.card-share-button{top:10px;right:10px}
 .market-style-product-card>.card-share-button{top:auto;bottom:12px;right:12px}
+
+/* Storefront collection product cards: keep each share control visible at the lower-right. */
+#mallDetailPage .market-style-store .market-style-product-grid>.market-style-product-card.mall-product-open{position:relative!important;overflow:hidden!important;padding-bottom:58px!important;}
+#mallDetailPage .market-style-store .market-style-product-grid>.market-style-product-card.mall-product-open>.card-share-button{position:absolute!important;display:inline-grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;right:12px!important;bottom:12px!important;top:auto!important;left:auto!important;z-index:20!important;width:38px!important;height:38px!important;min-width:38px!important;border:1px solid #21cfff!important;border-radius:50%!important;background:linear-gradient(145deg,#082b50,#07558a)!important;color:#54e5ff!important;box-shadow:0 0 16px #12cfff55!important;}
+#mallDetailPage .market-style-store .market-style-product-grid>.market-style-product-card.mall-product-open>.card-share-button svg{display:block!important;width:20px!important;height:20px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important;}
+#mallDetailPage .market-style-store .market-style-product-grid>.market-style-product-card.mall-product-open>.market-style-product-info{padding-bottom:6px!important;}
