@@ -162,3 +162,19 @@ $("recordForm").addEventListener("submit",async e=>{e.preventDefault();if(!curre
 client.auth.getSession().then(({data})=>{if(data.session)boot()});client.auth.onAuthStateChange((event,session)=>{if(session&&event==="SIGNED_IN")boot()});
 })();
 </script></body></html>
+
+/* Keep the two entry choices side-by-side on phones as requested */
+@media(max-width:700px){
+  .stokvel-entry-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+  .stokvel-entry-grid>.stokvel-viewer,.stokvel-entry-grid>.stokvel-auth{padding:12px;min-width:0}
+  .stokvel-entry-grid h2{font-size:15px;line-height:1.25}
+  .stokvel-entry-grid .stokvel-muted{font-size:11px;line-height:1.4}
+  .stokvel-entry-grid .stokvel-form{gap:9px}
+  .stokvel-entry-grid .stokvel-form label{font-size:11px;min-width:0}
+  .stokvel-entry-grid .stokvel-form input{padding:9px 7px;font-size:11px}
+  .stokvel-entry-grid .stokvel-btn{width:100%;justify-content:center;padding:10px 6px;font-size:11px;white-space:normal}
+  .stokvel-entry-grid .stokvel-tabs{gap:5px}
+  .stokvel-entry-grid .stokvel-tabs button{flex:1;min-width:0;padding:9px 4px;font-size:11px}
+  .stokvel-entry-grid .stokvel-open-book-btn{gap:5px}
+  .stokvel-entry-grid .stokvel-open-book-btn svg{width:16px;height:16px}
+}
