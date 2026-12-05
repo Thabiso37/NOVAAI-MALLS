@@ -2599,3 +2599,46 @@ body.global-products-open #allProductsNavButton.active{background:#071a35;color:
  body.global-products-open .all-products-sale-banner{min-height:146px}
  body.global-products-open .malls-bottom-nav{left:10px;right:10px;bottom:8px}
 }
+
+
+/* Artwork-led Mega Fest banner: all content is composed inside one graphic panel. */
+body.global-products-open .all-products-sale-banner{
+ position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;
+ min-height:190px;margin:0 0 20px;padding:18px 12px;overflow:hidden;
+ border:3px solid #f7d56a;border-radius:16px;
+ background:
+ radial-gradient(circle at 13% 20%,#fff 0 2px,transparent 3px),
+ radial-gradient(circle at 87% 72%,#fff 0 2px,transparent 3px),
+ radial-gradient(circle at 22% 78%,#ffdb59 0 4px,transparent 5px),
+ radial-gradient(circle at 78% 18%,#ffdb59 0 4px,transparent 5px),
+ repeating-conic-gradient(from 12deg at 50% 50%,#ffffff0a 0deg 8deg,transparent 8deg 16deg),
+ linear-gradient(125deg,#061a3a 0%,#104b82 43%,#10265b 70%,#061a3a 100%);
+ box-shadow:inset 0 0 30px #020d24aa,0 8px 22px #10284b2a;
+}
+body.global-products-open .all-products-sale-banner:before{
+ content:"";position:absolute;z-index:-1;width:220px;height:220px;left:calc(50% - 110px);top:-55px;
+ border:4px dashed #ffd95c;border-radius:50%;box-shadow:0 0 0 11px #ffffff0b,0 0 28px #ffd95c66;
+}
+body.global-products-open .all-products-sale-banner:after{
+ content:"";position:absolute;z-index:-1;inset:9px;border:1px solid #9cecff66;border-radius:10px;
+}
+.mega-sale-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;transform:rotate(-2deg);filter:drop-shadow(0 4px 2px #020b20aa)}
+.mega-sale-kicker{margin-bottom:5px;color:#bdeeff;font:900 9px Manrope,Arial,sans-serif;letter-spacing:.2em}
+.mega-sale-title{color:#fff;font:1000 clamp(28px,7.5vw,43px)/.95 Manrope,Arial,sans-serif;letter-spacing:.015em;-webkit-text-stroke:1px #d7f3ff;text-shadow:3px 4px 0 #e13e91,5px 6px 0 #07152f}
+.mega-sale-word{margin-top:-1px;color:#ffdb51;font:1000 clamp(49px,13vw,70px)/.9 Manrope,Arial,sans-serif;letter-spacing:.035em;-webkit-text-stroke:2px #fff;text-shadow:4px 5px 0 #dc398b,7px 8px 0 #07152f}
+.mega-sale-offer{margin-top:8px;padding:6px 15px;border:2px solid #fff;border-radius:5px;background:linear-gradient(90deg,#e83c8d,#ff754c);color:#fff;font:900 10px Manrope,Arial,sans-serif;letter-spacing:.13em;box-shadow:0 3px 0 #7b1c64}
+.mega-sale-offer strong{font-size:14px;color:#ffeb83}
+.mega-sale-pill{position:absolute;z-index:3;top:13px;right:13px;padding:6px 9px;transform:rotate(5deg);border-radius:4px;background:#ffdc59;color:#092448;font:1000 8px Manrope,Arial,sans-serif;letter-spacing:.1em;box-shadow:0 3px 0 #b87924}
+.mega-sale-ribbon{position:absolute;z-index:3;bottom:13px;right:-29px;padding:6px 35px;transform:rotate(-23deg);background:#ed3e91;color:white;font:900 8px Manrope,Arial,sans-serif;letter-spacing:.1em;box-shadow:0 3px 10px #020b20aa}
+.mega-sale-deco{position:absolute;z-index:1;color:#ffdf63;font-size:30px;line-height:1;text-shadow:0 0 12px #ffdf6388}
+.mega-sale-deco i{display:block;margin:13px 0;color:#59dff4;font-style:normal;font-size:22px}
+.mega-sale-left{left:7%;top:28px}.mega-sale-right{right:8%;bottom:25px;text-align:right}
+body.global-products-open #mallHeaderBack{display:none!important}
+body.global-products-open .topbar>.brand{display:none!important}
+@media(max-width:600px){
+ body.global-products-open .all-products-sale-banner{min-height:178px}
+ .mega-sale-kicker{font-size:8px}
+ .mega-sale-pill{top:10px;right:10px;font-size:7px}
+ .mega-sale-deco{font-size:23px}
+ .mega-sale-ribbon{bottom:10px;right:-34px;font-size:7px}
+}
