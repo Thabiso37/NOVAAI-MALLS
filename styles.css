@@ -2873,3 +2873,10 @@ body.global-malls-open #mallApp .brand-search-group>.searchbox input{min-width:0
 body.global-malls-open #mallApp .brand-search-group>.searchbox input::placeholder{color:#a9c5df!important;opacity:1!important}
 body.global-malls-open #mallApp .brand-search-group>.searchbox kbd{padding:4px 6px!important;border-radius:6px!important;background:#0d5ca0!important;color:#fff!important;font-size:8px!important}
 @media(max-width:600px){body.global-malls-open #mallApp .brand-search-group>.searchbox{height:35px!important;min-width:0!important;max-width:none!important;padding:0 6px!important;gap:4px!important}body.global-malls-open #mallApp .brand-search-group>.searchbox input{font-size:10px!important}body.global-malls-open #mallApp .brand-search-group>.searchbox kbd{display:none!important}}
+
+
+/* Share control on the All Products cards */
+body.global-products-open #allProductsPage .global-product-card .market-style-product-info em{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+body.global-products-open #allProductsPage .global-product-share{width:34px;height:34px;min-width:34px;display:inline-grid;place-items:center;border:1px solid #21cfff88;border-radius:50%;background:linear-gradient(145deg,#082b50,#07558a);color:#54e5ff;box-shadow:0 0 14px #12cfff22;cursor:pointer;touch-action:manipulation}
+body.global-products-open #allProductsPage .global-product-share svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+body.global-products-open #allProductsPage .global-product-share:active,body.global-products-open #allProductsPage .global-product-share.shared{background:#087db5;color:#fff;transform:scale(.94)}
