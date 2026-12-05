@@ -2704,3 +2704,41 @@ body.global-malls-open #malls .result-count{color:#55dfff!important}
 @media(max-width:560px){
  body.global-malls-open #malls:before{background-size:28px 28px}
 }
+
+
+/* Force the complete front-directory surface to use the 2090 theme.
+   The directory wrapper previously retained its old light surface. */
+body.global-malls-open #mallApp,
+body.global-malls-open #mallApp>main,
+body.global-malls-open #malls,
+body.global-malls-open #malls.malls-page-section,
+body.global-malls-open #malls .malls-directory-wrap{
+ background-color:transparent!important;
+ background-image:none!important;
+ color:#eaf5ff!important;
+}
+body.global-malls-open,
+body.global-malls-open #mallApp,
+body.global-malls-open #mallApp>main,
+body.global-malls-open #malls{
+ background-color:#030916!important;
+ background-image:
+  radial-gradient(ellipse at 12% 8%,rgba(0,196,255,.18),transparent 34%),
+  radial-gradient(ellipse at 88% 28%,rgba(42,91,255,.19),transparent 38%),
+  linear-gradient(145deg,#030916 0%,#07152b 48%,#061027 100%)!important;
+}
+body.global-malls-open #malls .malls-directory-heading h2,
+body.global-malls-open #malls .malls-directory-heading p,
+body.global-malls-open #malls .malls-directory-heading .eyebrow,
+body.global-malls-open #malls .section-heading h2,
+body.global-malls-open #malls .section-heading p{
+ color:#eaf5ff!important;
+}
+body.global-malls-open #malls .mall-card{
+ background:#071b39!important;
+ border-color:rgba(65,190,255,.30)!important;
+ box-shadow:0 14px 34px rgba(0,0,0,.32),0 0 18px rgba(0,160,255,.08)!important;
+}
+body.global-malls-open #malls .mall-card-info h3,
+body.global-malls-open #malls .mall-card-info p,
+body.global-malls-open #malls .mall-card-info>span{color:#eaf5ff!important}
