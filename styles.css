@@ -2832,3 +2832,6 @@ body.mall-product-information-open>#mallDetailPage .market-style-store>*:not(.ma
 body.mall-product-information-open #mallApp>.topbar{position:fixed;top:0;left:0;right:0;width:100%;z-index:10060;}
 body.mall-product-information-open>#mallDetailPage{padding-top:78px;box-sizing:border-box;}
 @media(max-width:600px){body.mall-product-information-open #mallApp>.topbar{padding-left:12px;padding-right:12px;}body.mall-product-information-open>#mallDetailPage{padding-top:72px;}}
+
+/* Destination search belongs on All Products and product information, not the Malls directory. */
+body.global-malls-open #destinationHeaderSearch{display:none!important}
