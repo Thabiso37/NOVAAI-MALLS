@@ -118,6 +118,12 @@ body{background-color:#030916!important;background-image:radial-gradient(ellipse
 .stokvel-plain-link:hover{background:transparent;box-shadow:none;color:#c4f5ff;transform:none}
 /* Keep the group book focused: hide the general hero and signed-in account strip while a group is open */
 body.stokvel-group-book-open .stokvel-hero,body.stokvel-group-book-open #stokvelDashboard>.stokvel-toolbar{display:none!important}
+
+/* Dashboard account actions */
+.stokvel-account-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.stokvel-account-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stokvel-add-member-shortcut{min-height:46px;padding:11px 18px;border:1px solid rgba(75,220,255,.55);background:linear-gradient(135deg,rgba(12,115,155,.95),rgba(26,66,135,.95));box-shadow:0 0 18px rgba(28,190,255,.16);border-radius:13px;color:#fff;font-weight:800}
+@media(max-width:520px){.stokvel-account-toolbar{align-items:stretch}.stokvel-account-toolbar>div:first-child{width:100%}.stokvel-account-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}.stokvel-account-actions button{width:100%;white-space:nowrap}}
 </style></head>
 <body><main class="stokvel-shell">
 <div class="stokvel-top"><a class="stokvel-brand" href="./">NOVA<span>AI</span> MALLS</a><a class="stokvel-back" href="./">← Back to Malls</a></div>
@@ -132,7 +138,7 @@ body.stokvel-group-book-open .stokvel-hero,body.stokvel-group-book-open #stokvel
 </div>
 <section id="workspace" class="stokvel-hidden">
 <div id="stokvelDashboard">
-<div class="stokvel-toolbar" style="margin:22px 0"><div><strong id="userLabel"></strong><p class="stokvel-muted">Your stokvel records are private to signed-in group members.</p></div><button id="signOut" class="stokvel-btn secondary" type="button">Sign out</button></div>
+<div class="stokvel-toolbar stokvel-account-toolbar" style="margin:22px 0"><div><strong id="userLabel"></strong><p class="stokvel-muted">Your stokvel records are private to signed-in group members.</p></div><div class="stokvel-account-actions"><button id="addMemberShortcut" class="stokvel-btn stokvel-add-member-shortcut" type="button">＋ Add Member</button><button id="signOut" class="stokvel-btn secondary" type="button">Sign out</button></div></div>
 <section id="stokvelHome" class="stokvel-home">
 <div class="stokvel-dashboard-heading"><div><p class="stokvel-card-kicker">YOUR COMMUNITY FINANCE SPACE</p><h2>Stokvel control centre</h2><p class="stokvel-muted">Choose a section to manage your groups and records.</p></div><span class="stokvel-pill">PRIVATE DASHBOARD</span></div>
 <div class="stokvel-home-cards">
@@ -197,6 +203,7 @@ function setMode(next){mode=next;$("loginTab").classList.toggle("active",mode===
 $("loginTab").onclick=()=>setMode("login");$("signupTab").onclick=()=>setMode("signup");
 $("authForm").addEventListener("submit",async e=>{e.preventDefault();msg("authMessage","Working…");try{const email=$("authEmail").value.trim(),password=$("authPassword").value;const r=mode==="login"?await client.auth.signInWithPassword({email,password}):await client.auth.signUp({email,password});if(r.error)throw r.error;if(mode==="signup"&&!r.data.session){msg("authMessage","Account created. Check your email to confirm, then sign in.");return}await boot()}catch(err){msg("authMessage",err.message)}});
 $("signOut").onclick=async()=>{await client.auth.signOut();currentUser=null;$("workspace").classList.add("stokvel-hidden");$("authPanel").classList.remove("stokvel-hidden")};
+ $("addMemberShortcut").onclick=async()=>{await loadGroups();if(!groups.length){showStokvelSection("createPage");return}if(groups.length===1){await openGroup(groups[0].id);return}showGroupPage(false);showStokvelSection("groupsPage")};
 $("createGroupForm").addEventListener("submit",async e=>{e.preventDefault();msg("createMessage","Creating…");try{const {data,error}=await client.rpc("create_stokvel",{p_name:$("groupName").value.trim(),p_description:$("groupDescription").value.trim()});if(error)throw error;msg("createMessage","Group created. Invite code: "+data[0].invite_code);$("createGroupForm").reset();await loadGroups();await openGroup(data[0].stokvel_id)}catch(err){msg("createMessage",err.message)}});
 $("joinGroupForm").addEventListener("submit",async e=>{e.preventDefault();msg("joinMessage","Joining…");try{const {data,error}=await client.rpc("join_stokvel",{p_invite_code:$("inviteCode").value.trim().toUpperCase(),p_display_name:$("joinName").value.trim()});if(error)throw error;msg("joinMessage","You joined the group.");$("joinGroupForm").reset();await loadGroups();await openGroup(data)}catch(err){msg("joinMessage",err.message)}});
 $("refreshGroups").onclick=loadGroups;
