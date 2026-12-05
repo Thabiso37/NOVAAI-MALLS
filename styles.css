@@ -2883,8 +2883,8 @@ body.global-products-open #allProductsPage .global-product-share:active,body.glo
 
 
 /* Share controls on all public listing cards */
-.card-share-button,.global-product-share{position:absolute;top:12px;right:12px;z-index:5;width:36px;height:36px;min-width:36px;display:inline-grid;place-items:center;border:1px solid #21cfff99;border-radius:50%;background:linear-gradient(145deg,#082b50,#07558a);color:#54e5ff;box-shadow:0 0 14px #12cfff33;cursor:pointer;touch-action:manipulation}
-.card-share-button svg,.global-product-share svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.card-share-button{position:absolute;top:12px;right:12px;z-index:5;width:36px;height:36px;min-width:36px;display:inline-grid;place-items:center;border:1px solid #21cfff99;border-radius:50%;background:linear-gradient(145deg,#082b50,#07558a);color:#54e5ff;box-shadow:0 0 14px #12cfff33;cursor:pointer;touch-action:manipulation}
+.card-share-button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .card-share-button:active,.card-share-button.shared{background:#087db5;color:#fff;transform:scale(.94)}
 .mall-card,.mall-store-card,.market-style-product-card{position:relative}
 .mall-store-card>.card-share-button{top:10px;right:10px}
