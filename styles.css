@@ -2742,3 +2742,8 @@ body.global-malls-open #malls .mall-card{
 body.global-malls-open #malls .mall-card-info h3,
 body.global-malls-open #malls .mall-card-info p,
 body.global-malls-open #malls .mall-card-info>span{color:#eaf5ff!important}
+
+/* Product information must occupy the full screen, never appear beneath the product cards. */
+body.mall-product-information-open #mallDetailPage{position:fixed!important;inset:0!important;z-index:10050!important;width:100vw!important;height:100dvh!important;min-height:100vh!important;overflow-y:auto!important;overscroll-behavior:contain!important;background:#030916!important;display:block!important;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;}
+body.mall-product-information-open #allProductsPage{display:none!important;visibility:hidden!important;}
+body.mall-product-information-open #mallDetailContent{min-height:100vh!important;background:#030916!important;}
