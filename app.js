@@ -56,10 +56,11 @@ let currentMallId=null;
 function setTopMallTitle(name){
  const title=$("#mallBrandName"),suffix=$("#mallBrandSuffix"),tagline=$("#mallBrandTagline"),back=$("#mallHeaderBack");
  if(!title)return;
- title.textContent=name||"NOVAAI";
- if(suffix)suffix.hidden=!!name;
- if(tagline)tagline.hidden=!!name;
- if(back){back.hidden=!name;back.onclick=()=>{if(document.body.classList.contains("global-products-open")&&document.body.classList.contains("mall-product-information-open"))showAllProducts();else showMallListing();};}
+ const productInfo=document.body.classList.contains("mall-product-information-open");
+ title.textContent=productInfo?"NOVAAI":(name||"NOVAAI");
+ if(suffix)suffix.hidden=productInfo?false:!!name;
+ if(tagline)tagline.hidden=productInfo?false:!!name;
+ if(back){back.hidden=productInfo||!name;back.onclick=()=>{if(document.body.classList.contains("global-products-open")&&document.body.classList.contains("mall-product-information-open"))showAllProducts();else showMallListing();};}
 }
 function restoreMallDetailPage(){const detail=document.getElementById("mallDetailPage"),home=document.getElementById("mallDetailHome");if(detail&&home&&home.parentNode&&detail.parentNode!==home.parentNode)home.parentNode.insertBefore(detail,home.nextSibling);if(detail){detail.hidden=true;detail.style.removeProperty("display");detail.style.removeProperty("position");detail.style.removeProperty("inset");detail.style.removeProperty("z-index");detail.style.removeProperty("height");detail.style.removeProperty("width");detail.style.removeProperty("overflow-y");}}
 function showMallListing(){restoreMallDetailPage();restoreGlobalAdBoard();
