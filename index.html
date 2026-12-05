@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="./assets/app-icon.svg">
-<link rel="stylesheet" href="styles.css?v=93">
+<link rel="stylesheet" href="styles.css?v=94">
 
 <style>.nav-get-hired{display:inline-flex;align-items:center;gap:7px;color:#1769d2;font-weight:800}.nav-get-hired svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}@media(max-width:760px){.nav-get-hired span{font-size:12px}}</style>
 </head><body class="tv-home">
@@ -23,6 +23,7 @@
 <main>
 <section class="malls-page-section" id="malls"><div class="malls-ad-board-mount" id="mallsAdBoardMount" aria-label="Malls advertising board"></div><div class="malls-directory-wrap" id="mallDirectory"><span class="result-count" id="mallCount" hidden>0 destinations</span><label class="searchbox"><span>⌕</span><input id="mallSearch" type="search" placeholder="Search malls or cities..." autocomplete="off"><kbd>SEARCH</kbd></label><div class="mall-nearby-tools"><button type="button" id="mallNearbyToggle" aria-expanded="false" aria-controls="mallNearbyPanel">⌖ Search by nearby</button><div id="mallNearbyPanel" class="mall-nearby-panel" hidden><div class="mall-nearby-panel-head"><strong>Find a mall near your area</strong><small>Enter your town or city.</small></div><div class="mall-nearby-fields"><input id="mallNearbyCity" type="search" placeholder="Town / city (required)" aria-label="Town or city"><select id="mallNearbyProvince" aria-label="Province"><option value="">All provinces</option><option>Eastern Cape</option><option>Free State</option><option>Gauteng</option><option>KwaZulu-Natal</option><option>Limpopo</option><option>Mpumalanga</option><option>Northern Cape</option><option>North West</option><option>Western Cape</option></select></div><div class="mall-nearby-actions"><button type="button" id="mallNearbySearch">Search nearby malls</button><button type="button" id="mallNearbyClear">Clear</button></div><p id="mallNearbyStatus" aria-live="polite">Enter your town or city to find malls listed in that area. No GPS or device location is used.</p></div></div><div class="mall-grid" id="mallGrid" aria-live="polite"></div></div></section>
 <section class="all-products-page" id="allProductsPage" hidden><div class="all-products-wrap"><div class="products-ad-board-mount" id="productsAdBoardMount" aria-label="Products advertising board"></div><label class="all-products-search"><span>⌕</span><input id="allProductsSearch" type="search" placeholder="Search products, categories, stores or malls…" autocomplete="off"></label><div class="all-products-results-head"><h2>Marketplace collection</h2><span id="allProductsCount">Loading…</span></div><div class="market-style-product-grid" id="allProductsGrid" aria-live="polite"><p class="directory-loading">Loading products…</p></div></div></section>
+<span id="mallDetailHome" hidden></span>
 <section class="mall-detail-page" id="mallDetailPage" hidden><div id="mallDetailContent"></div>
 
 </section>
@@ -89,7 +90,7 @@
 <button class="malls-nav-item" id="sellerNavButton" type="button" aria-label="Sell" title="Sell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="malls-nav-label">Sell</span></button>
 </nav>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script><script defer src="image-optimizer.js?v=1"></script>
-<script defer src="app.js?v=84"></script><script defer src="mall-recovery.js?v=6"></script><script>
+<script defer src="app.js?v=85"></script><script defer src="mall-recovery.js?v=6"></script><script>
 (function(){
 "use strict";
 const SUPABASE_URL="https://naeaddqpkhedqwmgqqme.supabase.co";
