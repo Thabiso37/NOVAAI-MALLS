@@ -2752,3 +2752,6 @@ body.mall-product-information-open #mallDetailContent{min-height:100vh!important
 body.mall-product-information-open>#mallDetailPage{position:fixed!important;inset:0!important;z-index:10050!important;width:100vw!important;height:100dvh!important;min-height:100vh!important;overflow-y:auto!important;overscroll-behavior:contain!important;background:#030916!important;display:block!important;padding:18px 14px calc(24px + env(safe-area-inset-bottom,0px))!important;}
 body.mall-product-information-open>#mallDetailPage #mallDetailContent{max-width:900px;margin:0 auto;min-height:100vh;}
 body.mall-product-information-open #allProductsPage{display:none!important;visibility:hidden!important;}
+
+body.mall-product-information-open>#mallDetailPage{background:#f5f8fc!important;}
+body.mall-product-information-open .topbar{position:sticky!important;top:0!important;z-index:10060!important;}
