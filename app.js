@@ -63,6 +63,7 @@ function setTopMallTitle(name){
 }
 function showMallListing(){restoreGlobalAdBoard();
  document.body.classList.remove("mall-destination-open","global-products-open","mall-product-information-open");
+ document.body.classList.add("global-malls-open");
  setTopMallTitle("");
  setFooterAdPlacement("footer1");
  $("#mallDetailPage").hidden=true;
@@ -75,7 +76,7 @@ function moveGlobalAdBoardToProducts(){const board=document.getElementById("glob
 function restoreGlobalAdBoard(){const board=document.getElementById("globalAdBoardSection"),home=document.getElementById("globalAdBoardHome");if(board&&home&&home.parentNode)home.parentNode.insertBefore(board,home.nextSibling);}
 async function showAllProducts(){
  document.body.classList.add("global-products-open");
- document.body.classList.remove("mall-destination-open","mall-product-information-open");
+ document.body.classList.remove("global-malls-open","mall-destination-open","mall-product-information-open");
  setTopMallTitle("All Products");moveGlobalAdBoardToProducts();setFooterAdPlacement("footer1");
  $("#malls").hidden=true;$("#mallDetailPage").hidden=true;$("#sellerArea").hidden=true;$("#allProductsPage").hidden=false;
  window.scrollTo({top:0,left:0,behavior:"instant"});
@@ -346,7 +347,7 @@ async function openMallProduct(product,store){
 // Expose product detail navigation for the independent mall storefront recovery view.
 window.openMallProduct=openMallProduct;
 
-function showSeller(){if(!document.body.classList.contains("seller-standalone")){window.location.href="seller.html";return;}$("#malls").hidden=true;$("#mallDetailPage").hidden=true;$("#allProductsPage").hidden=true;$("#sellerArea").hidden=false;refreshAuth();}
+function showSeller(){if(!document.body.classList.contains("seller-standalone")){window.location.href="seller.html";return;}document.body.classList.remove("global-malls-open");$("#malls").hidden=true;$("#mallDetailPage").hidden=true;$("#allProductsPage").hidden=true;$("#sellerArea").hidden=false;refreshAuth();}
 function showMalls(){ restoreGlobalAdBoard();document.body.classList.remove("mall-product-information-open","mall-destination-open","global-products-open");document.body.classList.add("global-malls-open");setTopMallTitle("");setFooterAdPlacement("footer1");$("#sellerArea").hidden=true;$("#mallDetailPage").hidden=true;$("#allProductsPage").hidden=true;$("#malls").hidden=false;window.scrollTo(0,0);}
 function setAuthMode(mode){authMode=mode==="signup"?"signup":"login";const signup=authMode==="signup";const form=$("#sellerAuthForm");if(form)form.dataset.authMode=authMode;$("#showLogin").classList.toggle("active",!signup);$("#showSignup").classList.toggle("active",signup);$("#showLogin").setAttribute("aria-pressed",String(!signup));$("#showSignup").setAttribute("aria-pressed",String(signup));$("#displayNameField").hidden=!signup;$("#sellerEmail").name=signup?"email":"username";$("#sellerEmail").autocomplete=signup?"email":"username";$("#sellerPassword").name=signup?"new-password":"password";$("#sellerPassword").autocomplete=signup?"new-password":"current-password";$("#sellerAuthSubmit").textContent=signup?"Create seller account":"Sign in";setFeedback("sellerAuthFeedback","");}
 async function refreshAuth(){
