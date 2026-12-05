@@ -116,6 +116,8 @@ body{background-color:#030916!important;background-image:radial-gradient(ellipse
 #groupBookFront .stokvel-home-cards{display:block}
 .stokvel-plain-link{display:inline-flex;align-items:center;gap:6px;padding:8px 0;margin:8px 0;background:transparent;border:0;border-radius:0;box-shadow:none;color:#75e7ff;font:700 16px/1.4 inherit;text-align:left;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
 .stokvel-plain-link:hover{background:transparent;box-shadow:none;color:#c4f5ff;transform:none}
+/* Keep the group book focused: hide the general hero and signed-in account strip while a group is open */
+body.stokvel-group-book-open .stokvel-hero,body.stokvel-group-book-open #stokvelDashboard>.stokvel-toolbar{display:none!important}
 </style></head>
 <body><main class="stokvel-shell">
 <div class="stokvel-top"><a class="stokvel-brand" href="./">NOVA<span>AI</span> MALLS</a><a class="stokvel-back" href="./">← Back to Malls</a></div>
@@ -198,7 +200,7 @@ $("signOut").onclick=async()=>{await client.auth.signOut();currentUser=null;$("w
 $("createGroupForm").addEventListener("submit",async e=>{e.preventDefault();msg("createMessage","Creating…");try{const {data,error}=await client.rpc("create_stokvel",{p_name:$("groupName").value.trim(),p_description:$("groupDescription").value.trim()});if(error)throw error;msg("createMessage","Group created. Invite code: "+data[0].invite_code);$("createGroupForm").reset();await loadGroups();await openGroup(data[0].stokvel_id)}catch(err){msg("createMessage",err.message)}});
 $("joinGroupForm").addEventListener("submit",async e=>{e.preventDefault();msg("joinMessage","Joining…");try{const {data,error}=await client.rpc("join_stokvel",{p_invite_code:$("inviteCode").value.trim().toUpperCase(),p_display_name:$("joinName").value.trim()});if(error)throw error;msg("joinMessage","You joined the group.");$("joinGroupForm").reset();await loadGroups();await openGroup(data)}catch(err){msg("joinMessage",err.message)}});
 $("refreshGroups").onclick=loadGroups;
-function showGroupPage(on){$("stokvelDashboard").classList.toggle("stokvel-hidden",on);$("groupDetail").classList.toggle("stokvel-hidden",!on);if(on){document.body.classList.add("stokvel-single-group-page")}else{document.body.classList.remove("stokvel-single-group-page");const u=new URL(location.href);u.searchParams.delete("group");history.replaceState({},"",u.pathname+u.search+u.hash)}}
+function showGroupPage(on){$("stokvelDashboard").classList.toggle("stokvel-hidden",on);$("groupDetail").classList.toggle("stokvel-hidden",!on);document.body.classList.toggle("stokvel-group-book-open",on);if(on){document.body.classList.add("stokvel-single-group-page")}else{document.body.classList.remove("stokvel-single-group-page");const u=new URL(location.href);u.searchParams.delete("group");history.replaceState({},"",u.pathname+u.search+u.hash)}}
 $("backToGroups").onclick=()=>{showGroupPage(false);currentGroup=null};
 $("openSelectedStokvelBook").onclick=()=>{$("groupBookFront").classList.add("stokvel-hidden");$("groupBookPage").classList.remove("stokvel-hidden")};
 $("backToGroupFront").onclick=()=>{$("groupBookPage").classList.add("stokvel-hidden");$("groupBookFront").classList.remove("stokvel-hidden")};
