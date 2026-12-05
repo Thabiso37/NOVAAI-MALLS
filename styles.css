@@ -2789,3 +2789,37 @@ body.mall-product-information-open>#mallDetailPage .mall-product-colors{
 @media(min-width:700px){
  body.mall-product-information-open>#mallDetailPage .mall-product-detail-content{padding:24px clamp(20px,4vw,56px) 32px!important}
 }
+
+
+/* Standalone product-information screen: eliminate the side gutters. */
+body.mall-product-information-open>#mallDetailPage{
+ position:fixed!important;inset:0!important;z-index:10050!important;
+ display:block!important;width:100vw!important;max-width:none!important;
+ height:100dvh!important;min-height:100dvh!important;margin:0!important;
+ padding:0 0 24px!important;box-sizing:border-box!important;
+ overflow-x:hidden!important;overflow-y:auto!important;
+ background:#f4f7fb!important;
+}
+body.mall-product-information-open>#mallDetailPage,
+body.mall-product-information-open>#mallDetailPage *{box-sizing:border-box}
+body.mall-product-information-open>#mallDetailPage>#mallDetailContent{
+ width:100%!important;max-width:none!important;margin:0!important;
+ padding:0!important;
+}
+body.mall-product-information-open>#mallDetailPage #mallDetailContent>*{
+ max-width:none!important;
+}
+body.mall-product-information-open>#mallDetailPage .market-style-store,
+body.mall-product-information-open>#mallDetailPage .market-style-product-grid{
+ width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;
+}
+body.mall-product-information-open>#mallDetailPage .market-style-store{
+ border-radius:0!important;
+}
+body.mall-product-information-open>#mallDetailPage .market-style-store>*:not(.market-style-banner){
+ margin-left:clamp(14px,3vw,32px)!important;
+ margin-right:clamp(14px,3vw,32px)!important;
+}
+@media(max-width:650px){
+ body.mall-product-information-open>#mallDetailPage{padding-left:0!important;padding-right:0!important}
+}
