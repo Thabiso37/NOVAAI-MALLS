@@ -2610,3 +2610,32 @@ body.global-products-open #allProductsPage{display:block!important;position:rela
 body.global-products-open #allProductsPage .all-products-wrap{position:relative!important;z-index:1!important;min-height:100vh!important;background:transparent!important}
 body.global-products-open #allProductsPage:before{content:""!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;opacity:.32!important;background-image:linear-gradient(rgba(76,180,255,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(76,180,255,.11) 1px,transparent 1px)!important;background-size:34px 34px!important}
 body.global-products-open #allProductsPage:after{content:""!important;position:absolute!important;top:0!important;left:0!important;right:0!important;height:2px!important;z-index:1!important;pointer-events:none!important;background:linear-gradient(90deg,transparent,#19d8ff,#477dff,#19d8ff,transparent)!important;box-shadow:0 0 22px #16cfff88!important}
+
+
+/* Products view: override the app-shell white canvas as well as the page section. */
+body.global-products-open,
+body.global-products-open #mallApp,
+body.global-products-open #mallApp>main,
+body.global-products-open #allProductsPage{
+ background-color:#030916!important;
+ background-image:
+  radial-gradient(ellipse at 12% 8%,rgba(0,196,255,.18),transparent 34%),
+  radial-gradient(ellipse at 88% 28%,rgba(42,91,255,.19),transparent 38%),
+  linear-gradient(145deg,#030916 0%,#07152b 48%,#061027 100%)!important;
+ color:#eaf5ff!important;
+}
+body.global-products-open #mallApp{min-height:100vh!important}
+body.global-products-open #mallApp>main{min-height:100vh!important}
+body.global-products-open .topbar{
+ background:rgba(3,9,22,.96)!important;
+ border-bottom:1px solid rgba(50,190,255,.28)!important;
+ box-shadow:0 8px 30px rgba(0,0,0,.28)!important;
+}
+body.global-products-open .topbar .brand,
+body.global-products-open .topbar nav a,
+body.global-products-open .topbar .nav-cta,
+body.global-products-open .topbar .nav-seller-button{color:#eaf5ff!important}
+body.global-products-open .topbar .brand-mark{
+ background:linear-gradient(135deg,#08cfff,#315cff)!important;
+ color:#03101f!important;
+}
