@@ -60,12 +60,11 @@ function setTopMallTitle(name){
  title.textContent=productInfo?"NOVAAI":(name||"NOVAAI");
  if(suffix)suffix.hidden=productInfo?false:!!name;
  if(tagline)tagline.hidden=productInfo?false:!!name;
- const destinationSearch=$("#destinationHeaderSearch");
- if(destinationSearch)destinationSearch.hidden=document.body.classList.contains("global-products-open")||productInfo;
+
  if(back){back.hidden=!name;back.setAttribute("aria-label",productInfo?"Back to products":"Back to malls");back.onclick=()=>{if(document.body.classList.contains("global-products-open")&&document.body.classList.contains("mall-product-information-open"))showAllProducts();else showMallListing();};}
 }
 function restoreMallDetailPage(){const detail=document.getElementById("mallDetailPage"),home=document.getElementById("mallDetailHome");if(detail&&home&&home.parentNode&&detail.parentNode!==home.parentNode)home.parentNode.insertBefore(detail,home.nextSibling);if(detail){detail.hidden=true;detail.style.removeProperty("display");detail.style.removeProperty("position");detail.style.removeProperty("inset");detail.style.removeProperty("z-index");detail.style.removeProperty("height");detail.style.removeProperty("width");detail.style.removeProperty("overflow-y");}}
-function showMallListing(){restoreMallDetailPage();restoreGlobalAdBoard();
+function showMallListing(){moveMallSearchToHeader();restoreMallDetailPage();restoreGlobalAdBoard();
  document.body.classList.remove("mall-destination-open","global-products-open","mall-product-information-open");
  document.body.classList.add("global-malls-open");
  setTopMallTitle("");
@@ -76,10 +75,13 @@ function showMallListing(){restoreMallDetailPage();restoreGlobalAdBoard();
  $("#sellerArea").hidden=true;
  window.scrollTo({top:0,behavior:"smooth"});
 }
+function moveMallSearchToHeader(){const field=document.getElementById("mallSearch"),group=document.querySelector("#mallApp .brand-search-group");if(field&&group&&field.parentNode!==group)group.appendChild(field);}
+function restoreMallSearchToDirectory(){const field=document.getElementById("mallSearch"),home=document.getElementById("mallSearchHome");if(field&&home&&home.parentNode)home.parentNode.insertBefore(field,home.nextSibling);}
 function moveGlobalAdBoardToMalls(){const board=document.getElementById("globalAdBoardSection"),mount=document.getElementById("mallsAdBoardMount");if(board&&mount)mount.appendChild(board);}
  function moveGlobalAdBoardToProducts(){const board=document.getElementById("globalAdBoardSection"),mount=document.getElementById("productsAdBoardMount");if(board&&mount)mount.appendChild(board);}
 function restoreGlobalAdBoard(){const board=document.getElementById("globalAdBoardSection"),home=document.getElementById("globalAdBoardHome");if(board&&home&&home.parentNode)home.parentNode.insertBefore(board,home.nextSibling);}
 async function showAllProducts(){
+ restoreMallSearchToDirectory();
  restoreMallDetailPage();
  document.body.classList.add("global-products-open");
  document.body.classList.remove("global-malls-open","mall-destination-open","mall-product-information-open");
@@ -356,7 +358,7 @@ async function openMallProduct(product,store){
 window.openMallProduct=openMallProduct;
 
 function showSeller(){if(!document.body.classList.contains("seller-standalone")){window.location.href="seller.html";return;}document.body.classList.remove("global-malls-open");$("#malls").hidden=true;$("#mallDetailPage").hidden=true;$("#allProductsPage").hidden=true;$("#sellerArea").hidden=false;refreshAuth();}
-function showMalls(){ restoreMallDetailPage();moveGlobalAdBoardToMalls();document.body.classList.remove("mall-product-information-open","mall-destination-open","global-products-open");document.body.classList.add("global-malls-open");setTopMallTitle("");setFooterAdPlacement("footer1");$("#sellerArea").hidden=true;$("#mallDetailPage").hidden=true;$("#allProductsPage").hidden=true;$("#malls").hidden=false;window.scrollTo(0,0);}
+function showMalls(){ restoreMallDetailPage();moveMallSearchToHeader();moveGlobalAdBoardToMalls();document.body.classList.remove("mall-product-information-open","mall-destination-open","global-products-open");document.body.classList.add("global-malls-open");setTopMallTitle("");setFooterAdPlacement("footer1");$("#sellerArea").hidden=true;$("#mallDetailPage").hidden=true;$("#allProductsPage").hidden=true;$("#malls").hidden=false;window.scrollTo(0,0);}
 function setAuthMode(mode){authMode=mode==="signup"?"signup":"login";const signup=authMode==="signup";const form=$("#sellerAuthForm");if(form)form.dataset.authMode=authMode;$("#showLogin").classList.toggle("active",!signup);$("#showSignup").classList.toggle("active",signup);$("#showLogin").setAttribute("aria-pressed",String(!signup));$("#showSignup").setAttribute("aria-pressed",String(signup));$("#displayNameField").hidden=!signup;$("#sellerEmail").name=signup?"email":"username";$("#sellerEmail").autocomplete=signup?"email":"username";$("#sellerPassword").name=signup?"new-password":"password";$("#sellerPassword").autocomplete=signup?"new-password":"current-password";$("#sellerAuthSubmit").textContent=signup?"Create seller account":"Sign in";setFeedback("sellerAuthFeedback","");}
 async function refreshAuth(){
  if(!db){$("#sellerAuthCard").hidden=false;$("#sellerDashboard").hidden=true;setFeedback("sellerAuthFeedback","Seller services are reconnecting. Please refresh and try again.",true);return}
@@ -547,22 +549,7 @@ async function uploadAsset(file){
  if(error)throw error;
  return db.storage.from("mall-store-assets").getPublicUrl(path).data.publicUrl;
 }
-$("#mallSearch")?.addEventListener("input",()=>renderMalls(search.value.trim()));
-// The standalone seller portal does not render the mall nearby-search controls.
-// Guard those optional elements so their absence cannot stop seller auth setup.
-const destinationHeaderSearchInput=$("#destinationHeaderSearchInput");
-destinationHeaderSearchInput?.addEventListener("input",()=>{
- const term=destinationHeaderSearchInput.value;
- const directorySearch=$("#mallSearch");
- if(directorySearch){directorySearch.value=term;renderMalls(term.trim());}
-});
-destinationHeaderSearchInput?.addEventListener("keydown",event=>{
- if(event.key!=="Enter")return;
- event.preventDefault();
- showMalls();
- const directorySearch=$("#mallSearch");
- if(directorySearch){directorySearch.value=destinationHeaderSearchInput.value;renderMalls(directorySearch.value.trim());}
-});
+$("#mallSearch")?.addEventListener("input",event=>renderMalls(event.currentTarget.value.trim()));
 const nearbyToggle=$("#mallNearbyToggle"),nearbyPanel=$("#mallNearbyPanel"),nearbyCity=$("#mallNearbyCity"),nearbyProvince=$("#mallNearbyProvince"),nearbySearch=$("#mallNearbySearch"),nearbyClear=$("#mallNearbyClear"),nearbyStatus=$("#mallNearbyStatus");
 nearbyToggle?.addEventListener("click",()=>{const open=nearbyPanel.hidden;nearbyPanel.hidden=!open;nearbyToggle.setAttribute("aria-expanded",String(open));if(open)nearbyCity.focus()});
 nearbySearch?.addEventListener("click",()=>{const city=normalizeNearbyPlace(nearbyCity.value),province=normalizeNearbyPlace(nearbyProvince.value);if(!city){nearbyStatus.textContent="Enter a town or city first. Nearby search needs a city to match mall destinations.";return}activeNearbySearch={city,province};renderMalls(search.value.trim());const matches=malls.filter(m=>(normalizeNearbyPlace(m.city)===city||(m.communities||[]).some(name=>normalizeNearbyPlace(name)===city))&&(!province||normalizeNearbyPlace(m.province)===province));const count=matches.length;nearbyStatus.textContent=count?matches.map(m=>m.name).join(", ")+" serves your area.":"No mall destination currently serves that area. Try another town or city.";});
