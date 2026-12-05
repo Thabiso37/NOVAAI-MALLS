@@ -2824,6 +2824,3 @@ body.mall-product-information-open>#mallDetailPage .market-style-store>*:not(.ma
  body.mall-product-information-open>#mallDetailPage{padding-left:0!important;padding-right:0!important}
 }
 
-/* Keep the product-information view free of the previous product back/title control. */
-body.mall-product-information-open #mallHeaderBack{display:none!important;visibility:hidden!important;pointer-events:none!important}
-body.mall-product-information-open #mallBrandName{font-size:inherit!important}
