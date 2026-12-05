@@ -213,7 +213,7 @@ function renderHistory(transactions,getMemberName,groupMembers=[]){
   }).join("");
   const grand=monthTotals.reduce((s,n)=>s+n,0);
   return '<section class="stokvel-year-book"><h3 class="stokvel-book-year-title">▤ '+year+' Contribution Book</h3><div class="stokvel-book-scroll" role="region" aria-label="'+year+' monthly stokvel ledger" tabindex="0"><table class="stokvel-book-table"><thead><tr><th class="stokvel-book-member">MEMBER</th>'+monthNames.map(m=>'<th>'+m+'<small>'+year+'</small></th>').join("")+'<th>TOTAL</th></tr></thead><tbody>'+rows+'<tr class="stokvel-book-month-total"><th scope="row" class="stokvel-book-member">MONTHLY TOTAL</th>'+monthTotals.map(n=>'<td>'+money(n)+'</td>').join("")+'<td>'+money(grand)+'</td></tr></tbody></table></div></section>';
- }).join("")+'<p class="stokvel-muted">Each row is a member. Each column is a month. Swipe sideways to see all 12 months. Green amounts are contributions; orange amounts are payouts.</p>';
+ }).join("");
 }
 
 function showStokvelSection(id){document.querySelectorAll(".stokvel-section-page").forEach(p=>p.classList.add("stokvel-hidden"));$("stokvelHome").classList.toggle("stokvel-hidden",!!id);if(id)$(id).classList.remove("stokvel-hidden");}
