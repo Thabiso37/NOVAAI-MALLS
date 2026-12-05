@@ -1,4 +1,4 @@
-const CACHE_NAME="novaai-malls-shell-v43";
+const CACHE_NAME="novaai-malls-shell-v44";
 const APP_SHELL=[
  "./","./index.html","./jobs.html","./offer-services.html","./seller.html",
  "./styles.css","./manifest.webmanifest","./assets/app-icon.svg","./assets/favicon.svg"
