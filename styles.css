@@ -2558,3 +2558,44 @@ body:has(#allProductsPage:not([hidden])) .all-products-topbar-brand{display:flex
  .all-products-topbar-name{font-size:16px}
  .all-products-sale-banner{min-height:142px;margin-bottom:18px}
 }
+
+
+/* Final reference alignment: use the page state set by app.js, not :has(). */
+body.global-products-open .topbar{height:70px;min-height:70px;padding:8px 16px;background:#071a35;border:0;box-shadow:0 3px 16px #06172b22}
+body.global-products-open .topbar>.brand,
+body.global-products-open .topbar>#mainNav,
+body.global-products-open .topbar>.nav-cta,
+body.global-products-open #mallHeaderBack{display:none!important}
+body.global-products-open .all-products-topbar-brand{display:flex!important;align-items:center;gap:10px;width:100%;color:#fff;font:800 17px Manrope,Arial,sans-serif;letter-spacing:.025em}
+body.global-products-open .all-products-topbar-logo{width:48px;height:48px;flex:0 0 48px;border-radius:15px;background:linear-gradient(145deg,#20baff,#0872e8);font-size:34px}
+body.global-products-open .all-products-topbar-actions{margin-left:auto;gap:18px}
+body.global-products-open .all-products-page{padding-top:0!important;background:#f4f7fb!important}
+body.global-products-open .all-products-wrap{padding:12px 16px 0}
+body.global-products-open .all-products-search{min-height:50px;margin:0 0 14px;border-radius:11px;padding:0 15px}
+body.global-products-open .all-products-search input{font-size:14px}
+body.global-products-open .all-products-sale-banner{min-height:154px;margin:0 0 19px;border-radius:12px;background:radial-gradient(circle at 14% 18%,#ffdb6c 0 3px,transparent 4px),radial-gradient(circle at 85% 72%,#ffdb6c 0 4px,transparent 5px),radial-gradient(ellipse at 50% 0%,#3289c6 0%,transparent 57%),linear-gradient(120deg,#061b3b 0%,#124d84 48%,#071b3a 100%);box-shadow:0 7px 20px #10284b25}
+body.global-products-open .all-products-sale-banner:before{width:205px;height:205px;left:calc(50% - 103px);top:-47px;border:3px dashed #ffdc63;box-shadow:0 0 0 9px #ffffff0b}
+body.global-products-open .all-products-sale-banner:after{width:260px;height:260px;right:calc(50% - 130px);bottom:-184px;border:2px solid #6be3f088}
+body.global-products-open .sale-banner-art{z-index:1;transform:rotate(-3deg);filter:drop-shadow(0 4px 2px #06152c88)}
+body.global-products-open .sale-banner-pretitle{margin-bottom:3px;color:#c9edff;font:800 8px Manrope,sans-serif;letter-spacing:.16em}
+body.global-products-open .sale-banner-art strong{font-size:clamp(24px,6vw,35px);letter-spacing:.03em}
+body.global-products-open .sale-banner-art>b{font-size:clamp(42px,11vw,60px);color:#ffd84f;-webkit-text-stroke:1.5px #fff;text-shadow:3px 4px 0 #d83b8e}
+body.global-products-open .sale-banner-art small{margin-top:5px;background:#ed438f;font-size:11px}
+body.global-products-open .sale-banner-kicker,body.global-products-open .sale-banner-limited{z-index:2;top:11px;font-size:8px}
+body.global-products-open .sale-banner-kicker{left:11px;background:#fff}
+body.global-products-open .sale-banner-limited{right:11px;background:#ffd84f}
+body.global-products-open .sale-banner-ribbon{position:absolute;z-index:2;right:-29px;bottom:17px;padding:5px 30px;transform:rotate(-28deg);background:#e84491;color:#fff;font:900 7px Manrope,sans-serif;letter-spacing:.12em;box-shadow:0 3px 8px #06152b55}
+body.global-products-open .sale-banner-confetti-three{position:absolute;left:25%;top:32px;color:#ffdb58;font-size:23px}
+body.global-products-open .malls-bottom-nav{left:12px;right:12px;bottom:10px;width:auto!important;max-width:680px;margin:0 auto;min-height:66px;border:1px solid #e4eaf2;border-radius:27px;background:rgba(255,255,255,.98);box-shadow:0 8px 28px #10284b20;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));backdrop-filter:blur(14px)}
+body.global-products-open .malls-nav-item{flex-direction:column;gap:3px;min-height:54px;padding:5px 2px;border-radius:17px;color:#526174}
+body.global-products-open .malls-nav-item svg{width:21px;height:21px;flex:0 0 21px}
+body.global-products-open .malls-nav-label{font-size:9px;font-weight:700;line-height:1.1;white-space:nowrap}
+body.global-products-open #allProductsNavButton.active{background:#071a35;color:#fff;box-shadow:0 4px 12px #071a3530}
+@media(max-width:600px){
+ body.global-products-open .topbar{height:66px;min-height:66px;padding:7px 14px}
+ body.global-products-open .all-products-topbar-logo{width:45px;height:45px;flex-basis:45px}
+ body.global-products-open .all-products-topbar-name{font-size:15px}
+ body.global-products-open .all-products-wrap{padding:11px 14px 0}
+ body.global-products-open .all-products-sale-banner{min-height:146px}
+ body.global-products-open .malls-bottom-nav{left:10px;right:10px;bottom:8px}
+}
