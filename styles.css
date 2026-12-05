@@ -2833,5 +2833,7 @@ body.mall-product-information-open #mallApp>.topbar{position:fixed;top:0;left:0;
 body.mall-product-information-open>#mallDetailPage{padding-top:78px;box-sizing:border-box;}
 @media(max-width:600px){body.mall-product-information-open #mallApp>.topbar{padding-left:12px;padding-right:12px;}body.mall-product-information-open>#mallDetailPage{padding-top:72px;}}
 
-/* Destination search belongs on All Products and product information, not the Malls directory. */
-body.global-malls-open #destinationHeaderSearch{display:none!important}
+/* Keep destination search beside the NOVAAI MALLS brand on the directory header. */
+body.global-malls-open .topbar{justify-content:flex-start;gap:clamp(10px,2vw,24px)}
+body.global-malls-open #destinationHeaderSearch{display:flex;flex:0 1 360px;width:min(36vw,360px);margin:0 0 0 4px}
+@media(max-width:600px){body.global-malls-open .topbar{gap:9px;padding-left:10px;padding-right:10px}body.global-malls-open #destinationHeaderSearch{flex:1 1 auto;width:auto;min-width:0;max-width:190px;height:35px;margin:0}body.global-malls-open #destinationHeaderSearch kbd{display:none}body.global-malls-open .topbar .brand{gap:7px;font-size:14px}body.global-malls-open .topbar .brand-mark{width:34px;height:34px;font-size:22px}body.global-malls-open .brand-wordmark small{letter-spacing:.12em;font-size:6px}}
