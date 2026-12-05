@@ -272,6 +272,7 @@ async function openMallProduct(product,store){
   }
  }
  document.body.classList.add("mall-product-information-open");
+ setTopMallTitle("All Products");
  setFooterAdPlacement("none");
  $("#allProductsPage").hidden=true;$("#mallDetailPage").hidden=false;
  const phone=String(store.phone_number||"").trim(),whatsapp=String(store.whatsapp_number||"").trim();
