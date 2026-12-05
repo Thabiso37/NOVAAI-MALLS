@@ -2865,3 +2865,11 @@ body.global-malls-open .brand-search-group>#destinationHeaderSearch{display:flex
  body.global-malls-open #destinationHeaderSearch input{font-size:10px!important}
  body.global-malls-open #destinationHeaderSearch kbd{display:none!important}
 }
+
+/* Use the original Malls directory search in the top header; keep it below the board on Products. */
+body.global-malls-open #mallApp .brand-search-group>.searchbox{display:flex!important;flex:1 1 220px!important;width:auto!important;max-width:360px!important;min-width:100px!important;height:38px!important;margin:0!important;padding:0 9px!important;border:1px solid #244b78!important;border-radius:10px!important;background:#071a35!important;color:#fff!important;gap:7px!important}
+body.global-malls-open #mallApp .brand-search-group>.searchbox>span{color:#42c9ff!important;font-size:22px!important}
+body.global-malls-open #mallApp .brand-search-group>.searchbox input{min-width:0!important;flex:1!important;background:transparent!important;color:#fff!important;font-size:12px!important}
+body.global-malls-open #mallApp .brand-search-group>.searchbox input::placeholder{color:#a9c5df!important;opacity:1!important}
+body.global-malls-open #mallApp .brand-search-group>.searchbox kbd{padding:4px 6px!important;border-radius:6px!important;background:#0d5ca0!important;color:#fff!important;font-size:8px!important}
+@media(max-width:600px){body.global-malls-open #mallApp .brand-search-group>.searchbox{height:35px!important;min-width:0!important;max-width:none!important;padding:0 6px!important;gap:4px!important}body.global-malls-open #mallApp .brand-search-group>.searchbox input{font-size:10px!important}body.global-malls-open #mallApp .brand-search-group>.searchbox kbd{display:none!important}}
