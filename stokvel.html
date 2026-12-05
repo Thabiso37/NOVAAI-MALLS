@@ -133,6 +133,28 @@ body.stokvel-group-book-open .stokvel-hero,body.stokvel-group-book-open #stokvel
 .stokvel-account-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .stokvel-add-member-shortcut{min-height:46px;padding:11px 18px;border:1px solid rgba(75,220,255,.55);background:linear-gradient(135deg,rgba(12,115,155,.95),rgba(26,66,135,.95));box-shadow:0 0 18px rgba(28,190,255,.16);border-radius:13px;color:#fff;font-weight:800}
 @media(max-width:520px){.stokvel-account-toolbar{align-items:stretch}.stokvel-account-toolbar>div:first-child{width:100%}.stokvel-account-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}.stokvel-account-actions button{width:100%;white-space:nowrap}}
+
+/* Mobile width containment: keep the page inside the viewport and scroll only the ledger */
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+.stokvel-shell,.stokvel-section-page,.stokvel-section-page>.stokvel-card,#historyPageBook,.stokvel-year-book{width:100%;max-width:100%;min-width:0}
+.stokvel-section-page>.stokvel-card{overflow:hidden}
+.stokvel-year-book{margin:14px 0;padding:10px;overflow:hidden}
+.stokvel-book-scroll{display:block;width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+.stokvel-book-table{width:max-content;min-width:0;table-layout:auto}
+.stokvel-book-table th,.stokvel-book-table td{white-space:nowrap}
+.stokvel-book-table .stokvel-book-member{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:520px){
+ .stokvel-shell{padding-left:10px;padding-right:10px}
+ .stokvel-section-page>.stokvel-card{padding:12px}
+ .stokvel-year-book{padding:8px;margin:10px 0}
+ .stokvel-book-table th,.stokvel-book-table td{min-width:82px;padding:9px 7px;font-size:11px}
+ .stokvel-book-table .stokvel-book-member{min-width:104px;width:104px}
+ .stokvel-book-table .stokvel-book-entry{padding:7px}
+ .stokvel-book-table .stokvel-book-entry strong{font-size:12px}
+ .stokvel-book-table .stokvel-book-entry small{font-size:9px}
+}
+
 </style></head>
 <body><main class="stokvel-shell">
 <div class="stokvel-top"><a class="stokvel-brand" href="./">NOVA<span>AI</span> MALLS</a><a class="stokvel-back" href="./">← Back to Malls</a></div>
