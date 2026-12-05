@@ -2755,3 +2755,37 @@ body.mall-product-information-open #allProductsPage{display:none!important;visib
 
 body.mall-product-information-open>#mallDetailPage{background:#f5f8fc!important;}
 body.mall-product-information-open .topbar{position:sticky!important;top:0!important;z-index:10060!important;}
+
+
+/* Product information: full-width plain page with no side gutters or white rails. */
+body.mall-product-information-open>#mallDetailPage{
+ box-sizing:border-box!important;
+ width:100vw!important;max-width:none!important;
+ margin:0!important;padding:0 0 calc(24px + env(safe-area-inset-bottom,0px))!important;
+ background:#f5f8fc!important;
+}
+body.mall-product-information-open>#mallDetailPage #mallDetailContent{
+ box-sizing:border-box!important;width:100%!important;max-width:none!important;
+ min-height:100vh!important;margin:0!important;padding:0!important;
+}
+body.mall-product-information-open>#mallDetailPage .mall-product-detail{
+ box-sizing:border-box!important;width:100%!important;max-width:none!important;
+ margin:0!important;padding:0 0 24px!important;
+}
+body.mall-product-information-open>#mallDetailPage .mall-product-detail-photo{
+ width:100%!important;max-width:none!important;margin:0!important;
+ border-radius:0!important;
+}
+body.mall-product-information-open>#mallDetailPage .mall-product-detail-content{
+ box-sizing:border-box!important;width:100%!important;max-width:none!important;
+ margin:0!important;padding:18px 16px 24px!important;
+}
+body.mall-product-information-open>#mallDetailPage .mall-product-description,
+body.mall-product-information-open>#mallDetailPage .mall-product-seller,
+body.mall-product-information-open>#mallDetailPage .mall-clothing-sizes,
+body.mall-product-information-open>#mallDetailPage .mall-product-colors{
+ box-sizing:border-box!important;width:100%!important;max-width:none!important;
+}
+@media(min-width:700px){
+ body.mall-product-information-open>#mallDetailPage .mall-product-detail-content{padding:24px clamp(20px,4vw,56px) 32px!important}
+}
