@@ -2531,3 +2531,30 @@ body:has(#allProductsPage:not([hidden])) #allProductsNavButton.active{background
  .all-products-masthead{margin-left:-16px;margin-right:-16px;padding-left:28px}
  .all-products-sale-banner{min-height:176px}
 }
+
+
+/* Match the supplied NOVAAI MALLS mobile reference on All Products only. */
+.all-products-topbar-brand{display:none}
+body:has(#allProductsPage:not([hidden])) .topbar{display:flex;align-items:center;justify-content:space-between;min-height:70px;padding:9px 17px;background:#071a35}
+body:has(#allProductsPage:not([hidden])) .topbar>.brand,
+body:has(#allProductsPage:not([hidden])) .topbar>#mainNav,
+body:has(#allProductsPage:not([hidden])) .topbar>.nav-cta{display:none!important}
+body:has(#allProductsPage:not([hidden])) .all-products-topbar-brand{display:flex;align-items:center;gap:10px;width:100%;color:#fff;font:800 18px Manrope,Arial,sans-serif;letter-spacing:.02em}
+.all-products-topbar-logo{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#20baff,#0872e8);font-size:34px;font-weight:900;box-shadow:0 4px 14px #0872e855}
+.all-products-topbar-name b{color:#a9dfff}
+.all-products-topbar-actions{display:flex;align-items:center;gap:17px;margin-left:auto}
+.topbar-action-icon{display:grid;place-items:center;width:34px;height:34px;color:#fff}
+.topbar-action-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.all-products-sale-banner{min-height:148px;background:radial-gradient(circle at 50% 5%,#ffcf4b 0 7%,transparent 8%),radial-gradient(circle at 20% 80%,#e83f91 0 2%,transparent 3%),radial-gradient(circle at 82% 24%,#42d8ee 0 3%,transparent 4%),linear-gradient(120deg,#08234b 0%,#135f9d 45%,#0b2450 100%);border:0;border-radius:13px}
+.all-products-sale-banner:before{width:190px;height:190px;left:calc(50% - 95px);top:-28px;border:3px dashed #ffd34f;border-radius:50%;transform:none}
+.all-products-sale-banner:after{width:220px;height:220px;right:calc(50% - 110px);bottom:-120px;border:2px solid #49d7ed88;transform:none}
+.sale-banner-art{transform:rotate(-3deg);filter:drop-shadow(0 4px 2px #06152c88)}
+.sale-banner-art strong{font-size:clamp(23px,6vw,34px);letter-spacing:.03em}
+.sale-banner-art>b{font-size:clamp(39px,10vw,57px);color:#ffd84f;-webkit-text-stroke:1.5px #fff;text-shadow:3px 4px 0 #d83b8e}
+.sale-banner-art small{background:#ed438f;font-size:11px}
+@media(max-width:600px){
+ body:has(#allProductsPage:not([hidden])) .topbar{min-height:68px;padding:8px 14px}
+ .all-products-topbar-logo{width:46px;height:46px;flex-basis:46px}
+ .all-products-topbar-name{font-size:16px}
+ .all-products-sale-banner{min-height:142px;margin-bottom:18px}
+}
