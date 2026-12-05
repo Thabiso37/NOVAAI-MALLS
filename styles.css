@@ -2602,3 +2602,11 @@ body.mall-destination-open .malls-bottom-nav{display:none!important;}
   linear-gradient(145deg,#030916,#07152b 55%,#061027)!important}
  #allProductsPage:before{background-size:28px 28px}
 }
+
+
+/* Hard override: keep the 2090 screen background visible across the full Products view. */
+body.global-products-open{background:#030916!important;background-image:radial-gradient(ellipse at 12% 8%,rgba(0,196,255,.20),transparent 34%),radial-gradient(ellipse at 88% 28%,rgba(42,91,255,.22),transparent 38%),linear-gradient(145deg,#030916 0%,#07152b 48%,#061027 100%)!important;background-attachment:fixed!important}
+body.global-products-open #allProductsPage{display:block!important;position:relative!important;isolation:isolate!important;min-height:100vh!important;background:transparent!important;color:#eaf5ff!important}
+body.global-products-open #allProductsPage .all-products-wrap{position:relative!important;z-index:1!important;min-height:100vh!important;background:transparent!important}
+body.global-products-open #allProductsPage:before{content:""!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;opacity:.32!important;background-image:linear-gradient(rgba(76,180,255,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(76,180,255,.11) 1px,transparent 1px)!important;background-size:34px 34px!important}
+body.global-products-open #allProductsPage:after{content:""!important;position:absolute!important;top:0!important;left:0!important;right:0!important;height:2px!important;z-index:1!important;pointer-events:none!important;background:linear-gradient(90deg,transparent,#19d8ff,#477dff,#19d8ff,transparent)!important;box-shadow:0 0 22px #16cfff88!important}
