@@ -2642,3 +2642,35 @@ body.global-products-open .topbar>.brand{display:none!important}
  .mega-sale-deco{font-size:23px}
  .mega-sale-ribbon{bottom:10px;right:-34px;font-size:7px}
 }
+
+
+/* Exact compact NOVAAI header and framed Mega Fest banner from supplied reference. */
+body.global-products-open .topbar{display:block!important;height:auto!important;min-height:0!important;padding:14px 16px 16px!important;background:#0f1e3a!important;border:0!important;box-shadow:none!important}
+body.global-products-open .topbar>.brand,body.global-products-open .topbar>#mainNav,body.global-products-open .topbar>.nav-cta,body.global-products-open #mallHeaderBack{display:none!important}
+body.global-products-open .all-products-topbar-brand{display:block!important;width:100%;color:#fff}
+body.global-products-open .all-products-brand-row{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:13px}
+body.global-products-open .all-products-brand-copy{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
+body.global-products-open .all-products-welcome{margin-bottom:5px;color:#cbd5e1;font:600 8.5px Manrope,Arial,sans-serif;letter-spacing:.14em}
+body.global-products-open .all-products-topbar-name{font:800 19px/1 Manrope,Arial,sans-serif;letter-spacing:-.035em;color:#fff}
+body.global-products-open .all-products-topbar-subname{margin-top:4px;color:#e2e8f0;font:700 11px/1 Manrope,Arial,sans-serif;letter-spacing:.18em}
+body.global-products-open .all-products-topbar-actions{display:flex;align-items:center;gap:10px;margin:0;padding-top:2px}
+body.global-products-open .topbar-action-icon{width:31px;height:31px;padding:5px;border-radius:50%;color:#fff}
+body.global-products-open .topbar-action-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.global-products-open .all-products-search-in-header{position:relative;display:flex!important;align-items:center;min-height:38px;margin:0!important;padding:0 13px!important;border:0!important;border-radius:12px!important;background:#eceff3!important;color:#64748b}
+body.global-products-open .all-products-search-in-header>span{font-size:0}
+body.global-products-open .all-products-search-in-header>span:before{content:"";display:block;width:14px;height:14px;border:2px solid #64748b;border-radius:50%;box-sizing:border-box}
+body.global-products-open .all-products-search-in-header>span:after{content:"";position:absolute;left:26px;top:22px;width:6px;height:2px;transform:rotate(45deg);background:#64748b}
+body.global-products-open .all-products-search-in-header input{width:100%;min-width:0;padding:9px 8px!important;background:transparent!important;color:#0f172a!important;font:400 13px Manrope,Arial,sans-serif}
+body.global-products-open .all-products-search-in-header input::placeholder{color:#64748b;opacity:1}
+body.global-products-open .all-products-page{padding-top:0!important;background:#fff!important}
+body.global-products-open .all-products-wrap{padding:0 14px!important}
+body.global-products-open .all-products-sale-banner{position:relative;display:flex;align-items:center;justify-content:center;min-height:96px!important;height:96px;margin:0 0 12px!important;padding:0 10px!important;overflow:hidden;border:2px solid #0f1e3a!important;border-radius:12px!important;background:#f8fafc!important;box-shadow:none!important}
+body.global-products-open .all-products-sale-banner:before,body.global-products-open .all-products-sale-banner:after{display:none!important}
+body.global-products-open .sale-banner-kicker,body.global-products-open .sale-banner-limited{position:absolute;top:0;z-index:2;padding:4px 9px!important;border-radius:0 0 7px 0!important;background:#0f1e3a!important;color:#fff!important;font:700 9px Manrope,Arial,sans-serif!important;letter-spacing:.08em}
+body.global-products-open .sale-banner-kicker{left:0!important}
+body.global-products-open .sale-banner-limited{right:0!important;border-radius:0 0 0 7px!important}
+body.global-products-open .sale-banner-art{display:flex;flex-direction:column;align-items:center;gap:0;transform:none!important;filter:none!important;text-shadow:none!important}
+body.global-products-open .sale-banner-art strong{color:#0f1e3a!important;font:900 11px/1 Manrope,Arial,sans-serif!important;letter-spacing:.12em!important;text-shadow:none!important}
+body.global-products-open .sale-banner-art>b{margin-top:2px;color:#f5a900!important;font:1000 27px/.95 Manrope,Arial,sans-serif!important;letter-spacing:-.02em!important;-webkit-text-stroke:0!important;text-shadow:none!important}
+body.global-products-open .sale-banner-art small{margin-top:4px!important;padding:3px 9px!important;border-radius:999px!important;background:#e11d48!important;color:#fff!important;font:800 9px/1 Manrope,Arial,sans-serif!important;letter-spacing:.08em!important}
+@media(max-width:600px){body.global-products-open .topbar{padding:14px 16px 16px!important}body.global-products-open .all-products-wrap{padding:0 14px!important}}
