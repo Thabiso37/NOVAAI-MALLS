@@ -2639,3 +2639,68 @@ body.global-products-open .topbar .brand-mark{
  background:linear-gradient(135deg,#08cfff,#315cff)!important;
  color:#03101f!important;
 }
+
+
+/* NOVAAI MALLS directory — same immersive 2090 screen atmosphere as Products. */
+body.global-malls-open,
+body.global-malls-open #mallApp,
+body.global-malls-open #mallApp>main,
+body.global-malls-open #malls{
+ background-color:#030916!important;
+ background-image:
+  radial-gradient(ellipse at 12% 8%,rgba(0,196,255,.18),transparent 34%),
+  radial-gradient(ellipse at 88% 28%,rgba(42,91,255,.19),transparent 38%),
+  linear-gradient(145deg,#030916 0%,#07152b 48%,#061027 100%)!important;
+ background-attachment:fixed!important;
+ color:#eaf5ff!important;
+}
+body.global-malls-open #mallApp,
+body.global-malls-open #mallApp>main,
+body.global-malls-open #malls{min-height:100vh!important}
+body.global-malls-open #malls{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+body.global-malls-open #malls:before{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.34;
+ background-image:linear-gradient(rgba(76,180,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(76,180,255,.10) 1px,transparent 1px);
+ background-size:36px 36px;
+ mask-image:linear-gradient(to bottom,black,transparent 88%);
+}
+body.global-malls-open #malls:after{
+ content:"";position:absolute;z-index:0;top:0;left:0;right:0;height:2px;pointer-events:none;
+ background:linear-gradient(90deg,transparent,#19d8ff,#477dff,#19d8ff,transparent);
+ box-shadow:0 0 22px #16cfff88;
+}
+body.global-malls-open #malls .malls-directory-wrap{position:relative;z-index:1}
+body.global-malls-open .topbar{
+ background:rgba(3,9,22,.96)!important;
+ border-bottom:1px solid rgba(50,190,255,.28)!important;
+ box-shadow:0 8px 30px rgba(0,0,0,.28)!important;
+}
+body.global-malls-open .topbar .brand,
+body.global-malls-open .topbar nav a,
+body.global-malls-open .topbar .nav-cta,
+body.global-malls-open .topbar .nav-seller-button{color:#eaf5ff!important}
+body.global-malls-open .topbar .brand-mark{
+ background:linear-gradient(135deg,#08cfff,#315cff)!important;color:#03101f!important;
+}
+body.global-malls-open #malls .searchbox,
+body.global-malls-open #malls .mall-nearby-panel{
+ background:rgba(9,27,51,.90)!important;
+ border:1px solid rgba(66,190,255,.42)!important;
+ box-shadow:0 0 0 1px rgba(32,119,255,.08),0 10px 35px rgba(0,0,0,.24),0 0 22px rgba(0,177,255,.10)!important;
+ color:#eaf5ff!important;backdrop-filter:blur(14px)!important;
+}
+body.global-malls-open #malls .searchbox>span,
+body.global-malls-open #malls .mall-nearby-panel-head strong{color:#51dcff!important}
+body.global-malls-open #malls .searchbox input,
+body.global-malls-open #malls .mall-nearby-fields input,
+body.global-malls-open #malls .mall-nearby-fields select{
+ color:#f1f8ff!important;background:rgba(3,12,27,.82)!important;
+ border-color:rgba(66,190,255,.30)!important;
+}
+body.global-malls-open #malls .searchbox input::placeholder,
+body.global-malls-open #malls .mall-nearby-panel small,
+body.global-malls-open #malls #mallNearbyStatus{color:#91a9c6!important}
+body.global-malls-open #malls .result-count{color:#55dfff!important}
+@media(max-width:560px){
+ body.global-malls-open #malls:before{background-size:28px 28px}
+}
