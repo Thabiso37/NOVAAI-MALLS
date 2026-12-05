@@ -2827,3 +2827,8 @@ body.mall-product-information-open>#mallDetailPage .market-style-store>*:not(.ma
 
 /* Header destination search replaces the All Products title in the top bar. */
 .destination-header-search{display:flex;align-items:center;gap:8px;width:min(440px,48vw);height:40px;margin-top:5px;padding:0 10px;border:1px solid #244b78;border-radius:11px;background:#071a35;color:#fff;box-shadow:0 5px 18px #00152c55}.destination-header-search[hidden]{display:none!important}.destination-header-search>span{font-size:24px;line-height:1;color:#42c9ff}.destination-header-search input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:#fff;font:600 13px Manrope,Arial,sans-serif}.destination-header-search input::placeholder{color:#a9c5df;opacity:1}.destination-header-search kbd{padding:5px 8px;border-radius:7px;background:#0d5ca0;color:#fff;font:800 9px Manrope,Arial,sans-serif;letter-spacing:.08em}@media(max-width:600px){.topbar .brand-wordmark{min-width:0}.destination-header-search{width:min(52vw,260px);height:36px;gap:5px;padding:0 7px}.destination-header-search input{font-size:11px}.destination-header-search kbd{font-size:8px;padding:4px 5px}}
+
+/* Keep the shared destination search header above the full-screen product detail page. */
+body.mall-product-information-open #mallApp>.topbar{position:fixed;top:0;left:0;right:0;width:100%;z-index:10060;}
+body.mall-product-information-open>#mallDetailPage{padding-top:78px;box-sizing:border-box;}
+@media(max-width:600px){body.mall-product-information-open #mallApp>.topbar{padding-left:12px;padding-right:12px;}body.mall-product-information-open>#mallDetailPage{padding-top:72px;}}
