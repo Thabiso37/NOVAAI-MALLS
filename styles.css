@@ -2492,3 +2492,42 @@ body.mall-destination-open .malls-bottom-nav{display:none!important;}
  white-space:nowrap!important;
 }
 
+
+
+/* All Products landing header and Mega Fest promotional strip.
+   Deliberately scoped to the landing area; product-card styles are not changed. */
+.all-products-page{padding:0 0 104px!important;background:#f4f7fb!important}
+.all-products-page .all-products-wrap{max-width:1240px;padding:0 16px}
+.all-products-masthead{display:flex;align-items:center;gap:12px;min-height:76px;margin:0 -16px;padding:12px 22px;background:#071a35;color:#fff}
+.all-products-brand-mark{display:grid;place-items:center;width:54px;height:54px;flex:0 0 54px;border-radius:17px;background:linear-gradient(145deg,#22b8ff,#0874e8);box-shadow:0 5px 18px #0874e855;color:#fff;font:900 38px Manrope,sans-serif}
+.all-products-brand-name{font:800 19px Manrope,sans-serif;letter-spacing:.04em;color:#fff}
+.all-products-brand-name b{font-weight:900;color:#9bdcff}
+.all-products-page .all-products-search{box-sizing:border-box;width:100%;max-width:none;min-height:50px;margin:12px 0 14px;padding:0 15px;border-radius:12px;background:#fff;box-shadow:0 3px 12px #10284b0b}
+.all-products-page .all-products-search>span{font-size:23px}
+.all-products-page .all-products-search input{font-size:14px}
+.all-products-sale-banner{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;min-height:142px;margin:0 0 22px;padding:16px 14px;overflow:hidden;border:1px solid #d7e8fb;border-radius:15px;background:radial-gradient(ellipse at 50% 0%,#285f9d 0%,transparent 55%),linear-gradient(115deg,#071a35 0%,#123e72 48%,#071a35 100%);box-shadow:0 8px 22px #10284b20;color:#fff}
+.all-products-sale-banner:before,.all-products-sale-banner:after{position:absolute;z-index:-1;content:"";width:150px;height:150px;border:2px solid #49c7f6aa;border-radius:50%;transform:rotate(25deg)}
+.all-products-sale-banner:before{left:-70px;top:24px}
+.all-products-sale-banner:after{right:-70px;bottom:-70px}
+.sale-banner-kicker,.sale-banner-limited{position:absolute;top:12px;padding:5px 9px;border-radius:6px;background:#fff;color:#10284b;font:800 8px Manrope,sans-serif;letter-spacing:.08em}
+.sale-banner-kicker{left:12px}
+.sale-banner-limited{right:12px;background:#f7d35d}
+.sale-banner-art{display:flex;flex-direction:column;align-items:center;gap:0;transform:rotate(-2deg);text-shadow:0 3px 0 #071a35}
+.sale-banner-art strong{font:900 clamp(21px,5vw,32px)/1 Manrope,sans-serif;letter-spacing:.07em;color:#fff}
+.sale-banner-art>b{font:1000 clamp(34px,9vw,52px)/.98 Manrope,sans-serif;letter-spacing:.05em;color:#ffd34f;-webkit-text-stroke:1px #fff;text-shadow:2px 3px 0 #b7438d}
+.sale-banner-art small{margin-top:5px;padding:5px 12px;border-radius:5px;background:#e94d9b;color:#fff;font:900 10px Manrope,sans-serif;letter-spacing:.1em}
+.sale-banner-spark{position:absolute;margin:-12px 0 0 165px;color:#ffd34f;font-size:27px}
+.sale-banner-confetti{position:absolute;color:#51d6ef;font-size:27px}
+.sale-confetti-one{left:20%;bottom:19px}
+.sale-confetti-two{right:19%;top:35px;color:#f6d45b}
+.all-products-page .all-products-results-head{margin:0 0 14px}
+body:has(#allProductsPage:not([hidden])) .malls-bottom-nav{left:12px;right:12px;bottom:10px;width:auto!important;max-width:680px;margin:0 auto;border:1px solid #e4eaf2;border-radius:28px;background:rgba(255,255,255,.97);box-shadow:0 8px 28px #10284b20;padding:7px 9px calc(7px + env(safe-area-inset-bottom,0px))}
+body:has(#allProductsPage:not([hidden])) .malls-nav-item{flex-direction:column;gap:3px;min-height:56px;padding:5px 3px;border-radius:18px;color:#526174}
+body:has(#allProductsPage:not([hidden])) .malls-nav-item svg{width:22px;height:22px;flex:0 0 22px}
+body:has(#allProductsPage:not([hidden])) .malls-nav-label{font-size:10px;font-weight:700;white-space:nowrap}
+body:has(#allProductsPage:not([hidden])) #allProductsNavButton.active{background:#071a35;color:#fff;box-shadow:0 4px 12px #071a3530}
+@media(min-width:700px){
+ .all-products-page .all-products-wrap{padding-top:0}
+ .all-products-masthead{margin-left:-16px;margin-right:-16px;padding-left:28px}
+ .all-products-sale-banner{min-height:176px}
+}
