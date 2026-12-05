@@ -61,7 +61,7 @@ function setTopMallTitle(name){
  if(suffix)suffix.hidden=productInfo?false:!!name;
  if(tagline)tagline.hidden=productInfo?false:!!name;
  const destinationSearch=$("#destinationHeaderSearch");
- if(destinationSearch)destinationSearch.hidden=false;
+ if(destinationSearch)destinationSearch.hidden=document.body.classList.contains("global-products-open")||productInfo;
  if(back){back.hidden=!name;back.setAttribute("aria-label",productInfo?"Back to products":"Back to malls");back.onclick=()=>{if(document.body.classList.contains("global-products-open")&&document.body.classList.contains("mall-product-information-open"))showAllProducts();else showMallListing();};}
 }
 function restoreMallDetailPage(){const detail=document.getElementById("mallDetailPage"),home=document.getElementById("mallDetailHome");if(detail&&home&&home.parentNode&&detail.parentNode!==home.parentNode)home.parentNode.insertBefore(detail,home.nextSibling);if(detail){detail.hidden=true;detail.style.removeProperty("display");detail.style.removeProperty("position");detail.style.removeProperty("inset");detail.style.removeProperty("z-index");detail.style.removeProperty("height");detail.style.removeProperty("width");detail.style.removeProperty("overflow-y");}}
@@ -83,7 +83,7 @@ async function showAllProducts(){
  restoreMallDetailPage();
  document.body.classList.add("global-products-open");
  document.body.classList.remove("global-malls-open","mall-destination-open","mall-product-information-open");
- setTopMallTitle("All Products");moveGlobalAdBoardToProducts();setFooterAdPlacement("footer1");
+ setTopMallTitle("");moveGlobalAdBoardToProducts();setFooterAdPlacement("footer1");
  $("#malls").hidden=true;$("#mallDetailPage").hidden=true;$("#mallDetailPage").style.removeProperty("display");$("#sellerArea").hidden=true;$("#allProductsPage").hidden=false;$("#allProductsPage").style.removeProperty("display");
  window.scrollTo({top:0,left:0,behavior:"instant"});
  const page=$("#allProductsGrid");page.innerHTML='<p class="directory-loading">Loading approved products from all malls…</p>';
