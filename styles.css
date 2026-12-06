@@ -2915,3 +2915,28 @@ body.global-products-open #mallApp .brand-search-group>.all-products-search inpu
 body.global-products-open #mallApp .brand-search-group>.all-products-search input::placeholder{color:#71839a!important;opacity:1!important}
 @media(max-width:600px){body.global-products-open #mallApp .brand-search-group>.all-products-search{height:37px!important;min-height:37px!important;min-width:0!important;max-width:none!important;padding:0 8px!important;gap:5px!important;border-radius:12px!important}body.global-products-open #mallApp .brand-search-group>.all-products-search input{font-size:10px!important}}
 body.global-products-open #mallApp .brand-search-group>#mallSearch{display:none!important}
+
+
+/* 2029 tech palette for the Products header: electric yellow search, deep-navy NOVAAI MALLS branding. */
+body.global-products-open #mallApp .brand-search-group>.all-products-search{
+  background:linear-gradient(135deg,#fff45a 0%,#ffd21a 52%,#ffbd08 100%)!important;
+  border:1px solid #e6a900!important;
+  box-shadow:0 0 0 2px #ffd21a33,0 5px 18px #071a3526,inset 0 1px 0 #fff9a8!important;
+}
+body.global-products-open #mallApp .brand-search-group>.all-products-search>span,
+body.global-products-open #mallApp .brand-search-group>.all-products-search input{
+  color:#061b3a!important;
+}
+body.global-products-open #mallApp .brand-search-group>.all-products-search input::placeholder{
+  color:#263b58!important;opacity:1!important;
+}
+body.global-products-open #mallApp .brand-search-group>.brand .brand-wordmark,
+body.global-products-open #mallApp .brand-search-group>.brand .brand-wordmark small{
+  color:#061b3a!important;
+}
+body.global-products-open #mallApp .brand-search-group>.brand .brand-mark{
+  background:linear-gradient(145deg,#071a35,#123d68)!important;
+  color:#ffe33b!important;
+  border:1px solid #ffd21a!important;
+  box-shadow:0 0 14px #ffd21a55!important;
+}
