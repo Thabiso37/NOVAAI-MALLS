@@ -2940,3 +2940,21 @@ body.global-products-open #mallApp .brand-search-group>.brand .brand-mark{
   border:1px solid #ffd21a!important;
   box-shadow:0 0 14px #ffd21a55!important;
 }
+
+
+/* Apply the 2029 yellow-tech and deep-navy identity to the Malls directory header too. */
+body.global-malls-open #mallApp .brand-search-group>.searchbox{
+  background:linear-gradient(135deg,#fff45a 0%,#ffd21a 52%,#ffbd08 100%)!important;
+  border:1px solid #e6a900!important;
+  box-shadow:0 0 0 2px #ffd21a33,0 5px 18px #071a3526,inset 0 1px 0 #fff9a8!important;
+}
+body.global-malls-open #mallApp .brand-search-group>.searchbox>span,
+body.global-malls-open #mallApp .brand-search-group>.searchbox input{color:#061b3a!important}
+body.global-malls-open #mallApp .brand-search-group>.searchbox input::placeholder{color:#263b58!important;opacity:1!important}
+body.global-malls-open #mallApp .brand-search-group>.brand .brand-wordmark,
+body.global-malls-open #mallApp .brand-search-group>.brand .brand-wordmark small{color:#061b3a!important}
+body.global-malls-open #mallApp .brand-search-group>.brand .brand-mark{
+  background:linear-gradient(145deg,#071a35,#123d68)!important;
+  color:#ffe33b!important;border:1px solid #ffd21a!important;
+  box-shadow:0 0 14px #ffd21a55!important;
+}
