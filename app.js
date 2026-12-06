@@ -85,7 +85,7 @@ function moveGlobalAdBoardToMalls(){const board=document.getElementById("globalA
  function moveGlobalAdBoardToProducts(){const board=document.getElementById("globalAdBoardSection"),mount=document.getElementById("productsAdBoardMount");if(board&&mount)mount.appendChild(board);}
 function restoreGlobalAdBoard(){const board=document.getElementById("globalAdBoardSection"),home=document.getElementById("globalAdBoardHome");if(board&&home&&home.parentNode)home.parentNode.insertBefore(board,home.nextSibling);}
 async function showAllProducts(){
- restoreMallSearchToDirectory();
+ moveMallSearchToHeader();
  restoreMallDetailPage();
  document.body.classList.add("global-products-open");
  document.body.classList.remove("global-malls-open","mall-destination-open","mall-product-information-open");
