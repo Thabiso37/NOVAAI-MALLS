@@ -79,13 +79,15 @@ function showMallListing(){moveMallSearchToHeader();restoreMallDetailPage();rest
  $("#sellerArea").hidden=true;
  window.scrollTo({top:0,behavior:"smooth"});
 }
-function moveMallSearchToHeader(){const field=document.getElementById("mallSearch"),group=document.querySelector("#mallApp .brand-search-group");if(field&&group&&field.parentNode!==group)group.appendChild(field);}
+function moveAllProductsSearchToHeader(){const field=document.querySelector("#allProductsPage .all-products-search"),group=document.querySelector("#mallApp .brand-search-group");if(field&&group&&field.parentNode!==group)group.appendChild(field);}
+ function restoreAllProductsSearch(){const field=document.querySelector("#allProductsPage .all-products-search"),home=document.getElementById("allProductsSearchHome");if(field&&home&&home.parentNode)home.parentNode.insertBefore(field,home.nextSibling);}
+ function moveMallSearchToHeader(){const field=document.getElementById("mallSearch"),group=document.querySelector("#mallApp .brand-search-group");if(field&&group&&field.parentNode!==group)group.appendChild(field);}
 function restoreMallSearchToDirectory(){const field=document.getElementById("mallSearch"),home=document.getElementById("mallSearchHome");if(field&&home&&home.parentNode)home.parentNode.insertBefore(field,home.nextSibling);}
 function moveGlobalAdBoardToMalls(){const board=document.getElementById("globalAdBoardSection"),mount=document.getElementById("mallsAdBoardMount");if(board&&mount)mount.appendChild(board);}
  function moveGlobalAdBoardToProducts(){const board=document.getElementById("globalAdBoardSection"),mount=document.getElementById("productsAdBoardMount");if(board&&mount)mount.appendChild(board);}
 function restoreGlobalAdBoard(){const board=document.getElementById("globalAdBoardSection"),home=document.getElementById("globalAdBoardHome");if(board&&home&&home.parentNode)home.parentNode.insertBefore(board,home.nextSibling);}
 async function showAllProducts(){
- moveMallSearchToHeader();
+ moveAllProductsSearchToHeader();
  restoreMallDetailPage();
  document.body.classList.add("global-products-open");
  document.body.classList.remove("global-malls-open","mall-destination-open","mall-product-information-open");
