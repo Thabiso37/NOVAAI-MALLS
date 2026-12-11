@@ -3106,3 +3106,8 @@ body.mall-product-information-open #mallDetailPage .mall-product-detail-content{
  position:relative!important;float:none!important;transform:none!important;
 }
 body.mall-product-information-open .malls-bottom-nav{display:none!important}
+
+
+/* Shared product detail: hide the global mall header/search, retain the storefront back button inside the product page. */
+body.mall-product-information-open > .topbar,
+body.mall-product-information-open .topbar{display:none!important;}
