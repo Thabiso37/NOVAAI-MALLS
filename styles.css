@@ -2976,3 +2976,9 @@ body.global-malls-open #mallApp .brand-search-group>.brand .brand-mark{
   color:#ffe33b!important;border:1px solid #ffd21a!important;
   box-shadow:0 0 14px #ffd21a55!important;
 }
+
+
+/* Final mall-directory share control: direct child of each card, anchored in the lower-right blank area. */
+#mallGrid>.mall-card{position:relative!important;overflow:hidden!important;padding-bottom:64px!important;}
+#mallGrid>.mall-card>.mall-destination-share{position:absolute!important;right:14px!important;bottom:14px!important;top:auto!important;left:auto!important;inset:auto 14px 14px auto!important;display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:50!important;width:44px!important;height:44px!important;min-width:44px!important;max-width:44px!important;place-items:center!important;margin:0!important;padding:0!important;border:2px solid #21cfff!important;border-radius:50%!important;background:#07558a!important;color:#fff!important;box-shadow:0 0 0 3px #061a3b,0 0 18px #12cfff99!important;}
+#mallGrid>.mall-card>.mall-destination-share svg{display:block!important;width:22px!important;height:22px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;}
