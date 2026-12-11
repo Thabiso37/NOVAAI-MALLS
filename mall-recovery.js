@@ -46,8 +46,15 @@ async function loadDirectory(){
  try{
   const data=await rows("mall_destinations?select=slug,name,city,province,image_url,communities&is_active=eq.true&order=name.asc");
   renderCards(data);
-  const sharedMall=new URLSearchParams(window.location.search).get("mall");
+  const params=new URLSearchParams(window.location.search);
+  const sharedMall=params.get("mall");
   if(sharedMall){const target=allMalls.find(m=>m.slug===sharedMall);if(target)enterMall(target);}
+  const sharedStoreId=params.get("store");
+  if(sharedStoreId){
+   const stores=await rows("stores?select=id,mall_slug&id=eq."+encodeURIComponent(sharedStoreId)+"&status=eq.approved");
+   const sharedStore=stores[0],target=sharedStore&&allMalls.find(m=>m.slug===sharedStore.mall_slug||m.id===sharedStore.mall_slug);
+   if(sharedStore&&target){await enterMall(target);await enterStore(sharedStore.id,target);}
+  }
  }catch(e){
   console.error("Mall directory recovery:",e);
   if(!$("mallGrid")?.children.length){
@@ -118,6 +125,8 @@ async function enterStore(storeId,mall){
    '<div class="market-style-products-head"><div><p class="eyebrow">SHOP THE COLLECTION</p><h2>Products from this Store</h2></div><span>'+products.length+' available</span></div>'+
    '<div class="market-style-product-grid">'+(products.length?products.map(p=>{const shareUrl=new URL(window.location.href);shareUrl.searchParams.set("store",store.id);shareUrl.searchParams.set("product",p.id);const shareText=(p.name||"Product")+" — R "+Number(p.price||0).toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2})+" | "+store.name+" | NOVAAI MALLS";return '<article class="market-style-product-card mall-product-open" data-product="'+safe(p.id)+'" aria-label="View '+safe(p.name||"product")+'" role="button" tabindex="0" style="position:relative!important;padding-bottom:66px!important">'+(p.image_url?'<img loading="lazy" src="'+safe(p.image_url)+'" alt="'+safe(p.name)+'">':'<div class="market-style-product-placeholder">N</div>')+'<span class="market-style-product-info"><small>'+safe(p.category||"General")+'</small><b>'+safe(p.name||"Product")+'</b><span class="mall-product-short-description">'+safe(p.description||"")+'</span><strong>R '+Number(p.price||0).toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2})+'</strong><em>View product →</em></span><button type="button" class="storefront-product-share" aria-label="Share '+safe(p.name||"Product")+'" title="Share product" data-share-card data-share-title="'+safe(p.name||"Product")+'" data-share-text="'+safe(shareText)+'" data-share-url="'+safe(shareUrl.toString())+'" style="position:absolute!important;right:10px!important;bottom:10px!important;display:grid!important;visibility:visible!important;opacity:1!important;z-index:100!important;width:44px!important;height:44px!important;place-items:center!important;border:1px solid #21cfff!important;border-radius:50%!important;background:#07558a!important;color:#54e5ff!important;box-shadow:0 0 18px #12cfff88!important"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"/></svg></button></article>';}).join(""):'<div class="market-style-empty"><b>No products available yet</b><p>This store has not published approved products. Check back soon.</p></div>')+'</div></section>';
   content.querySelectorAll("[data-product]").forEach(card=>{card.addEventListener("click",event=>{if(event.target.closest("[data-share-card]"))return;const selected=products.find(p=>String(p.id)===card.dataset.product);if(selected)enterProduct(selected,store,mall);});card.addEventListener("keydown",event=>{if((event.key==="Enter"||event.key===" ")&&!event.target.closest("[data-share-card]")){event.preventDefault();card.click();}});});
+  const sharedProductId=new URLSearchParams(window.location.search).get("product");
+  if(sharedProductId){const sharedProduct=products.find(p=>String(p.id)===sharedProductId);if(sharedProduct)enterProduct(sharedProduct,store,mall);}
  }catch(err){
   console.error("Storefront recovery:",err);
   content.innerHTML='<p class="directory-loading">The storefront could not load right now. Please try again.</p>';
