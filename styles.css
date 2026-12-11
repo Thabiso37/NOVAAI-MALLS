@@ -3004,3 +3004,9 @@ body.global-malls-open #mallApp .brand-search-group>.searchbox kbd{color:#276b9d
  body.global-malls-open #mallApp .brand-search-group>.searchbox input{font-size:10px!important}
  body.global-malls-open #mallApp .brand-search-group>.searchbox kbd{display:none!important}
 }
+
+
+/* Storefront product share icon: pin it visibly to each product card's bottom-right corner. */
+#mallDetailPage .market-style-store .market-style-product-grid>.market-style-product-card.mall-product-open{position:relative!important;padding-bottom:58px!important;}
+#mallDetailPage .market-style-store .market-style-product-grid>.market-style-product-card.mall-product-open>.storefront-product-actions{position:absolute!important;right:10px!important;bottom:10px!important;left:auto!important;top:auto!important;width:42px!important;height:42px!important;min-height:42px!important;margin:0!important;padding:0!important;display:block!important;z-index:30!important;}
+#mallDetailPage .market-style-store .market-style-product-grid>.market-style-product-card.mall-product-open .storefront-product-share{position:absolute!important;inset:0!important;display:grid!important;width:42px!important;height:42px!important;min-width:42px!important;place-items:center!important;}
