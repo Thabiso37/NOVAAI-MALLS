@@ -565,7 +565,7 @@ async function uploadAsset(file){
  if(error)throw error;
  return db.storage.from("mall-store-assets").getPublicUrl(path).data.publicUrl;
 }
-$("#mallSearch")?.addEventListener("input",event=>renderMalls(event.currentTarget.value.trim()));
+search?.addEventListener("input",event=>renderMalls(event.currentTarget.value.trim()));
 const nearbyToggle=$("#mallNearbyToggle"),nearbyPanel=$("#mallNearbyPanel"),nearbyCity=$("#mallNearbyCity"),nearbyProvince=$("#mallNearbyProvince"),nearbySearch=$("#mallNearbySearch"),nearbyClear=$("#mallNearbyClear"),nearbyStatus=$("#mallNearbyStatus");
 nearbyToggle?.addEventListener("click",()=>{const open=nearbyPanel.hidden;nearbyPanel.hidden=!open;nearbyToggle.setAttribute("aria-expanded",String(open));if(open)nearbyCity.focus()});
 nearbySearch?.addEventListener("click",()=>{const city=normalizeNearbyPlace(nearbyCity.value),province=normalizeNearbyPlace(nearbyProvince.value);if(!city){nearbyStatus.textContent="Enter a town or city first. Nearby search needs a city to match mall destinations.";return}activeNearbySearch={city,province};renderMalls(search.value.trim());const matches=malls.filter(m=>(normalizeNearbyPlace(m.city)===city||(m.communities||[]).some(name=>normalizeNearbyPlace(name)===city))&&(!province||normalizeNearbyPlace(m.province)===province));const count=matches.length;nearbyStatus.textContent=count?matches.map(m=>m.name).join(", ")+" serves your area.":"No mall destination currently serves that area. Try another town or city.";});
