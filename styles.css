@@ -160,6 +160,11 @@ html{scroll-behavior:smooth}
  .malls-page-section .mall-card:hover,.feature-band:hover{transform:none}
 }
 
+/* Keep each mall share control anchored at the lower-right of its own card. */
+.malls-page-section .mall-card{position:relative;padding-bottom:58px}
+.malls-page-section .mall-card > .card-share-button{right:16px!important;bottom:14px!important;top:auto!important;left:auto!important}
+.malls-page-section .mall-card > .card-share-button:focus-visible{outline:3px solid #56a6f0;outline-offset:3px}
+
 /* Mall store directory — brand wordmark tiles and responsive search */
 .store-toolbar{display:flex;align-items:center;gap:12px;margin:18px 0 15px}
 .store-search{display:flex;align-items:center;gap:8px;flex:1;min-width:0;height:44px;padding:0 12px;border:1px solid #e2eaf3;border-radius:10px;background:#f8fbff}
