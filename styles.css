@@ -160,6 +160,11 @@ html{scroll-behavior:smooth}
  .malls-page-section .mall-card:hover,.feature-band:hover{transform:none}
 }
 
+/* Mall destination share control is a real footer-row button, not an overlay. */
+#mallGrid>.mall-card>.mall-card-footer>.mall-destination-share{position:static!important;justify-self:end!important;align-self:center!important;margin:8px 0 0 auto!important;grid-column:1!important;grid-row:auto!important}
+#mallGrid>.mall-card>.mall-card-footer{position:relative!important}
+#mallGrid>.mall-card>.mall-card-footer>.mall-destination-share svg{display:block!important}
+
 /* Keep each mall share control anchored at the lower-right of its own card. */
 .malls-page-section .mall-card{position:relative;padding-bottom:58px}
 .malls-page-section .mall-card > .card-share-button{right:16px!important;bottom:14px!important;top:auto!important;left:auto!important}
