@@ -9,7 +9,7 @@ let malls=[
 const $=s=>document.querySelector(s);
 function isClothingCategory(category){return /fashion|clothing|apparel/i.test(String(category||""))}
 function isFootwearCategory(category){return /shoe|footwear|sneaker|boot/i.test(String(category||""))}
-const mallGrid=$("#mallGrid"),search=$("#mallSearch"),dialog=$("#detailDialog");
+const mallGrid=$("#mallGrid"),search=$("#mallHeaderSearch"),dialog=$("#detailDialog");
 let authMode="login",currentUser=null,ownedStores=[],mallAdRotationTimer=null,sellerAuthTransitioning=false,editingProductId=null;
 const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function storefrontShareButton(product,store){const title=product.name||"Product";const price=Number(product.price||0).toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2});const shareUrl=new URL(window.location.href);shareUrl.searchParams.set("store",store.id);return '<div class="storefront-product-actions"><button type="button" class="card-share-button storefront-product-share" aria-label="Share '+escapeHtml(title)+'" title="Share product" data-share-card data-share-title="'+escapeHtml(title)+'" data-share-text="'+escapeHtml(title+" — R "+price+" | "+store.name+" | NOVAAI MALLS")+'" data-share-url="'+escapeHtml(shareUrl.toString())+'" style="position:static!important;display:inline-grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:30!important;width:40px!important;height:40px!important;min-width:40px!important;place-items:center!important;border:1px solid #21cfff!important;border-radius:50%!important;background:linear-gradient(145deg,#082b50,#07558a)!important;color:#54e5ff!important;box-shadow:0 0 16px #12cfff55!important;cursor:pointer!important;flex:0 0 40px!important"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"/></svg></button></div>';}
@@ -77,7 +77,7 @@ function setTopMallTitle(name){
  if(back){back.hidden=!name;back.setAttribute("aria-label",productInfo?"Back to products":"Back to malls");back.onclick=()=>{if(document.body.classList.contains("global-products-open")&&document.body.classList.contains("mall-product-information-open"))showAllProducts();else showMallListing();};}
 }
 function restoreMallDetailPage(){const detail=document.getElementById("mallDetailPage"),home=document.getElementById("mallDetailHome");if(detail&&home&&home.parentNode&&detail.parentNode!==home.parentNode)home.parentNode.insertBefore(detail,home.nextSibling);if(detail){detail.hidden=true;detail.style.removeProperty("display");detail.style.removeProperty("position");detail.style.removeProperty("inset");detail.style.removeProperty("z-index");detail.style.removeProperty("height");detail.style.removeProperty("width");detail.style.removeProperty("overflow-y");}}
-function showMallListing(){restoreAllProductsSearch();moveMallSearchToHeader();restoreMallDetailPage();restoreGlobalAdBoard();
+function showMallListing(){restoreAllProductsSearch();restoreMallDetailPage();restoreGlobalAdBoard();
  document.body.classList.remove("mall-destination-open","global-products-open","mall-product-information-open");
  document.body.classList.add("global-malls-open");
  setTopMallTitle("");
