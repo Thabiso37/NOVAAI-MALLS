@@ -3074,3 +3074,35 @@ body.global-malls-open #mallApp .brand-search-group>.searchbox kbd{color:#276b9d
  #mallDetailPage .mall-product-detail-photo{border-radius:16px!important;margin:0 16px!important;width:calc(100% - 32px)!important}
  #mallDetailPage .mall-product-back{margin-left:max(16px,calc((100% - 920px)/2))!important}
 }
+
+
+/* Final correction: product information is an ordinary page in the mall app,
+   not a fixed overlay, side panel, or floating window. */
+body.mall-product-information-open #mallApp>.topbar{
+ position:sticky!important;top:0!important;left:auto!important;right:auto!important;
+ width:100%!important;z-index:20!important;
+}
+body.mall-product-information-open #mallDetailPage,
+body.mall-product-information-open>#mallDetailPage{
+ position:static!important;inset:auto!important;z-index:auto!important;
+ display:block!important;visibility:visible!important;
+ width:100%!important;max-width:none!important;height:auto!important;
+ min-height:0!important;max-height:none!important;margin:0!important;
+ padding:0 0 28px!important;overflow:visible!important;
+ transform:none!important;float:none!important;
+}
+body.mall-product-information-open #mallDetailContent,
+body.mall-product-information-open>#mallDetailPage>#mallDetailContent{
+ position:static!important;width:100%!important;max-width:none!important;
+ min-height:0!important;height:auto!important;margin:0!important;
+ padding:0!important;transform:none!important;
+}
+body.mall-product-information-open #mallDetailPage .mall-product-detail{
+ position:static!important;float:none!important;transform:none!important;
+ width:100%!important;max-width:920px!important;margin:0 auto!important;
+}
+body.mall-product-information-open #mallDetailPage .mall-product-detail-photo,
+body.mall-product-information-open #mallDetailPage .mall-product-detail-content{
+ position:relative!important;float:none!important;transform:none!important;
+}
+body.mall-product-information-open .malls-bottom-nav{display:none!important}
