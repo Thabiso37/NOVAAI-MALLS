@@ -180,6 +180,7 @@ function showDirectory(){
 document.addEventListener("DOMContentLoaded",function(){
  $("mallsNavButton")?.addEventListener("click",e=>{e.preventDefault();showDirectory();},true);
  $("mallGrid")?.addEventListener("click",e=>{
+  if(e.target.closest("[data-share-card]"))return;
   const card=e.target.closest("[data-mall]");if(!card)return;
   const mall=allMalls.find(m=>m.slug===card.dataset.mall)||allMalls.find(m=>m.id===card.dataset.mall);
   if(!mall)return;
@@ -188,6 +189,7 @@ document.addEventListener("DOMContentLoaded",function(){
  },true);
  $("mallGrid")?.addEventListener("keydown",e=>{
   if(e.key!=="Enter"&&e.key!==" ")return;
+  if(e.target.closest("[data-share-card]"))return;
   const card=e.target.closest("[data-mall]");if(!card)return;
   const mall=allMalls.find(m=>m.slug===card.dataset.mall)||allMalls.find(m=>m.id===card.dataset.mall);
   if(!mall)return;e.preventDefault();e.stopPropagation();enterMall(mall);
