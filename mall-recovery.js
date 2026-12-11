@@ -27,12 +27,13 @@ function renderCards(data){
  grid.innerHTML=visible.length?visible.map((m,i)=>
   '<article class="mall-card" data-mall="'+safe(m.slug)+'" tabindex="0" role="button" aria-label="Enter '+safe(m.name)+'">'+
   (m.image_url?'<div class="mall-card-art"><img class="mall-front-photo" src="'+safe(m.image_url)+'" alt="'+safe(m.name)+' mall front photo" loading="lazy"></div>':'<div class="mall-card-art mall-art-'+(i+1)+'" aria-hidden="true"><div class="mall-card-sky"></div><div class="mall-card-building"><div class="mall-card-roof"></div><div class="mall-card-glass"></div><div class="mall-card-entrance"></div><div class="mall-card-light"></div></div><div class="mall-card-palms"><i></i><i></i></div><span class="mall-card-art-label">NOVAAI DIGITAL DESTINATION</span></div>')+
-  '<div class="mall-card-footer"><span class="mall-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.4 13H5.4L4 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></span><div class="mall-card-info"><h3>'+safe(m.name)+'</h3><span>'+safe(m.city)+' · '+safe(m.province)+'</span><p>Shop local. Shop smart.</p></div></div></article>'
+  '<div class="mall-card-footer"><span class="mall-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.4 13H5.4L4 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></span><div class="mall-card-info"><h3>'+safe(m.name)+'</h3><span>'+safe(m.city)+' · '+safe(m.province)+'</span><p>Shop local. Shop smart.</p></div></div><button type="button" class="card-share-button mall-destination-share" aria-label="Share '+safe(m.name)+'" title="Share mall" data-share-card data-share-title="'+safe(m.name)+'" data-share-text="Explore '+safe(m.name)+' on NOVAAI MALLS" data-share-url="'+safe(window.location.origin+window.location.pathname+'#malls')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"/></svg></button></article>'
  ).join(""):'<div class="empty-state">No destinations match your search.</div>';
  grid.querySelectorAll("[data-mall]").forEach(card=>{
   const mall=visible.find(m=>m.slug===card.getAttribute("data-mall"));
   card.style.cursor="pointer";
   card.addEventListener("click",e=>{
+   if(e.target.closest("[data-share-card]"))return;
    e.preventDefault();
    if(mall)enterMall(mall);
   });
