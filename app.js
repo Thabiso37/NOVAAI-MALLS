@@ -275,7 +275,7 @@ async function openStore(storeId){
  });
 }
 async function openMallProduct(product,store){
- const detailPage=document.getElementById("mallDetailPage"),detailHome=document.getElementById("mallDetailHome");if(detailPage&&detailHome&&detailPage.parentNode!==document.body)document.body.appendChild(detailPage);if(detailPage){detailPage.hidden=false;detailPage.style.setProperty("display","block","important");detailPage.style.setProperty("position","fixed","important");detailPage.style.setProperty("inset","0","important");detailPage.style.setProperty("z-index","10050","important");detailPage.style.setProperty("width","100vw","important");detailPage.style.setProperty("height","100dvh","important");detailPage.style.setProperty("overflow-y","auto","important");}
+ const detailPage=document.getElementById("mallDetailPage");if(detailPage){detailPage.hidden=false;detailPage.style.removeProperty("position");detailPage.style.removeProperty("inset");detailPage.style.removeProperty("z-index");detailPage.style.removeProperty("width");detailPage.style.removeProperty("height");detailPage.style.removeProperty("overflow-y");detailPage.style.removeProperty("display");}
  const page=$("#mallDetailContent");if(!product||!store)return;
  let liveStockRows=[];
  if(db){
