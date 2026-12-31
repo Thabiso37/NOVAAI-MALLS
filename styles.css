@@ -3195,3 +3195,38 @@ body.global-products-open #mallApp .brand-search-group>.all-products-search kbd{
  body.global-products-open #mallApp .brand-search-group>.all-products-search{flex:1 1 120px!important;height:35px!important;min-height:35px!important;padding:0 7px!important}
  body.global-products-open #mallApp .brand-search-group>.all-products-search input{font-size:10px!important}
 }
+
+
+/* Correct target: the visible Products-page top field is #mallHeaderSearch (.searchbox),
+   not the moved all-products directory field. Match the Malls search styling here too. */
+body.global-products-open #mallApp .brand-search-group>.searchbox{
+ box-sizing:border-box!important;display:flex!important;align-items:center!important;
+ flex:1 1 180px!important;width:auto!important;min-width:0!important;max-width:none!important;
+ height:36px!important;min-height:36px!important;margin:0!important;padding:0 7px!important;
+ gap:5px!important;overflow:hidden!important;
+ background:linear-gradient(135deg,#e8f6ff 0%,#cfeaff 100%)!important;
+ border:1px solid #8bc8f2!important;border-radius:12px!important;
+ box-shadow:0 4px 14px rgba(15,91,150,.13),inset 0 1px 0 #fff!important;
+}
+body.global-products-open #mallApp .brand-search-group>.searchbox>span{
+ flex:0 0 auto!important;color:#1673bb!important;font-size:21px!important;
+}
+body.global-products-open #mallApp .brand-search-group>.searchbox input,
+body.global-products-open #mallApp .brand-search-group>.searchbox input[type="search"]{
+ -webkit-appearance:none!important;appearance:none!important;display:block!important;
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ height:100%!important;min-height:0!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;outline:0!important;
+ background:transparent!important;background-color:transparent!important;box-shadow:none!important;
+ color:#10375c!important;font:600 11px Manrope,Arial,sans-serif!important;
+}
+body.global-products-open #mallApp .brand-search-group>.searchbox input::placeholder{
+ color:#527b9d!important;opacity:1!important;
+}
+body.global-products-open #mallApp .brand-search-group>.searchbox kbd{display:none!important}
+@media(max-width:600px){
+ body.global-products-open #mallApp>.topbar{height:70px!important;padding-left:9px!important;padding-right:9px!important}
+ body.global-products-open #mallApp .brand-search-group{gap:7px!important}
+ body.global-products-open #mallApp .brand-search-group>.searchbox{flex:1 1 120px!important;height:35px!important;min-height:35px!important;padding:0 7px!important}
+ body.global-products-open #mallApp .brand-search-group>.searchbox input{font-size:10px!important}
+}
