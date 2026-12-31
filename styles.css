@@ -3230,3 +3230,35 @@ body.global-products-open #mallApp .brand-search-group>.searchbox kbd{display:no
  body.global-products-open #mallApp .brand-search-group>.searchbox{flex:1 1 120px!important;height:35px!important;min-height:35px!important;padding:0 7px!important}
  body.global-products-open #mallApp .brand-search-group>.searchbox input{font-size:10px!important}
 }
+
+
+/* Final narrow-screen header containment: prevent the search field and page
+   from creating horizontal overflow on Android-sized viewports. */
+@media(max-width:600px){
+ html,body{max-width:100%;overflow-x:clip!important}
+ body.global-products-open #mallApp,
+ body.global-products-open #mallApp>main{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:clip!important}
+ body.global-products-open #mallApp>.topbar{
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  padding-left:9px!important;padding-right:9px!important;overflow:hidden!important;
+ }
+ body.global-products-open #mallApp .brand-search-group{
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  flex:1 1 0%!important;gap:6px!important;overflow:hidden!important;
+ }
+ body.global-products-open #mallApp .brand-search-group>.brand{
+  flex:0 0 auto!important;min-width:0!important;max-width:max-content!important;
+ }
+ body.global-products-open #mallApp .brand-search-group>.searchbox{
+  box-sizing:border-box!important;flex:1 1 0%!important;width:0!important;
+  min-width:0!important;max-width:100%!important;margin:0!important;
+ }
+ body.global-products-open #mallApp .brand-search-group>.searchbox input,
+ body.global-products-open #mallApp .brand-search-group>.searchbox input[type="search"]{
+  box-sizing:border-box!important;flex:1 1 0%!important;width:0!important;
+  min-width:0!important;max-width:100%!important;
+  -webkit-appearance:none!important;appearance:none!important;
+  background:transparent!important;background-color:transparent!important;
+ }
+ body.global-products-open #mallApp .topbar nav{display:none!important}
+}
