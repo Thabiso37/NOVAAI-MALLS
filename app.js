@@ -254,6 +254,7 @@ async function openMall(id){
 async function openStore(storeId){
  if(!db)return;
  document.body.classList.add("mall-storefront-open");
+ document.body.classList.remove("global-products-open","mall-product-information-open");
  const page=$("#mallDetailContent");
  page.innerHTML='<p class="directory-loading">Opening storefront…</p>';
  // Reset scroll once when navigation starts, not after the asynchronous database requests.
