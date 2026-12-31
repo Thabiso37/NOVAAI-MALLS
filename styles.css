@@ -3113,31 +3113,35 @@ body.mall-product-information-open > .topbar,
 body.mall-product-information-open .topbar{display:none!important;}
 
 
-/* Products header search: match the Malls page header search box exactly. */
+/* Products header search: mirror the Malls directory search box exactly. */
 body.global-products-open #mallApp .brand-search-group>.all-products-search{
-  display:flex!important;align-items:center!important;flex:1 1 220px!important;
-  width:auto!important;max-width:360px!important;min-width:100px!important;
-  height:38px!important;min-height:38px!important;margin:0!important;
-  padding:0 9px!important;border:1px solid #244b78!important;
-  border-radius:10px!important;background:#071a35!important;color:#fff!important;
-  gap:7px!important;box-shadow:none!important;
+  display:flex!important;align-items:center!important;
+  flex:1 1 260px!important;width:auto!important;min-width:120px!important;
+  max-width:420px!important;height:42px!important;min-height:42px!important;
+  margin:0!important;padding:0 12px!important;gap:9px!important;
+  background:linear-gradient(135deg,#e8f6ff 0%,#cfeaff 100%)!important;
+  border:1px solid #8bc8f2!important;border-radius:12px!important;
+  box-shadow:0 4px 14px rgba(15,91,150,.13),inset 0 1px 0 #fff!important;
 }
 body.global-products-open #mallApp .brand-search-group>.all-products-search>span{
-  color:#42c9ff!important;font-size:22px!important;
+  color:#1673bb!important;font-size:23px!important;
 }
 body.global-products-open #mallApp .brand-search-group>.all-products-search input{
   min-width:0!important;flex:1!important;background:transparent!important;
-  color:#fff!important;font-size:12px!important;
+  color:#10375c!important;font-size:13px!important;
 }
 body.global-products-open #mallApp .brand-search-group>.all-products-search input::placeholder{
-  color:#a9c5df!important;opacity:1!important;
+  color:#527b9d!important;opacity:1!important;
+}
+body.global-products-open #mallApp .brand-search-group>.all-products-search kbd{
+  color:#276b9d!important;font:700 9px 'DM Sans'!important;letter-spacing:.1em!important;
 }
 @media(max-width:600px){
+  body.global-products-open #mallApp .brand-search-group{gap:6px!important}
   body.global-products-open #mallApp .brand-search-group>.all-products-search{
     flex:1 1 120px!important;min-width:0!important;max-width:none!important;
-    height:35px!important;min-height:35px!important;padding:0 6px!important;gap:4px!important;
+    height:36px!important;min-height:36px!important;padding:0 7px!important;gap:5px!important;
   }
-  body.global-products-open #mallApp .brand-search-group>.all-products-search input{
-    font-size:10px!important;
-  }
+  body.global-products-open #mallApp .brand-search-group>.all-products-search input{font-size:10px!important}
+  body.global-products-open #mallApp .brand-search-group>.all-products-search kbd{display:none!important}
 }
