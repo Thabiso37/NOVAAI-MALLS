@@ -3315,3 +3315,18 @@ body.global-products-open #mallApp .brand-search-group>.searchbox{
 body.global-products-open #mallApp .brand-search-group>.all-products-search{
  display:flex!important;
 }
+
+
+/* Product information header: keep only the back arrow; remove mall branding and search. */
+body.mall-product-information-open #mallApp .topbar .brand-search-group{
+  display:none!important;
+}
+body.mall-product-information-open #mallApp .topbar .mall-header-back{
+  display:grid!important;
+  margin:0!important;
+}
+body.mall-product-information-open #mallApp .topbar{
+  justify-content:flex-start!important;
+  min-height:48px!important;
+  padding:6px 12px!important;
+}
