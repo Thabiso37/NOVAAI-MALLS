@@ -3457,3 +3457,10 @@ body.mall-product-information-open #mallApp .topbar{
 
 /* Storefront page: keep the mall brand and back arrow, remove only the top search field. */
 body.mall-storefront-open #mallApp>.topbar .brand-search-group>.searchbox{display:none!important;}
+
+
+/* Storefront header: hide every search control that may have been moved into the shared header. */
+body.mall-storefront-open #mallApp>.topbar .brand-search-group .searchbox,
+body.mall-storefront-open #mallApp>.topbar .brand-search-group .all-products-search,
+body.mall-storefront-open #mallApp>.topbar .brand-search-group input[type="search"]{display:none!important;visibility:hidden!important;width:0!important;max-width:0!important;flex:0 0 0!important;padding:0!important;border:0!important;}
+body.mall-storefront-open #mallApp>.topbar .brand-search-group{gap:0!important;}
