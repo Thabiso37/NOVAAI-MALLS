@@ -3305,3 +3305,13 @@ body.global-products-open #mallApp .brand-search-group>.all-products-search kbd{
  body.global-products-open #mallApp .brand-search-group>.all-products-search input{font-size:10px!important}
  body.global-products-open #mallApp .brand-search-group>.all-products-search kbd{display:none!important}
 }
+
+
+/* Products page must show only its own live product-search control.
+   Hide the persistent Malls search while the Products directory is active. */
+body.global-products-open #mallApp .brand-search-group>.searchbox{
+ display:none!important;
+}
+body.global-products-open #mallApp .brand-search-group>.all-products-search{
+ display:flex!important;
+}
