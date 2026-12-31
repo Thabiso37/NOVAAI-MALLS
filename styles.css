@@ -3453,3 +3453,7 @@ body.mall-product-information-open #mallApp .topbar{
   #mallDetailPage .mall-store-card-visit{font-size:9px!important;gap:4px!important}
   #mallDetailPage .mall-store-card-visit b{width:19px!important;height:19px!important}
 }
+
+
+/* Storefront page: keep the mall brand and back arrow, remove only the top search field. */
+body.mall-storefront-open #mallApp>.topbar .brand-search-group>.searchbox{display:none!important;}
